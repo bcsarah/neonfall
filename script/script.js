@@ -29,7 +29,6 @@ const PERICIAS = [
     ['Persuasão', 'PRE'],
     ['Intimidação', 'PRE'],
     ['Enganação', 'PRE'],
-    ['Atuação', 'PRE'],
     ['Intuição', 'PRE']
 ];
 
@@ -46,7 +45,18 @@ const SALVAGUARDAS = [
     ['Social', 'PRE']
 ];
 
-const DADOS = ['d4', 'd6', 'd8', 'd10', 'd12'];
+const DADOS = [
+    'd4',
+    'd6',
+    'd8',
+    'd10',
+    'd12',
+    'd12+d4',
+    'd12+d6',
+    'd12+d8',
+    'd12+d10',
+    'd12+d12'
+];
 
 let personagem = personagemPadrao();
 
@@ -185,14 +195,72 @@ function normalizarPersonagem(dados) {
         Math.min(10, Number(personagemNormalizado.nivel) || 1)
     );
 
+    const limite = limitePontosPorNivel(personagemNormalizado.nivel);
+
+    Object.keys(personagemNormalizado.atributos).forEach(chave => {
+        personagemNormalizado.atributos[chave] = Math.max(
+            0,
+            Math.min(limite, Number(personagemNormalizado.atributos[chave]) || 0)
+        );
+    });
+
+    Object.keys(personagemNormalizado.pericias).forEach(nome => {
+        personagemNormalizado.pericias[nome] = Math.max(
+            0,
+            Math.min(limite, Number(personagemNormalizado.pericias[nome]) || 0)
+        );
+    });
+
     return personagemNormalizado;
 }
 
-// Converte pontos em dados.
+// Limite de pontos para atributos e perícias por nível.
+// Começa em 4 e aumenta em 1 nos níveis 3, 6 e 9.
+function limitePontosPorNivel(nivel = personagem.nivel) {
+    const nivelNormalizado = Math.max(
+        1,
+        Math.min(10, Number(nivel) || 1)
+    );
+
+    return 4 + Math.floor(nivelNormalizado / 3);
+}
+
+function aplicarLimiteDePontos() {
+    const limite = limitePontosPorNivel();
+
+    Object.keys(personagem.atributos).forEach(chave => {
+        personagem.atributos[chave] = Math.max(
+            0,
+            Math.min(limite, Number(personagem.atributos[chave]) || 0)
+        );
+    });
+
+    Object.keys(personagem.pericias).forEach(nome => {
+        personagem.pericias[nome] = Math.max(
+            0,
+            Math.min(limite, Number(personagem.pericias[nome]) || 0)
+        );
+    });
+}
+
+function atualizarLimitesNosCampos() {
+    const limite = limitePontosPorNivel();
+
+    document.querySelectorAll('[data-atributo], [data-pontos-pericia]').forEach(elemento => {
+        elemento.max = String(limite);
+
+        const valor = Math.max(0, Math.min(limite, Number(elemento.value) || 0));
+        if (Number(elemento.value) !== valor) {
+            elemento.value = valor;
+        }
+    });
+}
+
+// Converte pontos em dados seguindo a tabela.
 function dadoPorPontos(pontos) {
     const indice = Math.max(
         0,
-        Math.min(4, Number(pontos) || 0)
+        Math.min(DADOS.length - 1, Number(pontos) || 0)
     );
 
     return DADOS[indice];
@@ -243,7 +311,7 @@ function renderizarAtributos() {
                     aria-label="Pontos de ${nome}"
                     type="number"
                     min="0"
-                    max="4"
+                    max="${limitePontosPorNivel()}"
                     value="${pontosAtributo(chave)}"
                 >
             </div>
@@ -287,7 +355,7 @@ function renderizarPericias(lista, idRaiz) {
                 aria-label="Pontos em ${nome}"
                 type="number"
                 min="0"
-                max="4"
+                max="${limitePontosPorNivel()}"
                 value="${pontosPericia(nome)}"
             >
         `;
@@ -520,11 +588,13 @@ document.addEventListener('change', evento => {
 document.addEventListener('input', evento => {
     if (evento.target.matches('[data-atributo]')) {
         const chave = evento.target.dataset.atributo;
+        const limite = limitePontosPorNivel();
 
         personagem.atributos[chave] = Math.max(
             0,
-            Math.min(4, Number(evento.target.value) || 0)
+            Math.min(limite, Number(evento.target.value) || 0)
         );
+        evento.target.value = personagem.atributos[chave];
 
         // Atualiza o dado do atributo sem recriar o campo.
         const cartao = evento.target.closest('.cartaoAtributo');
@@ -540,11 +610,13 @@ document.addEventListener('input', evento => {
 
     } else if (evento.target.matches('[data-pontos-pericia]')) {
         const nome = evento.target.dataset.pontosPericia;
+        const limite = limitePontosPorNivel();
 
         personagem.pericias[nome] = Math.max(
             0,
-            Math.min(4, Number(evento.target.value) || 0)
+            Math.min(limite, Number(evento.target.value) || 0)
         );
+        evento.target.value = personagem.pericias[nome];
 
         // Atualiza o dado exibido sem recriar os campos.
         atualizarDadoPericia(nome);
@@ -560,6 +632,13 @@ document.addEventListener('input', evento => {
             );
             personagem.nivel = nivel;
             evento.target.value = nivel;
+            aplicarLimiteDePontos();
+            atualizarLimitesNosCampos();
+            renderizarAtributos();
+            renderizarPericias(PERICIAS, '#pericias');
+            renderizarPericias(PERICIAS_COMBATE, '#periciasCombate');
+            renderizarSalvaguardas();
+            atualizarTotais();
         } else {
             personagem[evento.target.dataset.campo] = evento.target.value;
         }

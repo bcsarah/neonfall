@@ -6,7 +6,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#0A0A0F">
         <title>Neonfall</title>
-        <link rel="icon" href="images/icon.png" type="image/png">
 
         <link rel="stylesheet" href="style/style.css">
     </head>
@@ -54,9 +53,7 @@
                         <select data-campo="linha">
                             <option value="" disabled selected>Selecione</option>
                             <option>Humano</option>
-                            <option>Genético</option>
                             <option>Modificado</option>
-                            <option>Cyborgue</option>
                             <option>Android</option>
                             <option>Robô</option>
                         </select>
@@ -114,11 +111,6 @@
                         RD
                         <input data-campo="reducaoDano" type="number" min="0">
                     </label>
-
-                    <label>
-                        Créditos
-                        <input data-campo="creditos" type="number" min="0">
-                    </label>
                 </div>
             </section>
 
@@ -162,6 +154,13 @@
                             data-campo="inventario"
                             rows="5"
                         ></textarea>
+                    </label>
+                </div>
+
+                <div class="blocoTexto">
+                    <h3>Créditos</h3>
+                    <label>
+                        <input data-campo="creditos" type="number" min="0">
                     </label>
                 </div>
             </section>
