@@ -65,7 +65,7 @@ function personagemPadrao() {
     return {
         nome: '',
         especializacao: '',
-        linha: '',
+        origens: '',
         nivel: 1,
 
         atributos: {
@@ -113,8 +113,9 @@ function migrarChavesAntigas(dados) {
         name: 'nome',
         class: 'especializacao',
         classe: 'especializacao',
-        race: 'linha',
-        raca: 'linha',
+        linha: 'origens',
+        race: 'origens',
+        raca: 'origens',
         currentHp: 'pvAtuais',
         maxHp: 'pvMaximos',
         currentMp: 'pdAtuais',

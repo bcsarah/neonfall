@@ -16,7 +16,7 @@
     --borda-forte: #444766;
     --superficie-sobre: #26283C;
     --destaque-suave: rgba(155, 92, 255, .12);
-    --destaque-linha: rgba(155, 92, 255, .45);
+    --destaque-origens: rgba(155, 92, 255, .45);
     --critico: #3FAFE0;
     --falha: #D07A9A;
     --raio: 12px;
@@ -321,7 +321,7 @@ textarea {
     justify-content: center;
     min-width: 2.5rem;
     padding: .1rem .45rem;
-    border: 1px solid var(--destaque-linha);
+    border: 1px solid var(--destaque-origens);
     border-radius: var(--raio-pequeno);
     background: var(--destaque-suave);
     text-align: center;
@@ -368,7 +368,7 @@ textarea {
     border: 0;
 }
 
-/* O nome pode quebrar em linhas; o dado nunca comprime. */
+/* O nome pode ocupar mais espaço; o dado nunca comprime. */
 .nomeRolagem {
     flex: 1;
     min-width: 0;
@@ -538,7 +538,7 @@ textarea {
     }
 }
 
-/* Celulares: cabeçalho compacto e ações distribuídas em duas linhas. */
+/* Celulares: cabeçalho compacto e ações distribuídas em duas fileiras. */
 @media (max-width: 760px) {
     .barraSuperior {
         position: static;
