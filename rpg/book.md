@@ -186,8 +186,8 @@ A habilidade não torna você invisível e não impede que seja identificado por
 
 
 ## Engenheiro (INT/FIS)
-- **PV Inicial:** 8 + FIS
-- **PV por Nível:** 4 + FIS
+- **PV Inicial:** 10 + FIS
+- **PV por Nível:** 6 + FIS
 - **PD:** Começa com 5, aumentando em +5 a cada nível.
 - **Salvaguardas:** Tecnológica (INT) ou Física (FIS). Recebe a outra no nível 5.
 
