@@ -16,7 +16,7 @@
     --borda-forte: #444766;
     --superficie-sobre: #26283C;
     --destaque-suave: rgba(155, 92, 255, .12);
-    --destaque-origens: rgba(155, 92, 255, .45);
+    --destaque-origem: rgba(155, 92, 255, .45);
     --critico: #3FAFE0;
     --falha: #D07A9A;
     --raio: 6px;
@@ -310,7 +310,7 @@ textarea {
 .cartaoAtributo:focus-within,
 .cartaoPericia:focus-within,
 .cartaoSalvaguarda:focus-within {
-    box-shadow: inset 0 0 0 1px var(--destaque-origens);
+    box-shadow: inset 0 0 0 1px var(--destaque-origem);
 }
 
 .botaoAtributo {
@@ -606,7 +606,13 @@ textarea {
     .barraSuperior {
         position: static;
         align-items: flex-start;
+        justify-content: center;
         gap: .8rem;
+    }
+
+    .marca {
+        width: 100%;
+        text-align: center;
     }
 
     .acoes {
