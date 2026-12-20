@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0A0A0F">
+        <title>Neonfall</title>
+        <link rel="icon" href="images/icon.png" type="image/png">
+
+        <link rel="stylesheet" href="style/style.css">
+    </head>
+
+    <body>
+        <header class="barraSuperior">
+            <div class="marca">
+                <h1>Neonfall</h1>
+            </div>
+
+            <div class="acoes">
+                <button id="botaoExportar" class="botao primario">
+                    Exportar
+                </button>
+
+                <label class="botao secundario botaoArquivo" for="arquivoImportar">
+                    Importar
+                </label>
+
+                <input
+                    id="arquivoImportar"
+                    type="file"
+                    accept=".json,application/json"
+                    hidden
+                >
+
+                <button id="botaoNovo" class="botao perigo">
+                    Nova ficha
+                </button>
+            </div>
+        </header>
+
+        <main class="grade">
+            <section class="painel">
+                <h2>Identidade</h2>
+
+                <div class="campos camposIdentidade">
+                    <label>
+                        Nome
+                        <input data-campo="nome" autocomplete="off">
+                    </label>
+
+                    <label>
+                        Linha
+                        <select data-campo="linha">
+                            <option value="" disabled selected>Selecione</option>
+                            <option>Humano</option>
+                            <option>Genético</option>
+                            <option>Modificado</option>
+                            <option>Cyborgue</option>
+                            <option>Android</option>
+                            <option>Robô</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Especialização
+                        <select data-campo="especializacao">
+                            <option value="" disabled selected>Selecione</option>
+                            <option>Operativo</option>
+                            <option>Infiltrador</option>
+                            <option>Engenheiro</option>
+                            <option>Hacker</option>
+                            <option>Médico</option>
+                        </select>
+                    </label>
+
+                    <label class="campoNivel">
+                        Nível
+                        <input data-campo="nivel" type="number" min="1" max="10" value="1">
+                    </label>
+                </div>
+            </section>
+
+            <section class="painel">
+                <h2>Recursos</h2>
+
+                <div class="gradeRecursos">
+                    <label>
+                        PV atuais
+                        <input data-campo="pvAtuais" type="number" min="0">
+                    </label>
+
+                    <label>
+                        PV máximos
+                        <input data-campo="pvMaximos" type="number" min="0">
+                    </label>
+
+                    <label>
+                        PD atuais
+                        <input data-campo="pdAtuais" type="number" min="0">
+                    </label>
+
+                    <label>
+                        PD máximos
+                        <input data-campo="pdMaximos" type="number" min="0">
+                    </label>
+
+                    <label>
+                        Defesa
+                        <input data-campo="defesa" type="number" min="0">
+                    </label>
+
+                    <label>
+                        RD
+                        <input data-campo="reducaoDano" type="number" min="0">
+                    </label>
+
+                    <label>
+                        Créditos
+                        <input data-campo="creditos" type="number" min="0">
+                    </label>
+                </div>
+            </section>
+
+            <section class="painel">
+                <h2>Atributos <span id="totalAtributos" class="contadorPontos"></span></h2>
+                <div id="atributos" class="gradeAtributos"></div>
+            </section>
+
+            <section class="painel">
+                <h2>Perícias <span id="totalPericias" class="contadorPontos"></span></h2>
+                <div id="pericias" class="gradePericias"></div>
+            </section>
+
+            <section class="painel">
+                <h2>Combate <span id="totalCombate" class="contadorPontos"></span></h2>
+                <div id="periciasCombate" class="gradePericias"></div>
+            </section>
+
+            <section class="painel">
+                <h2>Salvaguardas</h2>
+                <div id="salvaguardas" class="gradeSalvaguardas"></div>
+            </section>
+
+            <section class="painel">
+                <h2>Inventário</h2>
+
+                <div class="blocoTexto">
+                    <h3>Equipamentos</h3>
+                    <label>
+                        <textarea
+                            data-campo="equipamentos"
+                            rows="4"
+                        ></textarea>
+                    </label>
+                </div>
+
+                <div class="blocoTexto">
+                    <h3>Guardados</h3>
+                    <label>
+                        <textarea
+                            data-campo="inventario"
+                            rows="5"
+                        ></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <section class="painel">
+                <h2>Habilidades</h2>
+
+                <div class="gradeMagias">
+                    <label>
+                        1º nível
+                        <textarea data-habilidade="0" rows="3"></textarea>
+                    </label>
+
+                    <label>
+                        2º nível
+                        <textarea data-habilidade="1" rows="3"></textarea>
+                    </label>
+
+                    <label>
+                        3º nível
+                        <textarea data-habilidade="2" rows="3"></textarea>
+                    </label>
+
+                    <label>
+                        4º nível
+                        <textarea data-habilidade="3" rows="3"></textarea>
+                    </label>
+
+                    <label>
+                        5º nível
+                        <textarea data-habilidade="4" rows="3"></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <section class="painel painelAnotacoes">
+                <h2>Anotações</h2>
+
+                <label>
+                    <textarea data-campo="anotacoes" rows="7"></textarea>
+                </label>
+            </section>
+        </main>
+
+        <script src="script/script.js"></script>
+    </body>
+
+</html>
