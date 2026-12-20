@@ -19,9 +19,9 @@
     --destaque-origens: rgba(155, 92, 255, .45);
     --critico: #3FAFE0;
     --falha: #D07A9A;
-    --raio: 14px;
-    --raio-pequeno: 10px;
-    --raio-medio: 12px;
+    --raio: 6px;
+    --raio-pequeno: 4px;
+    --raio-medio: 5px;
     --movimento: .16s ease;
     --sombra: 0 10px 28px rgba(0, 0, 0, .22);
     --fonte-titulo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -249,7 +249,7 @@ button:focus-visible, .botao:focus-visible, .botaoPonto:focus-visible {
 input:focus, select:focus, textarea:focus {
     border-color: var(--destaque);
     background: var(--destaque-suave);
-    border-radius: 4px 4px 0 0;
+    border-radius: 3px 3px 0 0;
 }
 
 input[readonly] {
@@ -265,7 +265,7 @@ input[readonly] {
     font-variant-numeric: tabular-nums;
     text-align: center;
     background: var(--destaque-suave);
-    border-radius: 4px 4px 0 0;
+    border-radius: 3px 3px 0 0;
 }
 
 textarea {
@@ -437,7 +437,7 @@ textarea {
     height: 1.8rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: 4px;
     background: rgba(155, 92, 255, .14);
     color: var(--destaque);
     font-size: 1.1rem;
