@@ -20,12 +20,12 @@ const PERICIAS = [
     ['Prestidigitação', 'AGI'],
     ['Pilotagem', 'AGI'],
     ['Tecnologia', 'INT'],
-    ['Engenharia', 'INT'],
     ['Hacking', 'INT'],
+    ['Engenharia', 'INT'],
     ['Investigação', 'INT'],
     ['Medicina', 'INT'],
-    ['Percepção', 'PRE'],
     ['Sobrevivência', 'INT'],
+    ['Percepção', 'PRE'],
     ['Persuasão', 'PRE'],
     ['Intimidação', 'PRE'],
     ['Enganação', 'PRE'],
@@ -41,7 +41,7 @@ const PERICIAS_COMBATE = [
 const SALVAGUARDAS = [
     ['Física', 'FIS'],
     ['Reflexos', 'AGI'],
-    ['Mental', 'INT'],
+    ['Tecnológica', 'INT'],
     ['Social', 'PRE']
 ];
 
@@ -80,7 +80,7 @@ function personagemPadrao() {
         salvaguardasTreinadas: {
             Física: false,
             Reflexos: false,
-            Mental: false,
+            Tecnológica: false,
             Social: false
         },
 
@@ -143,6 +143,23 @@ function migrarChavesAntigas(dados) {
             migrados[nova] = migrados[antiga];
         }
     });
+
+    // A salvaguarda "Mental" passou a se chamar "Tecnológica".
+    if (
+        migrados.salvaguardasTreinadas &&
+        'Mental' in migrados.salvaguardasTreinadas
+    ) {
+        const treinadas = {
+            ...migrados.salvaguardasTreinadas,
+            Tecnológica:
+                migrados.salvaguardasTreinadas.Tecnológica ??
+                migrados.salvaguardasTreinadas.Mental
+        };
+
+        delete treinadas.Mental;
+
+        migrados.salvaguardasTreinadas = treinadas;
+    }
 
     return migrados;
 }

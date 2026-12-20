@@ -8,7 +8,7 @@ Atributos são números que indicam as características básicas do seu personag
 - Intelecto **(INT)**
 - Presença **(PRE)**
 
-Os pontos destribuidos em um atributo servem para modificar o tamanho do dado que você roda quando usa um atributo específico, indo de 0 à 9, variando de um d4 até um d12 + d12.
+Os pontos distribuídos em um atributo servem para modificar o tamanho do dado que você roda quando usa um atributo específico, indo de 0 à 9, variando de um d4 até um d12 + d12.
 Essa mesma tabela também vale para as Perícias e Perícias de Combate, como serão posteriormente apresentadas.
 
 
@@ -36,36 +36,36 @@ Todas as perícias são atreladas a algum atributo de alguma maneira, sendo elas
 - Prestidigitação **(AGI)**
 - Pilotagem **(AGI)**
 - Tecnologia **(INT)**
-- Engenharia **(INT)**
 - Hacking **(INT)**
+- Engenharia **(INT)**
 - Investigação **(INT)**
 - Medicina **(INT)**
-- Percepção **(INT)**
 - Sobrevivência **(INT)**
+- Percepção **(PRE)**
 - Persuasão **(PRE)**
 - Intimidação **(PRE)**
 - Enganação **(PRE)**
 - Intuição **(PRE)**
 
-Os pontos destribuidos nas perícias seguem a mesma tabela dos atributos, variando o dado conforme ela.
+Os pontos distribuídos nas perícias seguem a mesma tabela dos atributos, variando o dado conforme ela.
 Durante uma rolagem de perícia, o mestre anunciará a perícia que você irá utilizar. Nesse momento, você rodará dois dados ao mesmo tempo, e ficará com o maior valor entre os dois, sendo o dado do seu atributo e o dado da sua perícia.
 
 ### Perícias de Combate
-Perícias de combate são uma subdivisão de perícias especializadas em combate. Assim como os Atributos ou Perícias, você também destribui pontos aqui, seguindo a mesma tabela anterior. São as perícias de combate:
+Perícias de combate são uma subdivisão de perícias especializadas em combate. Assim como os Atributos ou Perícias, você também distribui pontos aqui, seguindo a mesma tabela anterior. São as perícias de combate:
 
 - Luta **(FIS/AGI)**
 - Pontaria **(AGI)**
 - Tecnologia **(INT/PRE)**
 
 Durante uma jogada de ataque, você rodará um dado para tentar acertar o alvo, que segue a mesma lógica do dado de perícia. O valor deverá passar a Defesa (DEF) do alvo, sendo igual ou maior ao valor. Após isso, pode-se girar o dano.
-Vale ressaltar que, naquelas que usam dois, será usado referente à sua arma ou método de conjuração. Por exemplo, uma arma leve utilizará Agilidade invés de Físico, e dependendo da sua classe sua forma de usar técnicas ou habilidades será diferente.
+Vale ressaltar que, naquelas que usam dois, será usado referente à sua arma ou método de conjuração. Por exemplo, uma arma leve utilizará Agilidade em vez de Físico, e dependendo da sua especialização sua forma de usar técnicas ou habilidades será diferente.
 
 ## Salvaguardas
-Salvaguardas são, em outros RPG, conhecidas como Teste de Resistência. Salvaguardas são usadas na hora de resistir a alguma habilidade ou técnica usada contra você, e diferentemente dos Atributos e Perícias, você não destribui pontos nela, apenas marca ela como treinada. São as Salvaguardas:
+Salvaguardas são, em outros RPG, conhecidas como Teste de Resistência. Salvaguardas são usadas na hora de resistir a alguma habilidade ou técnica usada contra você, e diferentemente dos Atributos e Perícias, você não distribui pontos nela, apenas marca ela como treinada. São as Salvaguardas:
 
 - **Física (FIS):** veneno, doença, exaustão.
 - **Reflexos (AGI):** explosões, armadilhas.
-- **Mental/Tecnológica (INT):** ilusão, confusão, controle mental, hacking.
+- **Tecnológica (INT):** hacking, controle.
 - **Social (PRE):** manipulação, intimidação.
 
 Quando for anunciada uma rolagem de Salvaguarda, você rodará o dado do Atributo atrelado à ela. Caso você for treinado nela, você pode rodar dois dados do mesmo Atributo utilizado e ficar com o maior valor.
@@ -84,9 +84,9 @@ Uma falha crítica é quando os resultados são dois 1 ou 2, apenas se um dos da
 - **DEF:** 4 + AGI (considerando o revestimento leve)
 - **RD:** 0
 - **Limites:** o limite para atributos e perícias é 4.
-- **Atributos:** destribui 8 pontos.
-- **Perícias:** destribui 16 pontos.
-- **P. Combate:** destribui 6 pontos.
+- **Atributos:** distribui 8 pontos.
+- **Perícias:** distribui 16 pontos.
+- **P. Combate:** distribui 6 pontos.
 - **Equipamento Inicial:** uma arma primária, uma arma secundária, e um revestimento leve. Escolha mais 3 itens adicionais, a serem aprovados pelo mestre.
 - **Créditos:** todos começam com 300 créditos.
 - **Habilidade:** crie uma habilidade.
@@ -95,13 +95,13 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 
 
 ## Upando de Nível
-- **PV:** recebe o de acordo com classe.
-- **PD:** recebe o de acordo com classe.
+- **PV:** recebe o de acordo com a especialização.
+- **PD:** recebe o de acordo com a especialização.
 - **Limites:** aumenta em 1 a cada 3 níveis (3, 6, 9).
 - **Atributos:** recebe 1 ponto de atributo a cada nível par.
 - **Perícias:** recebe 1 pontos de perícia por nível.
 - **Combate:** recebe 1 ponto de combate a cada nível par.
-- **Técnicas:** crie uma a cada nível impar.
+- **Habilidade:** crie uma a cada nível ímpar.
 
 ## Níveis de Habilidade
 - **1° Nível:** Nível 1, custo de 2 PD.
@@ -115,8 +115,8 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 # Origens
 
 ## Humano
-- **Atributo:** receber +2 pontos para destribuir nos atributos.
-- **Perícia:** recebe +4 pontos para destribuir nas perícias.
+- **Atributo:** receber +2 pontos para distribuir nos atributos.
+- **Perícia:** recebe +4 pontos para distribuir nas perícias.
 - **Corpo Orgânico:** testes de hacking contra seu corpo são extremamente difíceis, mas não impossíveis.
 - **Improviso:** uma vez por cena, pode utilizar uma perícia diferente para realizar um teste, desde que justifique o motivo.
 - **Determinação:** uma vez por cena e duas vezes por descanso longo, pode repetir um teste que tenha falhado.
@@ -127,7 +127,7 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 - **Corpo Orgânico:** testes de hacking contra seu corpo são extremamente difíceis, mas não impossíveis.
 - **Traços Adicionais:** crie 2 características biológicas para seu corpo modificado geneticamente, com a aprovação do mestre. Podem ser, por exemplo, visão noturna, regeneração celular, etc.
 
-## Androide
+## Android
 - **Atributo:** +1 FIS e +1 PRE.
 - **Perícia:** você começa com 2 em Enganação e 2 em Furtividade ou Tecnologia.
 - **Corpo Mecânico:** é imune a doenças, venenos e efeitos biológicos.
@@ -189,7 +189,7 @@ A habilidade não torna você invisível e não impede que seja identificado por
 - **PV Inicial:** 8 + FIS
 - **PV por Nível:** 4 + FIS
 - **PD:** Começa com 5, aumentando em +5 a cada nível.
-- **Salvaguardas:** Mental (INT) ou Física (FIS). Recebe a outra no nível 5.
+- **Salvaguardas:** Tecnológica (INT) ou Física (FIS). Recebe a outra no nível 5.
 
 ### Sobrecarga Tecnológica (Nível 1)
 Você manipula os sistemas de seus equipamentos para potencializar temporariamente seus efeitos.
@@ -213,7 +213,7 @@ O efeito precisa ser aprovado pelo mestre.
 - **PV Inicial:** 8 + FIS
 - **PV por Nível:** 4 + FIS
 - **PD:** Começa com 6, aumentando em +6 a cada nível.
-- **Salvaguardas:** Mental (INT) ou Reflexos (AGI). Recebe a outra no nível 5.
+- **Salvaguardas:** Tecnológica (INT) ou Reflexos (AGI). Recebe a outra no nível 5.
 
 ### Golpe de Sistema (Nível 1)
 Você explora vulnerabilidades em sistemas e dispositivos conectados para auxiliar seus aliados.
@@ -224,7 +224,7 @@ Gaste 2 PD e escolha um dispositivo ou sistema tecnológico conectado próximo q
 
 ### Análise de Sistemas (Nível 3)
 Sua capacidade de identificar vulnerabilidades digitais foi aprimorada.
-Você recebe aumenta +1 passo em testes de Hacking.
+Você recebe +1 passo em testes de Hacking.
 Além disso, ao examinar um dispositivo conectado, consegue identificar suas funções básicas, seu estado de funcionamento e possíveis falhas sem precisar realizar uma invasão.
 
 ### Invasão Avançada (Nível 5)
@@ -237,7 +237,7 @@ A habilidade não ignora sistemas de segurança ou criptografia. O teste ainda p
 - **PV Inicial:** 8 + FIS
 - **PV por Nível:** 4 + FIS
 - **PD:** Começa com 5, aumentando em +5 a cada nível.
-- **Salvaguardas:** Social (PRE) ou Mental (INT). Recebe a outra no nível 5.
+- **Salvaguardas:** Social (PRE) ou Tecnológica (INT). Recebe a outra no nível 5.
 
 ### Intervenção Médica (Nível 1)
 Você utiliza seus conhecimentos médicos e equipamentos para restaurar a saúde de seus aliados ou tratar condições adversas.
@@ -254,4 +254,4 @@ Além disso, consegue identificar doenças, ferimentos, intoxicações e altera�
 ### Cirurgia de Campo (Nível 5)
 Gastando 5 PD e tendo pelo menos um kit médico, você pode realizar um procedimento emergencial em um aliado.
 O aliado recupera 10 PV adicionais.
-Essa habilidade só pode ser utilizada duas vez por descanso em cada personagem e exige que o médico perto do aliado.
+Essa habilidade só pode ser utilizada duas vezes por descanso em cada personagem e exige que o médico esteja perto do aliado.
