@@ -19,14 +19,16 @@
     --destaque-origens: rgba(155, 92, 255, .45);
     --critico: #3FAFE0;
     --falha: #D07A9A;
-    --raio: 12px;
-    --raio-pequeno: 8px;
-    --raio-medio: 10px;
-    --movimento: .15s ease;
-    --sombra: 0 12px 32px rgba(0, 0, 0, .35);
+    --raio: 14px;
+    --raio-pequeno: 10px;
+    --raio-medio: 12px;
+    --movimento: .16s ease;
+    --sombra: 0 10px 28px rgba(0, 0, 0, .22);
+    --fonte-titulo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fonte-corpo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Reset leve, tipografia e fundo da página. */
+/* Base tipográfica: Inter em todo o site, com fallback do sistema. */
 * {
     box-sizing: border-box;
 }
@@ -35,12 +37,12 @@ body {
     margin: 0;
     min-height: 100vh;
     background: radial-gradient(
-        ellipse at top,
+        ellipse 85% 45% at 50% -10%,
         #17102A 0,
-        var(--fundo) 42rem
+        var(--fundo) 65%
     );
     color: var(--texto);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 16px/1.6 var(--fonte-corpo);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
 }
@@ -49,21 +51,25 @@ h1, h2, h3, p {
     margin-top: 0;
 }
 
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    letter-spacing: -.015em;
+}
+
 h1 {
     margin-bottom: 0;
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    letter-spacing: .04em;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
 
 h2 {
     margin: 0;
-    font-size: 1.2rem;
-    letter-spacing: .015em;
+    font-size: 1.25rem;
 }
 
 h3 {
     margin-bottom: .5rem;
-    font-size: 1rem;
+    font-size: 1.05rem;
 }
 
 /* Títulos de seção com uma marca discreta na cor de destaque. */
@@ -81,23 +87,22 @@ h3 {
 .contadorPontos {
     margin-left: auto;
     color: var(--texto-secundario);
-    font-size: .82rem;
+    font-family: var(--fonte-corpo);
+    font-size: .8rem;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
     letter-spacing: 0;
 }
 
 .painel > h2::before,
 .blocoTexto h3::before {
     content: '';
-    width: 3px;
-    height: 1.05em;
+    width: 2px;
+    height: .95em;
     flex: 0 0 auto;
     border-radius: 2px;
     background: var(--destaque);
-}
-
-textarea {
-    resize: vertical;
+    opacity: .85;
 }
 
 button, input, select, textarea {
@@ -118,20 +123,19 @@ button, label.botaoArquivo {
     justify-content: space-between;
     gap: 1.25rem;
     flex-wrap: wrap;
-    padding: 1.25rem clamp(1rem, 4vw, 3rem);
-    border-bottom: 1px solid rgba(155, 92, 255, .28);
-    background: rgba(10, 10, 15, .92);
+    padding: 1.15rem clamp(1rem, 4vw, 3rem);
+    box-shadow: 0 1px 0 rgba(154, 155, 176, .12);
+    background: rgba(10, 10, 15, .9);
     backdrop-filter: blur(8px);
 }
 
 .marca {
     display: grid;
-    gap: .15rem;
+    gap: .1rem;
 }
 
 .marca h1 {
     color: var(--destaque);
-    text-shadow: 0 0 18px rgba(155, 92, 255, .35);
 }
 
 .acoes {
@@ -144,18 +148,17 @@ button, label.botaoArquivo {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    border: 1px solid var(--borda-forte);
+    border: 0;
     border-radius: var(--raio-pequeno);
-    padding: .62rem .9rem;
+    padding: .65rem 1rem;
     background: var(--superficie-elevada);
     color: var(--texto);
     cursor: pointer;
     text-decoration: none;
-    transition: border-color var(--movimento), background var(--movimento), transform var(--movimento);
+    transition: background var(--movimento), transform var(--movimento);
 }
 
 .botao:hover {
-    border-color: var(--destaque);
     background: var(--superficie-sobre);
 }
 
@@ -165,9 +168,8 @@ button, label.botaoArquivo {
 
 .primario {
     background: var(--destaque);
-    border-color: var(--destaque);
     color: #0A0A0F;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .primario:hover {
@@ -176,37 +178,39 @@ button, label.botaoArquivo {
 
 .perigo {
     color: #C9A8F0;
-    border-color: #4A2E6B;
-    background: transparent;
+    background: rgba(155, 92, 255, .1);
+}
+
+.perigo:hover {
+    background: rgba(155, 92, 255, .2);
 }
 
 .pequeno {
-    padding: .35rem .65rem;
+    padding: .4rem .7rem;
     font-size: .85rem;
 }
 
-/* Grade central e cartões de seção. */
+/* Grade central e seções. */
 .grade {
-    width: min(1280px, 100%);
-    margin: 1.5rem auto 8rem;
+    width: min(1240px, 100%);
+    margin: 1.25rem auto 3rem;
     padding: 0 1rem;
     display: grid;
-    gap: 1.1rem;
+    gap: 1rem;
 }
 
 .painel {
-    padding: clamp(1rem, 2vw, 1.6rem);
+    padding: clamp(1rem, 2.4vw, 1.75rem);
     background: linear-gradient(
-        145deg,
+        160deg,
         var(--superficie),
         var(--superficie-suave)
     );
-    border: 1px solid var(--borda);
     border-radius: var(--raio);
     box-shadow: var(--sombra);
 }
 
-/* Campos comuns, rótulos e estados de foco. */
+/* Campos comuns: linhas discretas no lugar de caixas por toda parte. */
 label {
     display: grid;
     gap: .4rem;
@@ -216,67 +220,80 @@ label {
 
 .campos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
     gap: 1rem;
 }
 
 input, select, textarea {
     width: 100%;
     min-width: 0;
-    padding: .68rem .75rem;
+    padding: .62rem .15rem;
     color: var(--texto);
-    background: #0E0E16;
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-pequeno);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(154, 155, 176, .28);
+    border-radius: 0;
     transition: border-color var(--movimento), background var(--movimento);
 }
 
 input:hover, select:hover, textarea:hover {
-    border-color: var(--borda-forte);
+    border-color: rgba(154, 155, 176, .55);
 }
 
 input:focus, select:focus, textarea:focus,
-button:focus-visible, .botao:focus-visible {
+button:focus-visible, .botao:focus-visible, .botaoPonto:focus-visible {
     outline: 2px solid var(--destaque);
     outline-offset: 2px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--destaque);
+    background: var(--destaque-suave);
+    border-radius: 4px 4px 0 0;
 }
 
 input[readonly] {
     color: var(--texto-secundario);
     cursor: not-allowed;
-    background: #171826;
+    background: var(--superficie-elevada);
 }
 
-/* Nível recebe destaque próprio. */
+/* Nível recebe destaque próprio, com o número centralizado. */
 .campoNivel input {
     color: var(--destaque);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
     background: var(--destaque-suave);
+    border-radius: 4px 4px 0 0;
 }
 
 textarea {
     min-height: 5rem;
+    resize: vertical;
+    padding: .75rem .85rem;
+    background: var(--superficie-suave);
+    border-bottom: 0;
+    border-radius: var(--raio-pequeno);
 }
 
-/* Cartões de atributos. */
+/* Cartões de atributos, perícias e salvaguardas. */
 .gradeAtributos {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: .8rem;
 }
 
-/* Base compartilhada: atributos, perícias e salvaguardas. */
 .cartaoAtributo,
 .cartaoPericia,
 .cartaoSalvaguarda {
     display: flex;
     align-items: center;
-    gap: .75rem;
-    padding: .85rem;
-    border: 1px solid var(--borda);
+    gap: .7rem;
+    padding: .8rem .9rem;
     border-radius: var(--raio-medio);
     background: var(--superficie-elevada);
-    transition: border-color var(--movimento), background var(--movimento);
+    transition: background var(--movimento), box-shadow var(--movimento);
 }
 
 .cartaoAtributo,
@@ -287,14 +304,13 @@ textarea {
 .cartaoAtributo:hover,
 .cartaoPericia:hover,
 .cartaoSalvaguarda:hover {
-    border-color: var(--borda-forte);
     background: var(--superficie-sobre);
 }
 
 .cartaoAtributo:focus-within,
 .cartaoPericia:focus-within,
 .cartaoSalvaguarda:focus-within {
-    border-color: var(--destaque);
+    box-shadow: inset 0 0 0 1px var(--destaque-origens);
 }
 
 .botaoAtributo {
@@ -319,39 +335,19 @@ textarea {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 2.5rem;
-    padding: .1rem .45rem;
-    border: 1px solid var(--destaque-origens);
+    min-width: 2.4rem;
+    padding: .1rem .4rem;
     border-radius: var(--raio-pequeno);
     background: var(--destaque-suave);
+    color: var(--destaque);
     text-align: center;
 }
 
 .etiquetaDado {
-    color: var(--destaque);
-    font-size: 1.35rem;
-    font-weight: 800;
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 700;
     transition: color var(--movimento);
-}
-
-.pontosAtributo {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-}
-
-.pontosAtributo input {
-    width: 4rem;
-    text-align: center;
-}
-
-/* Grade compartilhada por perícias e salvaguardas. */
-.gradePericias,
-.gradeSalvaguardas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: .75rem;
 }
 
 .botaoRolagem {
@@ -359,7 +355,7 @@ textarea {
     flex: 1;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem;
+    gap: .7rem;
     min-width: 0;
     padding: 0;
     color: var(--texto);
@@ -381,7 +377,7 @@ textarea {
 
 .botaoRolagem strong {
     flex: 0 0 auto;
-    color: var(--destaque);
+    font-variant-numeric: tabular-nums;
     transition: color var(--movimento);
 }
 
@@ -393,17 +389,66 @@ textarea {
     color: var(--destaque-sobre);
 }
 
-/* Campo de pontos das perícias. */
-.pontosPericia {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+/* Controles de pontos comuns a atributos e perícias. */
+.gradePericias,
+.gradeSalvaguardas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: .75rem;
 }
 
+.controlePontos,
+.pontosPericia {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: .35rem;
+}
+
+.controlePontos input,
 .pontosPericia input {
-    width: 3.5rem;
-    padding: .5rem;
+    width: 2.6rem;
+    padding: .35rem .2rem;
     text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.controlePontos input[type="number"],
+.pontosPericia input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.controlePontos input[type="number"]::-webkit-inner-spin-button,
+.controlePontos input[type="number"]::-webkit-outer-spin-button,
+.pontosPericia input[type="number"]::-webkit-inner-spin-button,
+.pontosPericia input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.botaoPonto {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(155, 92, 255, .14);
+    color: var(--destaque);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--movimento), color var(--movimento);
+}
+
+.botaoPonto:hover {
+    background: var(--destaque);
+    color: #0A0A0F;
 }
 
 /* Salvaguardas: nome e dado à esquerda, caixa de seleção à direita. */
@@ -430,20 +475,37 @@ textarea {
 }
 
 /* Recursos, habilidades e áreas de texto. */
-.gradeRecursos,
-.gradeMagias {
+.gradeRecursos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     gap: 1.1rem;
-}
-
-.gradeMagias {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 .gradeRecursos > label input {
     font-size: 1.05rem;
     font-weight: 600;
+}
+
+.gradeMagias {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.gradeMagias label > span {
+    color: var(--texto);
+    font-size: .9rem;
+    line-height: 1.35;
+}
+
+.gradeMagias small {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: .74rem;
+}
+
+.gradeMagias textarea {
+    min-height: 6rem;
 }
 
 .blocoTexto + .blocoTexto {
@@ -454,7 +516,7 @@ textarea {
     margin-top: .25rem;
 }
 
-/* Histórico de rolagens fixo. */
+/* Histórico de rolagens (reservado para uso futuro). */
 .registroRolagens {
     position: fixed;
     right: 1rem;
@@ -464,7 +526,6 @@ textarea {
     overflow: auto;
     padding: .85rem;
     background: rgba(10, 10, 15, .97);
-    border: 1px solid var(--borda-forte);
     border-radius: var(--raio);
     box-shadow: var(--sombra);
     backdrop-filter: blur(8px);
@@ -479,7 +540,7 @@ textarea {
 
 .entradaRegistro {
     padding: .5rem 0;
-    border-top: 1px solid var(--borda);
+    box-shadow: inset 0 1px 0 rgba(154, 155, 176, .12);
     animation: entrada-registro-aparece .18s ease-out;
 }
 
@@ -501,7 +562,7 @@ textarea {
 }
 
 .entradaRegistro.critico strong {
-    background: rgba(63, 175, 224, .12);
+    background: var(--destaque-2-suave);
     color: var(--critico);
 }
 
@@ -515,19 +576,21 @@ textarea {
     font-size: .78rem;
 }
 
-/* Tablets: mais espaço por cartão e histórico fora da sobreposição. */
-@media (max-width: 900px) {
+/* Tablet: cartões mais largos e histórico fora da sobreposição. */
+@media (max-width: 1100px) {
     .gradeAtributos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .gradeMagias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
     .gradePericias,
     .gradeSalvaguardas {
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    }
-
-    .grade {
-        margin: 1rem auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .registroRolagens {
@@ -539,7 +602,7 @@ textarea {
 }
 
 /* Celulares: cabeçalho compacto e ações distribuídas em duas fileiras. */
-@media (max-width: 760px) {
+@media (max-width: 700px) {
     .barraSuperior {
         position: static;
         align-items: flex-start;
@@ -553,9 +616,23 @@ textarea {
     .acoes > * {
         flex: 1;
     }
+
+    .campos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade {
+        margin: 1rem auto 2.5rem;
+        gap: .9rem;
+    }
+
+    .gradeMagias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-@media (max-width: 480px) {
+/* Celulares estreitos: uma coluna por cartão e botões de toque maiores. */
+@media (max-width: 520px) {
     .barraSuperior,
     .grade {
         padding-left: .75rem;
@@ -565,6 +642,7 @@ textarea {
     .acoes {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem;
     }
 
     .acoes > * {
@@ -576,18 +654,32 @@ textarea {
     }
 
     .botao {
-        padding: .55rem .7rem;
+        padding: .6rem .7rem;
         font-size: .9rem;
     }
 
-    .gradeAtributos {
-        grid-template-columns: 1fr;
-    }
-
+    .campos,
+    .gradeAtributos,
     .gradePericias,
     .gradeSalvaguardas,
     .gradeMagias {
         grid-template-columns: 1fr;
+    }
+
+    .gradeRecursos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cartaoAtributo,
+    .cartaoPericia,
+    .cartaoSalvaguarda {
+        padding: .7rem .75rem;
+        gap: .55rem;
+    }
+
+    .botaoPonto {
+        width: 2rem;
+        height: 2rem;
     }
 
     .registroRolagens {
@@ -596,7 +688,20 @@ textarea {
     }
 }
 
-/* Telas grandes: aproveita melhor a largura disponível. */
+@media (max-width: 360px) {
+    .gradeRecursos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (pointer: coarse) {
+    .botaoPonto {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+}
+
+/* Telas grandes: mais respiro entre as seções. */
 @media (min-width: 1400px) {
     .grade {
         gap: 1.25rem;

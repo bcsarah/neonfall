@@ -323,7 +323,8 @@ function renderizarAtributos() {
                 </span>
             </div>
 
-            <div class="pontosAtributo">
+            <div class="controlePontos">
+                <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir pontos de ${nome}">&minus;</button>
                 <input
                     data-atributo="${chave}"
                     aria-label="Pontos de ${nome}"
@@ -332,6 +333,7 @@ function renderizarAtributos() {
                     max="${limitePontosPorNivel()}"
                     value="${pontosAtributo(chave)}"
                 >
+                <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar pontos de ${nome}">+</button>
             </div>
         `;
 
@@ -363,11 +365,12 @@ function renderizarPericias(lista, idRaiz) {
             <strong>${dadoPericia(nome)}</strong>
         `;
 
-        const etiqueta = document.createElement('label');
+        const controle = document.createElement('div');
 
-        etiqueta.className = 'pontosPericia';
+        controle.className = 'pontosPericia';
 
-        etiqueta.innerHTML = `
+        controle.innerHTML = `
+            <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir pontos em ${nome}">&minus;</button>
             <input
                 data-pontos-pericia="${nome}"
                 aria-label="Pontos em ${nome}"
@@ -376,9 +379,10 @@ function renderizarPericias(lista, idRaiz) {
                 max="${limitePontosPorNivel()}"
                 value="${pontosPericia(nome)}"
             >
+            <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar pontos em ${nome}">+</button>
         `;
 
-        cartao.append(info, etiqueta);
+        cartao.append(info, controle);
         raiz.append(cartao);
     });
 }
@@ -670,6 +674,31 @@ document.addEventListener('input', evento => {
 
         salvarLocal();
     }
+});
+
+// Botões de mais e menos ajustam os pontos em todas as plataformas.
+document.addEventListener('click', evento => {
+    const botao = evento.target.closest('[data-ajuste]');
+
+    if (!botao) {
+        return;
+    }
+
+    const entrada = botao.parentElement.querySelector('input');
+
+    if (!entrada) {
+        return;
+    }
+
+    const limite = Number(entrada.max) || 0;
+    const atual = Number(entrada.value) || 0;
+    const proximo = Math.max(
+        0,
+        Math.min(limite, atual + Number(botao.dataset.ajuste))
+    );
+
+    entrada.value = proximo;
+    entrada.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
 // Atualiza os dados exibidos nas salvaguardas.
