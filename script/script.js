@@ -76,6 +76,7 @@ function personagemPadrao() {
         },
 
         pericias: {},
+        periciasCombate: {},
 
         salvaguardasTreinadas: {
             Física: false,
@@ -96,11 +97,11 @@ function personagemPadrao() {
         inventario: '',
 
         habilidades: {
-            0: '',
-            1: '',
-            2: '',
-            3: '',
-            4: ''
+            '0': '',
+            '1': '',
+            '2': '',
+            '3': '',
+            '4': ''
         },
 
         anotacoes: ''
@@ -196,6 +197,11 @@ function normalizarPersonagem(dados) {
             ...(dados.pericias || {})
         },
 
+        periciasCombate: {
+            ...base.periciasCombate,
+            ...(dados.periciasCombate || {})
+        },
+
         salvaguardasTreinadas: {
             ...base.salvaguardasTreinadas,
             ...(dados.salvaguardasTreinadas || {})
@@ -230,6 +236,13 @@ function normalizarPersonagem(dados) {
         );
     });
 
+    Object.keys(personagemNormalizado.periciasCombate).forEach(nome => {
+        personagemNormalizado.periciasCombate[nome] = Math.max(
+            0,
+            Math.min(limite, Number(personagemNormalizado.periciasCombate[nome]) || 0)
+        );
+    });
+
     return personagemNormalizado;
 }
 
@@ -258,6 +271,13 @@ function aplicarLimiteDePontos() {
         personagem.pericias[nome] = Math.max(
             0,
             Math.min(limite, Number(personagem.pericias[nome]) || 0)
+        );
+    });
+
+    Object.keys(personagem.periciasCombate).forEach(nome => {
+        personagem.periciasCombate[nome] = Math.max(
+            0,
+            Math.min(limite, Number(personagem.periciasCombate[nome]) || 0)
         );
     });
 }
@@ -293,12 +313,12 @@ function dadoAtributo(chave) {
     return dadoPorPontos(pontosAtributo(chave));
 }
 
-function pontosPericia(nome) {
-    return Number(personagem.pericias[nome]) || 0;
+function pontosPericia(nome, tipo = 'pericias') {
+    return Number((personagem[tipo] || {})[nome]) || 0;
 }
 
-function dadoPericia(nome) {
-    return dadoPorPontos(pontosPericia(nome));
+function dadoPericia(nome, tipo = 'pericias') {
+    return dadoPorPontos(pontosPericia(nome, tipo));
 }
 
 
@@ -343,7 +363,7 @@ function renderizarAtributos() {
 }
 
 // Monta perícias comuns e de combate.
-function renderizarPericias(lista, idRaiz) {
+function renderizarPericias(lista, idRaiz, tipo = 'pericias') {
     const raiz = document.querySelector(idRaiz);
 
     raiz.innerHTML = '';
@@ -357,13 +377,14 @@ function renderizarPericias(lista, idRaiz) {
 
         info.className = 'botaoRolagem';
         info.dataset.pericia = nome;
+        info.dataset.tipoPericia = tipo;
         info.dataset.atributo = atributo;
 
         info.innerHTML = `
             <span class="nomeRolagem">
                 ${nome} <small>(${atributo})</small>
             </span>
-            <strong>${dadoPericia(nome)}</strong>
+            <strong>${dadoPericia(nome, tipo)}</strong>
         `;
 
         const controle = document.createElement('div');
@@ -374,11 +395,12 @@ function renderizarPericias(lista, idRaiz) {
             <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir pontos em ${nome}">&minus;</button>
             <input
                 data-pontos-pericia="${nome}"
+                data-tipo-pericia="${tipo}"
                 aria-label="Pontos em ${nome}"
                 type="number"
                 min="0"
                 max="${limitePontosPorNivel()}"
-                value="${pontosPericia(nome)}"
+                value="${pontosPericia(nome, tipo)}"
             >
             <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar pontos em ${nome}">+</button>
         `;
@@ -437,8 +459,8 @@ function renderizarSalvaguardas() {
 function renderizar() {
     renderizarAtributos();
 
-    renderizarPericias(PERICIAS, '#pericias');
-    renderizarPericias(PERICIAS_COMBATE, '#periciasCombate');
+    renderizarPericias(PERICIAS, '#pericias', 'pericias');
+    renderizarPericias(PERICIAS_COMBATE, '#periciasCombate', 'periciasCombate');
 
     renderizarSalvaguardas();
 
@@ -470,7 +492,10 @@ function lerCampos() {
         const chave = elemento.dataset.campo;
 
         if (elemento.type === 'number') {
-            personagem[chave] = Number(elemento.value) || 0;
+            const minimo = elemento.min === '' ? -Infinity : Number(elemento.min);
+            const maximo = elemento.max === '' ? Infinity : Number(elemento.max);
+            const valor = Number(elemento.value) || 0;
+            personagem[chave] = Math.max(minimo, Math.min(maximo, valor));
         } else {
             personagem[chave] = elemento.value;
         }
@@ -633,16 +658,21 @@ document.addEventListener('input', evento => {
 
     } else if (evento.target.matches('[data-pontos-pericia]')) {
         const nome = evento.target.dataset.pontosPericia;
+        const tipo = evento.target.dataset.tipoPericia || 'pericias';
         const limite = limitePontosPorNivel();
 
-        personagem.pericias[nome] = Math.max(
+        if (!personagem[tipo]) {
+            personagem[tipo] = {};
+        }
+
+        personagem[tipo][nome] = Math.max(
             0,
             Math.min(limite, Number(evento.target.value) || 0)
         );
-        evento.target.value = personagem.pericias[nome];
+        evento.target.value = personagem[tipo][nome];
 
         // Atualiza o dado exibido sem recriar os campos.
-        atualizarDadoPericia(nome);
+        atualizarDadoPericia(nome, tipo);
         atualizarTotais();
 
         salvarLocal();
@@ -658,12 +688,21 @@ document.addEventListener('input', evento => {
             aplicarLimiteDePontos();
             atualizarLimitesNosCampos();
             renderizarAtributos();
-            renderizarPericias(PERICIAS, '#pericias');
-            renderizarPericias(PERICIAS_COMBATE, '#periciasCombate');
+            renderizarPericias(PERICIAS, '#pericias', 'pericias');
+            renderizarPericias(PERICIAS_COMBATE, '#periciasCombate', 'periciasCombate');
             renderizarSalvaguardas();
             atualizarTotais();
         } else {
-            personagem[evento.target.dataset.campo] = evento.target.value;
+            if (evento.target.type === 'number') {
+                const minimo = evento.target.min === '' ? -Infinity : Number(evento.target.min);
+                const maximo = evento.target.max === '' ? Infinity : Number(evento.target.max);
+                personagem[evento.target.dataset.campo] = Math.max(
+                    minimo,
+                    Math.min(maximo, Number(evento.target.value) || 0)
+                );
+            } else {
+                personagem[evento.target.dataset.campo] = evento.target.value;
+            }
         }
 
         salvarLocal();
@@ -723,9 +762,9 @@ function totalAtributos() {
     );
 }
 
-function totalPericiasLista(lista) {
+function totalPericiasLista(lista, tipo = 'pericias') {
     return lista.reduce(
-        (soma, [nome]) => soma + pontosPericia(nome),
+        (soma, [nome]) => soma + pontosPericia(nome, tipo),
         0
     );
 }
@@ -740,22 +779,26 @@ function atualizarTotais() {
     }
 
     if (pericias) {
-        pericias.textContent = `${totalPericiasLista(PERICIAS)} pts`;
+        pericias.textContent = `${totalPericiasLista(PERICIAS, 'pericias')} pts`;
     }
 
     if (combate) {
-        combate.textContent = `${totalPericiasLista(PERICIAS_COMBATE)} pts`;
+        combate.textContent = `${totalPericiasLista(PERICIAS_COMBATE, 'periciasCombate')} pts`;
     }
 }
 
 // Atualiza o dado de uma perícia específica.
-function atualizarDadoPericia(nome) {
+function atualizarDadoPericia(nome, tipo = 'pericias') {
     document.querySelectorAll('[data-pericia]').forEach(info => {
         if (info.dataset.pericia !== nome) {
             return;
         }
 
-        info.querySelector('strong').textContent = dadoPericia(nome);
+        if ((info.dataset.tipoPericia || 'pericias') !== tipo) {
+            return;
+        }
+
+        info.querySelector('strong').textContent = dadoPericia(nome, tipo);
     });
 }
 
