@@ -259,6 +259,22 @@ input[readonly] {
 }
 
 /* Nível recebe destaque próprio, com o número centralizado. */
+.campoNivel {
+    display: grid;
+    gap: .4rem;
+    color: var(--texto-secundario);
+    font-size: .88rem;
+    text-align: center;
+}
+
+.campoNivel .controlePontos {
+    justify-content: center;
+}
+
+.campoNivel .controlePontos input {
+    width: 5rem;
+}
+
 .campoNivel input {
     color: var(--destaque);
     font-weight: 700;

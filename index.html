@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#0A0A0F">
         <title>Neonfall</title>
+        <link rel="icon" href="images/neonfall.png" type="image/png">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,10 +79,14 @@
                         </select>
                     </label>
 
-                    <label class="campoNivel">
-                        Nível
-                        <input data-campo="nivel" type="number" min="1" max="10" value="1">
-                    </label>
+                    <div class="campoNivel">
+                        <label for="campo-nivel">Nível</label>
+                        <div class="controlePontos">
+                            <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir nível">&minus;</button>
+                            <input id="campo-nivel" data-campo="nivel" type="number" min="1" max="10" value="1">
+                            <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar nível">+</button>
+                        </div>
+                    </div>
                 </div>
             </section>
 

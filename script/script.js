@@ -691,10 +691,11 @@ document.addEventListener('click', evento => {
         return;
     }
 
-    const limite = Number(entrada.max) || 0;
+    const minimo = entrada.min === '' ? -Infinity : Number(entrada.min);
+    const limite = entrada.max === '' ? Infinity : Number(entrada.max);
     const atual = Number(entrada.value) || 0;
     const proximo = Math.max(
-        0,
+        minimo,
         Math.min(limite, atual + Number(botao.dataset.ajuste))
     );
 
