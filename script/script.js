@@ -1,10 +1,6 @@
 // Neonfall: estado da ficha e persistência local.
 
 const CHAVE_ARMAZENAMENTO = 'neonfall-personagem-v1';
-const CHAVES_ANTIGAS = [
-    'everwinter-personagem-v5',
-    'everwinter-character-v5'
-];
 
 const NOMES_ATRIBUTOS = {
     FIS: 'Físico',
@@ -108,80 +104,9 @@ function personagemPadrao() {
     };
 }
 
-// Converte fichas antigas para os nomes atuais dos campos.
-function migrarChavesAntigas(dados) {
-    const mapa = {
-        name: 'nome',
-        class: 'especializacao',
-        classe: 'especializacao',
-        linha: 'origem',
-        race: 'origem',
-        raca: 'origem',
-        origens: 'origem',
-        currentHp: 'pvAtuais',
-        maxHp: 'pvMaximos',
-        currentMp: 'pdAtuais',
-        maxMp: 'pdMaximos',
-        pmAtuais: 'pdAtuais',
-        pmMaximos: 'pdMaximos',
-        defense: 'defesa',
-        damageReduction: 'reducaoDano',
-        money: 'creditos',
-        reis: 'creditos',
-        equipment: 'equipamentos',
-        inventory: 'inventario',
-        spells: 'habilidades',
-        magias: 'habilidades',
-        notes: 'anotacoes',
-        skills: 'pericias',
-        attributes: 'atributos',
-        trainedSaves: 'salvaguardasTreinadas'
-    };
-
-    const migrados = { ...dados };
-
-    Object.entries(mapa).forEach(([antiga, nova]) => {
-        if (!(nova in migrados) && antiga in migrados) {
-            migrados[nova] = migrados[antiga];
-        }
-    });
-
-    // A salvaguarda "Mental" passou a se chamar "Tecnológica".
-    if (
-        migrados.salvaguardasTreinadas &&
-        'Mental' in migrados.salvaguardasTreinadas
-    ) {
-        const treinadas = {
-            ...migrados.salvaguardasTreinadas,
-            Tecnológica:
-                migrados.salvaguardasTreinadas.Tecnológica ??
-                migrados.salvaguardasTreinadas.Mental
-        };
-
-        delete treinadas.Mental;
-
-        migrados.salvaguardasTreinadas = treinadas;
-    }
-
-    return migrados;
-}
-
 // Normaliza fichas importadas e preenche campos ausentes.
 function normalizarPersonagem(dados) {
-    dados = migrarChavesAntigas(dados);
     const base = personagemPadrao();
-
-    // Migra XP antigo para nível manual (1-10).
-    if (dados.nivel === undefined && dados.xp !== undefined) {
-        const tabela = [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200];
-        let nivel = 1;
-        tabela.forEach((limite, indice) => {
-            if (Number(dados.xp) >= limite) {
-                nivel = indice + 1;
-            }
-        });
-        dados.nivel = Math.min(10, nivel);
-    }
 
     const personagemNormalizado = {
         ...base,
@@ -222,26 +147,18 @@ function normalizarPersonagem(dados) {
 
     const limite = limitePontosPorNivel(personagemNormalizado.nivel);
 
-    Object.keys(personagemNormalizado.atributos).forEach(chave => {
-        personagemNormalizado.atributos[chave] = Math.max(
-            0,
-            Math.min(limite, Number(personagemNormalizado.atributos[chave]) || 0)
-        );
-    });
-
-    Object.keys(personagemNormalizado.pericias).forEach(nome => {
-        personagemNormalizado.pericias[nome] = Math.max(
-            0,
-            Math.min(limite, Number(personagemNormalizado.pericias[nome]) || 0)
-        );
-    });
-
-    Object.keys(personagemNormalizado.periciasCombate).forEach(nome => {
-        personagemNormalizado.periciasCombate[nome] = Math.max(
-            0,
-            Math.min(limite, Number(personagemNormalizado.periciasCombate[nome]) || 0)
-        );
-    });
+    personagemNormalizado.atributos = limparMapaPontos(
+        personagemNormalizado.atributos,
+        limite
+    );
+    personagemNormalizado.pericias = limparMapaPontos(
+        personagemNormalizado.pericias,
+        limite
+    );
+    personagemNormalizado.periciasCombate = limparMapaPontos(
+        personagemNormalizado.periciasCombate,
+        limite
+    );
 
     return personagemNormalizado;
 }
@@ -257,29 +174,26 @@ function limitePontosPorNivel(nivel = personagem.nivel) {
     return 4 + Math.floor(nivelNormalizado / 3);
 }
 
+function limparMapaPontos(objeto, limite = Infinity) {
+    const limpo = {};
+
+    Object.entries(objeto || {}).forEach(([chave, valor]) => {
+        const numero = Math.max(0, Math.min(limite, Number(valor) || 0));
+
+        if (numero !== 0) {
+            limpo[chave] = numero;
+        }
+    });
+
+    return limpo;
+}
+
 function aplicarLimiteDePontos() {
     const limite = limitePontosPorNivel();
 
-    Object.keys(personagem.atributos).forEach(chave => {
-        personagem.atributos[chave] = Math.max(
-            0,
-            Math.min(limite, Number(personagem.atributos[chave]) || 0)
-        );
-    });
-
-    Object.keys(personagem.pericias).forEach(nome => {
-        personagem.pericias[nome] = Math.max(
-            0,
-            Math.min(limite, Number(personagem.pericias[nome]) || 0)
-        );
-    });
-
-    Object.keys(personagem.periciasCombate).forEach(nome => {
-        personagem.periciasCombate[nome] = Math.max(
-            0,
-            Math.min(limite, Number(personagem.periciasCombate[nome]) || 0)
-        );
-    });
+    personagem.atributos = limparMapaPontos(personagem.atributos, limite);
+    personagem.pericias = limparMapaPontos(personagem.pericias, limite);
+    personagem.periciasCombate = limparMapaPontos(personagem.periciasCombate, limite);
 }
 
 function atualizarLimitesNosCampos() {
@@ -515,6 +429,11 @@ function salvarLocal() {
         Math.min(10, Number(personagem.nivel) || 1)
     );
 
+    const limite = limitePontosPorNivel();
+    personagem.atributos = limparMapaPontos(personagem.atributos, limite);
+    personagem.pericias = limparMapaPontos(personagem.pericias, limite);
+    personagem.periciasCombate = limparMapaPontos(personagem.periciasCombate, limite);
+
     localStorage.setItem(
         CHAVE_ARMAZENAMENTO,
         JSON.stringify(personagem)
@@ -524,16 +443,7 @@ function salvarLocal() {
 // Carrega a ficha armazenada.
 function carregarLocal() {
     try {
-        let salvo = localStorage.getItem(CHAVE_ARMAZENAMENTO);
-
-        if (!salvo) {
-            for (const chave of CHAVES_ANTIGAS) {
-                salvo = localStorage.getItem(chave);
-                if (salvo) {
-                    break;
-                }
-            }
-        }
+        const salvo = localStorage.getItem(CHAVE_ARMAZENAMENTO);
 
         if (salvo) {
             personagem = normalizarPersonagem(JSON.parse(salvo));
@@ -555,6 +465,11 @@ function exportarJSON() {
         1,
         Math.min(10, Number(personagem.nivel) || 1)
     );
+
+    const limite = limitePontosPorNivel();
+    personagem.atributos = limparMapaPontos(personagem.atributos, limite);
+    personagem.pericias = limparMapaPontos(personagem.pericias, limite);
+    personagem.periciasCombate = limparMapaPontos(personagem.periciasCombate, limite);
 
     const arquivoBlob = new Blob(
         [JSON.stringify(personagem, null, 4)],
@@ -638,11 +553,17 @@ document.addEventListener('input', evento => {
         const chave = evento.target.dataset.atributo;
         const limite = limitePontosPorNivel();
 
-        personagem.atributos[chave] = Math.max(
+        const valor = Math.max(
             0,
             Math.min(limite, Number(evento.target.value) || 0)
         );
-        evento.target.value = personagem.atributos[chave];
+
+        if (valor === 0) {
+            delete personagem.atributos[chave];
+        } else {
+            personagem.atributos[chave] = valor;
+        }
+        evento.target.value = valor;
 
         // Atualiza o dado do atributo sem recriar o campo.
         const cartao = evento.target.closest('.cartaoAtributo');
@@ -665,11 +586,17 @@ document.addEventListener('input', evento => {
             personagem[tipo] = {};
         }
 
-        personagem[tipo][nome] = Math.max(
+        const valor = Math.max(
             0,
             Math.min(limite, Number(evento.target.value) || 0)
         );
-        evento.target.value = personagem[tipo][nome];
+
+        if (valor === 0) {
+            delete personagem[tipo][nome];
+        } else {
+            personagem[tipo][nome] = valor;
+        }
+        evento.target.value = valor;
 
         // Atualiza o dado exibido sem recriar os campos.
         atualizarDadoPericia(nome, tipo);
