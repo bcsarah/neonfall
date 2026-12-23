@@ -458,7 +458,20 @@ function exportarJSON() {
     URL.revokeObjectURL(endereco);
 }
 
-// Importa uma ficha JSON.
+// Aplica dados importados à ficha atual.
+function aplicarPersonagemImportado(dados) {
+    personagem = normalizarPersonagem(dados);
+    renderizar();
+    salvarLocal();
+}
+
+// Importa uma ficha JSON a partir de texto.
+function importarJSONTexto(texto) {
+    aplicarPersonagemImportado(JSON.parse(texto));
+    alert('Ficha importada e salva localmente.');
+}
+
+// Importa uma ficha JSON a partir de arquivo.
 function importarJSON(arquivo) {
     if (!arquivo) {
         return;
@@ -468,17 +481,9 @@ function importarJSON(arquivo) {
 
     leitor.onload = () => {
         try {
-            personagem = normalizarPersonagem(
-                JSON.parse(leitor.result)
-            );
-
-            renderizar();
-            salvarLocal();
-
-            alert('Ficha importada e salva localmente.');
+            importarJSONTexto(leitor.result);
         } catch (erro) {
             alert('Arquivo JSON inválido ou incompatível.');
-
             console.error(erro);
         }
     };
@@ -700,6 +705,73 @@ document.querySelector('#arquivoImportar').addEventListener(
         evento.target.value = '';
     }
 );
+
+// Modal de importação.
+const modalImportar = document.querySelector('#modalImportar');
+const opcoesImportar = document.querySelector('#opcoesImportar');
+const areaColarJson = document.querySelector('#areaColarJson');
+const textoImportarJson = document.querySelector('#textoImportarJson');
+
+function abrirModalImportar() {
+    opcoesImportar.hidden = false;
+    areaColarJson.hidden = true;
+    textoImportarJson.value = '';
+    modalImportar.hidden = false;
+}
+
+function fecharModalImportar() {
+    modalImportar.hidden = true;
+}
+
+document.querySelector('#botaoImportar').addEventListener('click', abrirModalImportar);
+document.querySelector('#botaoFecharModalImportar').addEventListener('click', fecharModalImportar);
+
+modalImportar.addEventListener('click', (evento) => {
+    if (evento.target === modalImportar) {
+        fecharModalImportar();
+    }
+});
+
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && !modalImportar.hidden) {
+        fecharModalImportar();
+    }
+});
+
+document.querySelector('#botaoImportarArquivo').addEventListener('click', () => {
+    fecharModalImportar();
+    document.querySelector('#arquivoImportar').click();
+});
+
+document.querySelector('#botaoImportarColar').addEventListener('click', () => {
+    opcoesImportar.hidden = true;
+    areaColarJson.hidden = false;
+    textoImportarJson.focus();
+});
+
+document.querySelector('#botaoVoltarImportar').addEventListener('click', () => {
+    areaColarJson.hidden = true;
+    opcoesImportar.hidden = false;
+    textoImportarJson.value = '';
+});
+
+document.querySelector('#botaoConfirmarImportarJson').addEventListener('click', () => {
+    const texto = textoImportarJson.value.trim();
+
+    if (!texto) {
+        alert('Cole o JSON da ficha antes de importar.');
+        textoImportarJson.focus();
+        return;
+    }
+
+    try {
+        importarJSONTexto(texto);
+        fecharModalImportar();
+    } catch (erro) {
+        alert('JSON inválido ou incompatível.');
+        console.error(erro);
+    }
+});
 
 
 // Cria uma nova ficha.

@@ -29,9 +29,9 @@
                     Exportar
                 </button>
 
-                <label class="botao secundario botaoArquivo" for="arquivoImportar">
+                <button id="botaoImportar" class="botao secundario" type="button">
                     Importar
-                </label>
+                </button>
 
                 <input
                     id="arquivoImportar"
@@ -216,6 +216,38 @@
                 </label>
             </section>
         </main>
+
+        <div id="modalImportar" class="modal" hidden>
+            <div class="modalConteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalImportar">
+                <div class="modalCabecalho">
+                    <h2 id="tituloModalImportar">Importar ficha</h2>
+                    <button type="button" class="botaoFecharModal" id="botaoFecharModalImportar" aria-label="Fechar">&times;</button>
+                </div>
+
+                <div id="opcoesImportar" class="modalOpcoes">
+                    <button type="button" class="botao secundario" id="botaoImportarArquivo">
+                        Importar arquivo
+                    </button>
+                    <button type="button" class="botao secundario" id="botaoImportarColar">
+                        Colar JSON
+                    </button>
+                </div>
+
+                <div id="areaColarJson" class="areaColarJson" hidden>
+                    <label class="rotuloColarJson" for="textoImportarJson">Cole o JSON da ficha</label>
+                    <textarea
+                        id="textoImportarJson"
+                        rows="10"
+                        spellcheck="false"
+                        placeholder='{"nome": "..."}'
+                    ></textarea>
+                    <div class="acoesModal">
+                        <button type="button" class="botao secundario" id="botaoVoltarImportar">Voltar</button>
+                        <button type="button" class="botao primario" id="botaoConfirmarImportarJson">Importar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <script src="script/script.js"></script>
     </body>

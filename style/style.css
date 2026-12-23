@@ -592,6 +592,111 @@ textarea {
     font-size: .78rem;
 }
 
+/* Modal de importação. */
+.modal[hidden] {
+    display: none !important;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(10, 10, 15, .72);
+    backdrop-filter: blur(4px);
+}
+
+.modalConteudo {
+    width: min(560px, 100%);
+    padding: 1.25rem;
+    background: linear-gradient(160deg, var(--superficie), var(--superficie-suave));
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.modalCabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modalCabecalho h2 {
+    margin: 0;
+}
+
+.modalCabecalho h2::before {
+    content: '';
+    width: 2px;
+    height: .95em;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .6rem;
+    border-radius: 2px;
+    background: var(--destaque);
+    opacity: .85;
+}
+
+.botaoFecharModal {
+    border: 0;
+    background: transparent;
+    color: var(--texto-secundario);
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: .1rem .25rem;
+    cursor: pointer;
+}
+
+.botaoFecharModal:hover {
+    color: var(--texto);
+}
+
+.modalOpcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.modalOpcoes .botao {
+    min-height: 72px;
+}
+
+.modalOpcoes[hidden],
+.areaColarJson[hidden] {
+    display: none !important;
+}
+
+.areaColarJson {
+    display: grid;
+    gap: .75rem;
+}
+
+.rotuloColarJson {
+    color: var(--texto-secundario);
+    font-size: .9rem;
+}
+
+.areaColarJson textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.acoesModal {
+    display: flex;
+    justify-content: flex-end;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
 /* Tablet: cartões mais largos e histórico fora da sobreposição. */
 @media (max-width: 1100px) {
     .gradeAtributos {
