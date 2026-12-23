@@ -611,6 +611,8 @@ textarea {
 
 .modalConteudo {
     width: min(560px, 100%);
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
     padding: 1.25rem;
     background: linear-gradient(160deg, var(--superficie), var(--superficie-suave));
     border: 1px solid var(--borda);
@@ -812,6 +814,10 @@ textarea {
     .registroRolagens {
         max-height: 220px;
         margin: 0 .75rem .75rem;
+    }
+
+    .modalOpcoes {
+        grid-template-columns: 1fr;
     }
 }
 

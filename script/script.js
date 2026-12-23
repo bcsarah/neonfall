@@ -109,28 +109,45 @@ function normalizarPersonagem(dados) {
     const base = personagemPadrao();
     const fonte = dados && typeof dados === 'object' && !Array.isArray(dados) ? dados : {};
     const obj = (valor) => (valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : {});
+    const texto = (valor, padrao = '') => (typeof valor === 'string' ? valor : (valor == null ? padrao : String(valor)));
+    const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
     const personagemNormalizado = {
         ...base,
-        ...fonte,
+        nome: texto(fonte.nome, base.nome),
+        especializacao: texto(fonte.especializacao, base.especializacao),
+        origem: texto(fonte.origem, base.origem),
+        nivel: 1,
         atributos: { ...obj(fonte.atributos) },
         pericias: { ...obj(fonte.pericias) },
         periciasCombate: { ...obj(fonte.periciasCombate) },
-        salvaguardasTreinadas: {
-            ...base.salvaguardasTreinadas,
-            ...obj(fonte.salvaguardasTreinadas)
-        },
+        salvaguardasTreinadas: Object.fromEntries(
+            Object.keys(base.salvaguardasTreinadas).map((chave) => [
+                chave,
+                Boolean(obj(fonte.salvaguardasTreinadas)[chave])
+            ])
+        ),
+        pvAtuais: numeroMin(fonte.pvAtuais),
+        pvMaximos: numeroMin(fonte.pvMaximos),
+        pdAtuais: numeroMin(fonte.pdAtuais),
+        pdMaximos: numeroMin(fonte.pdMaximos),
+        defesa: numeroMin(fonte.defesa),
+        reducaoDano: numeroMin(fonte.reducaoDano),
+        creditos: numeroMin(fonte.creditos),
+        equipamentos: texto(fonte.equipamentos, base.equipamentos),
+        inventario: texto(fonte.inventario, base.inventario),
         habilidades: Object.fromEntries(
             Object.keys(base.habilidades).map((chave) => [
                 chave,
-                obj(fonte.habilidades)[chave] ?? base.habilidades[chave]
+                texto(obj(fonte.habilidades)[chave], base.habilidades[chave])
             ])
-        )
+        ),
+        anotacoes: texto(fonte.anotacoes, base.anotacoes)
     };
 
     personagemNormalizado.nivel = Math.max(
         1,
-        Math.min(10, Number(personagemNormalizado.nivel) || 1)
+        Math.min(10, Number(fonte.nivel) || 1)
     );
 
     const limite = limitePontosPorNivel(personagemNormalizado.nivel);
@@ -467,7 +484,11 @@ function aplicarPersonagemImportado(dados) {
 
 // Importa uma ficha JSON a partir de texto.
 function importarJSONTexto(texto) {
-    aplicarPersonagemImportado(JSON.parse(texto));
+    const dados = JSON.parse(texto);
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+        throw new Error('JSON da ficha deve ser um objeto.');
+    }
+    aplicarPersonagemImportado(dados);
     alert('Ficha importada e salva localmente.');
 }
 
@@ -481,11 +502,17 @@ function importarJSON(arquivo) {
 
     leitor.onload = () => {
         try {
-            importarJSONTexto(leitor.result);
+            const texto = typeof leitor.result === 'string' ? leitor.result : '';
+            importarJSONTexto(texto);
         } catch (erro) {
             alert('Arquivo JSON inválido ou incompatível.');
             console.error(erro);
         }
+    };
+
+    leitor.onerror = () => {
+        alert('Não foi possível ler o arquivo selecionado.');
+        console.error(leitor.error);
     };
 
     leitor.readAsText(arquivo);
@@ -717,10 +744,12 @@ function abrirModalImportar() {
     areaColarJson.hidden = true;
     textoImportarJson.value = '';
     modalImportar.hidden = false;
+    document.querySelector('#botaoImportarArquivo').focus();
 }
 
 function fecharModalImportar() {
     modalImportar.hidden = true;
+    document.querySelector('#botaoImportar').focus();
 }
 
 document.querySelector('#botaoImportar').addEventListener('click', abrirModalImportar);
