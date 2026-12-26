@@ -25,7 +25,7 @@
             </div>
 
             <div class="acoes">
-                <button id="botaoExportar" class="botao primario">
+                <button id="botaoExportar" class="botao primario" type="button">
                     Exportar
                 </button>
 
@@ -48,7 +48,7 @@
 
         <main class="grade">
             <section class="painel">
-                <h2>Identidade</h2>
+                <h2><span class="tituloSecao">Identidade</span></h2>
 
                 <div class="campos camposIdentidade">
                     <label>
@@ -91,66 +91,76 @@
             </section>
 
             <section class="painel">
-                <h2>Recursos</h2>
+                <h2><span class="tituloSecao">Recursos</span></h2>
 
                 <div class="gradeRecursos">
-                    <label>
-                        PV atuais
-                        <input data-campo="pvAtuais" type="number" min="0">
-                    </label>
+                    <div class="linhaRecurso">
+                        <div class="blocoRecurso recursoPV">
+                            <span class="rotuloRecurso">PV</span>
+                            <div class="controleRecurso">
+                                <div class="controlePontos">
+                                    <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir PV atual">&minus;</button>
+                                    <input data-campo="pvAtuais" type="number" min="0" aria-label="PV atuais">
+                                    <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar PV atual">+</button>
+                                </div>
+                                <span class="separadorRecurso">/</span>
+                                <input data-campo="pvMaximos" type="number" min="0" class="entradaMaximo" aria-label="PV máximos">
+                            </div>
+                        </div>
 
-                    <label>
-                        PV máximos
-                        <input data-campo="pvMaximos" type="number" min="0">
-                    </label>
+                        <label class="blocoRecurso blocoRecursoLateral recursoDEF">
+                            <span class="rotuloRecurso">DEF</span>
+                            <input data-campo="defesa" type="number" min="0" aria-label="Defesa">
+                        </label>
+                    </div>
 
-                    <label>
-                        PD atuais
-                        <input data-campo="pdAtuais" type="number" min="0">
-                    </label>
+                    <div class="linhaRecurso">
+                        <div class="blocoRecurso recursoPD">
+                            <span class="rotuloRecurso">PD</span>
+                            <div class="controleRecurso">
+                                <div class="controlePontos">
+                                    <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir PD atual">&minus;</button>
+                                    <input data-campo="pdAtuais" type="number" min="0" aria-label="PD atuais">
+                                    <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar PD atual">+</button>
+                                </div>
+                                <span class="separadorRecurso">/</span>
+                                <input data-campo="pdMaximos" type="number" min="0" class="entradaMaximo" aria-label="PD máximos">
+                            </div>
+                        </div>
 
-                    <label>
-                        PD máximos
-                        <input data-campo="pdMaximos" type="number" min="0">
-                    </label>
-
-                    <label>
-                        DEF
-                        <input data-campo="defesa" type="number" min="0">
-                    </label>
-
-                    <label>
-                        RD
-                        <input data-campo="reducaoDano" type="number" min="0">
-                    </label>
+                        <label class="blocoRecurso blocoRecursoLateral recursoRD">
+                            <span class="rotuloRecurso">RD</span>
+                            <input data-campo="reducaoDano" type="number" min="0" aria-label="Redução de dano">
+                        </label>
+                    </div>
                 </div>
             </section>
 
             <section class="painel">
-                <h2>Atributos <span id="totalAtributos" class="contadorPontos"></span></h2>
+                <h2><span class="tituloSecao">Atributos</span><span id="totalAtributos" class="contadorPontos"></span></h2>
                 <div id="atributos" class="gradeAtributos"></div>
             </section>
 
             <section class="painel">
-                <h2>Perícias <span id="totalPericias" class="contadorPontos"></span></h2>
+                <h2><span class="tituloSecao">Perícias</span><span id="totalPericias" class="contadorPontos"></span></h2>
                 <div id="pericias" class="gradePericias"></div>
             </section>
 
             <section class="painel">
-                <h2>Combate <span id="totalCombate" class="contadorPontos"></span></h2>
+                <h2><span class="tituloSecao">Combate</span><span id="totalCombate" class="contadorPontos"></span></h2>
                 <div id="periciasCombate" class="gradePericias"></div>
             </section>
 
             <section class="painel">
-                <h2>Salvaguardas</h2>
+                <h2><span class="tituloSecao">Salvaguardas</span></h2>
                 <div id="salvaguardas" class="gradeSalvaguardas"></div>
             </section>
 
             <section class="painel">
-                <h2>Inventário</h2>
+                <h2><span class="tituloSecao">Inventário</span></h2>
 
                 <div class="blocoTexto">
-                    <h3>Equipamentos</h3>
+                    <h3><span class="tituloSecao">Equipamentos</span></h3>
                     <label>
                         <textarea
                             data-campo="equipamentos"
@@ -160,7 +170,7 @@
                 </div>
 
                 <div class="blocoTexto">
-                    <h3>Guardados</h3>
+                    <h3><span class="tituloSecao">Guardados</span></h3>
                     <label>
                         <textarea
                             data-campo="inventario"
@@ -170,46 +180,48 @@
                 </div>
 
                 <div class="blocoTexto">
-                    <h3>Créditos</h3>
-                    <label>
-                        <input data-campo="creditos" type="number" min="0">
-                    </label>
+                    <h3><span class="tituloSecao">Créditos</span></h3>
+                    <div class="controleCreditos">
+                        <button type="button" class="botaoPonto" id="botaoDiminuirCreditos" aria-label="Diminuir créditos">&minus;</button>
+                        <input data-campo="creditos" type="number" min="0" aria-label="Créditos" class="entradaCreditos">
+                        <button type="button" class="botaoPonto" id="botaoAumentarCreditos" aria-label="Aumentar créditos">+</button>
+                    </div>
                 </div>
             </section>
 
             <section class="painel">
-                <h2>Habilidades</h2>
+                <h2><span class="tituloSecao">Habilidades</span></h2>
 
                 <div class="gradeMagias">
                     <label>
                         <span>1º nível <small>2 PD</small></span>
-                        <textarea data-habilidade="0" rows="3"></textarea>
-                    </label>
-
-                    <label>
-                        <span>2º nível <small>5 PD</small></span>
                         <textarea data-habilidade="1" rows="3"></textarea>
                     </label>
 
                     <label>
-                        <span>3º nível <small>8 PD</small></span>
+                        <span>2º nível <small>5 PD</small></span>
                         <textarea data-habilidade="2" rows="3"></textarea>
                     </label>
 
                     <label>
-                        <span>4º nível <small>12 PD</small></span>
+                        <span>3º nível <small>8 PD</small></span>
                         <textarea data-habilidade="3" rows="3"></textarea>
                     </label>
 
                     <label>
-                        <span>5º nível <small>20 PD · uso único por descanso longo</small></span>
+                        <span>4º nível <small>12 PD</small></span>
                         <textarea data-habilidade="4" rows="3"></textarea>
+                    </label>
+
+                    <label>
+                        <span>5º nível <small>20 PD · uso único por descanso longo</small></span>
+                        <textarea data-habilidade="5" rows="3"></textarea>
                     </label>
                 </div>
             </section>
 
             <section class="painel painelAnotacoes">
-                <h2>Anotações</h2>
+                <h2><span class="tituloSecao">Anotações</span></h2>
 
                 <label>
                     <textarea data-campo="anotacoes" rows="7"></textarea>
@@ -220,7 +232,7 @@
         <div id="modalImportar" class="modal" hidden>
             <div class="modalConteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalImportar">
                 <div class="modalCabecalho">
-                    <h2 id="tituloModalImportar">Importar ficha</h2>
+                    <h2 id="tituloModalImportar"><span class="tituloSecao">Importar ficha</span></h2>
                     <button type="button" class="botaoFecharModal" id="botaoFecharModalImportar" aria-label="Fechar">&times;</button>
                 </div>
 
@@ -245,6 +257,24 @@
                         <button type="button" class="botao secundario" id="botaoVoltarImportar">Voltar</button>
                         <button type="button" class="botao primario" id="botaoConfirmarImportarJson">Importar</button>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalExportar" class="modal" hidden>
+            <div class="modalConteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalExportar">
+                <div class="modalCabecalho">
+                    <h2 id="tituloModalExportar"><span class="tituloSecao">Exportar ficha</span></h2>
+                    <button type="button" class="botaoFecharModal" id="botaoFecharModalExportar" aria-label="Fechar">&times;</button>
+                </div>
+
+                <div class="modalOpcoes">
+                    <button type="button" class="botao secundario" id="botaoSalvarArquivoJson">
+                        Salvar arquivo
+                    </button>
+                    <button type="button" class="botao secundario" id="botaoCopiarJson">
+                        Copiar JSON
+                    </button>
                 </div>
             </div>
         </div>

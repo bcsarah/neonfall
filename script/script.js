@@ -93,11 +93,11 @@ function personagemPadrao() {
         inventario: '',
 
         habilidades: {
-            '0': '',
             '1': '',
             '2': '',
             '3': '',
-            '4': ''
+            '4': '',
+            '5': ''
         },
 
         anotacoes: ''
@@ -112,6 +112,7 @@ function normalizarPersonagem(dados) {
     const texto = (valor, padrao = '') => (typeof valor === 'string' ? valor : (valor == null ? padrao : String(valor)));
     const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
+    const fonteHab = obj(fonte.habilidades);
     const personagemNormalizado = {
         ...base,
         nome: texto(fonte.nome, base.nome),
@@ -139,7 +140,7 @@ function normalizarPersonagem(dados) {
         habilidades: Object.fromEntries(
             Object.keys(base.habilidades).map((chave) => [
                 chave,
-                texto(obj(fonte.habilidades)[chave], base.habilidades[chave])
+                texto(fonteHab[chave], base.habilidades[chave])
             ])
         ),
         anotacoes: texto(fonte.anotacoes, base.anotacoes)
@@ -454,25 +455,60 @@ function carregarLocal() {
 }
 
 
-// Exporta a ficha em JSON.
-function exportarJSON() {
+// Prepara e retorna o JSON formatado da ficha.
+function obterJSONPersonagem() {
     prepararParaSalvar();
+    return JSON.stringify(personagem, null, 4);
+}
 
-    const arquivoBlob = new Blob([JSON.stringify(personagem, null, 4)], {
-        type: 'application/json'
-    });
-    const endereco = URL.createObjectURL(arquivoBlob);
-    const elementoLink = document.createElement('a');
-    const nomeArquivo = (personagem.nome || 'personagem')
+function nomeArquivoPersonagem() {
+    return (personagem.nome || 'personagem')
         .toLowerCase()
         .replace(/[^a-z0-9-]+/g, '-')
         .replace(/^-+|-+$/g, '') || 'personagem';
+}
+
+// Salva a ficha como arquivo JSON.
+function salvarArquivoJSON() {
+    const json = obterJSONPersonagem();
+    const arquivoBlob = new Blob([json], { type: 'application/json' });
+    const endereco = URL.createObjectURL(arquivoBlob);
+    const elementoLink = document.createElement('a');
 
     elementoLink.href = endereco;
-    elementoLink.download = `neonfall-${nomeArquivo}.json`;
+    elementoLink.download = `neonfall-${nomeArquivoPersonagem()}.json`;
     elementoLink.click();
 
     URL.revokeObjectURL(endereco);
+}
+
+// Copia o JSON da ficha para a área de transferência.
+async function copiarJSONPersonagem() {
+    const json = obterJSONPersonagem();
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+            await navigator.clipboard.writeText(json);
+            return;
+        } catch (_) {
+            // tenta fallback abaixo
+        }
+    }
+
+    const area = document.createElement('textarea');
+    area.value = json;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.append(area);
+    area.select();
+    area.setSelectionRange(0, json.length);
+    const copiou = document.execCommand('copy');
+    area.remove();
+
+    if (!copiou) {
+        throw new Error('Não foi possível copiar o JSON.');
+    }
 }
 
 // Aplica dados importados à ficha atual.
@@ -717,11 +753,43 @@ function atualizarDadoPericia(nome, tipo = 'pericias') {
     });
 }
 
-// Exportação.
-document.querySelector('#botaoExportar').addEventListener(
-    'click',
-    exportarJSON
-);
+// Modal de exportação.
+const modalExportar = document.querySelector('#modalExportar');
+
+function abrirModalExportar() {
+    modalExportar.hidden = false;
+    document.querySelector('#botaoSalvarArquivoJson').focus();
+}
+
+function fecharModalExportar() {
+    modalExportar.hidden = true;
+    document.querySelector('#botaoExportar').focus();
+}
+
+document.querySelector('#botaoExportar').addEventListener('click', abrirModalExportar);
+document.querySelector('#botaoFecharModalExportar').addEventListener('click', fecharModalExportar);
+
+modalExportar.addEventListener('click', (evento) => {
+    if (evento.target === modalExportar) {
+        fecharModalExportar();
+    }
+});
+
+document.querySelector('#botaoSalvarArquivoJson').addEventListener('click', () => {
+    salvarArquivoJSON();
+    fecharModalExportar();
+});
+
+document.querySelector('#botaoCopiarJson').addEventListener('click', async () => {
+    try {
+        await copiarJSONPersonagem();
+        fecharModalExportar();
+        alert('JSON copiado para a área de transferência.');
+    } catch (erro) {
+        alert('Não foi possível copiar o JSON.');
+        console.error(erro);
+    }
+});
 
 // Importação.
 document.querySelector('#arquivoImportar').addEventListener(
@@ -765,6 +833,9 @@ document.addEventListener('keydown', (evento) => {
     if (evento.key === 'Escape' && !modalImportar.hidden) {
         fecharModalImportar();
     }
+    if (evento.key === 'Escape' && !modalExportar.hidden) {
+        fecharModalExportar();
+    }
 });
 
 document.querySelector('#botaoImportarArquivo').addEventListener('click', () => {
@@ -802,6 +873,34 @@ document.querySelector('#botaoConfirmarImportarJson').addEventListener('click', 
     }
 });
 
+
+// Ajuste rápido de créditos.
+function ajustarCreditos(sinal) {
+    const entrada = document.querySelector('[data-campo="creditos"]');
+    const atual = Math.max(0, Number(entrada.value) || 0);
+    const mensagem = sinal > 0
+        ? 'Quanto deseja adicionar aos créditos?'
+        : 'Quanto deseja remover dos créditos?';
+    const texto = prompt(mensagem, '0');
+
+    if (texto === null) {
+        return;
+    }
+
+    const valor = Number(String(texto).replace(',', '.').trim());
+
+    if (!Number.isFinite(valor) || valor < 0) {
+        alert('Digite um valor numérico válido.');
+        return;
+    }
+
+    const proximo = Math.max(0, sinal > 0 ? atual + valor : atual - valor);
+    entrada.value = proximo;
+    entrada.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+document.querySelector('#botaoAumentarCreditos').addEventListener('click', () => ajustarCreditos(1));
+document.querySelector('#botaoDiminuirCreditos').addEventListener('click', () => ajustarCreditos(-1));
 
 // Cria uma nova ficha.
 document.querySelector('#botaoNovo').addEventListener(

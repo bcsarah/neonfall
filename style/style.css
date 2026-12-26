@@ -64,45 +64,51 @@ h1 {
 
 h2 {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.45rem;
 }
 
 h3 {
     margin-bottom: .5rem;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
-/* Títulos de seção com uma marca discreta na cor de destaque. */
+/* Títulos de seção com sublinhado discreto na cor de destaque. */
 .painel > h2,
 .blocoTexto h3 {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: .6rem;
+    padding-bottom: .55rem;
 }
 
 .painel > h2 {
+    position: relative;
     margin-bottom: 1.1rem;
 }
 
+.tituloSecao {
+    padding: 0 .8rem .35rem;
+    border-bottom: 1px solid var(--destaque);
+}
+
+.blocoTexto h3 .tituloSecao {
+    padding: 0 .5rem .25rem;
+}
+
 .contadorPontos {
-    margin-left: auto;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: .55rem;
+    display: inline-flex;
+    align-items: center;
     color: var(--texto-secundario);
     font-family: var(--fonte-corpo);
     font-size: .8rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
-}
-
-.painel > h2::before,
-.blocoTexto h3::before {
-    content: '';
-    width: 2px;
-    height: .95em;
-    flex: 0 0 auto;
-    border-radius: 2px;
-    background: var(--destaque);
-    opacity: .85;
 }
 
 button, input, select, textarea {
@@ -136,6 +142,9 @@ button, label.botaoArquivo {
 
 .marca h1 {
     color: var(--destaque);
+    display: inline-block;
+    padding: 0 .5rem .3rem;
+    border-bottom: 1px solid var(--destaque);
 }
 
 .acoes {
@@ -413,6 +422,10 @@ textarea {
     gap: .75rem;
 }
 
+.gradeSalvaguardas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .controlePontos,
 .pontosPericia {
     display: flex;
@@ -431,7 +444,9 @@ textarea {
 }
 
 .controlePontos input[type="number"],
-.pontosPericia input[type="number"] {
+.pontosPericia input[type="number"],
+.entradaMaximo[type="number"],
+.blocoRecursoLateral input[type="number"] {
     appearance: textfield;
     -moz-appearance: textfield;
 }
@@ -439,7 +454,11 @@ textarea {
 .controlePontos input[type="number"]::-webkit-inner-spin-button,
 .controlePontos input[type="number"]::-webkit-outer-spin-button,
 .pontosPericia input[type="number"]::-webkit-inner-spin-button,
-.pontosPericia input[type="number"]::-webkit-outer-spin-button {
+.pontosPericia input[type="number"]::-webkit-outer-spin-button,
+.entradaMaximo[type="number"]::-webkit-inner-spin-button,
+.entradaMaximo[type="number"]::-webkit-outer-spin-button,
+.blocoRecursoLateral input[type="number"]::-webkit-inner-spin-button,
+.blocoRecursoLateral input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
@@ -492,14 +511,84 @@ textarea {
 
 /* Recursos, habilidades e áreas de texto. */
 .gradeRecursos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-    gap: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1.25rem 2.5rem;
 }
 
-.gradeRecursos > label input {
+.linhaRecurso {
+    display: contents;
+}
+
+.recursoPV { order: 1; }
+.recursoPD { order: 2; }
+.recursoDEF { order: 3; }
+.recursoRD { order: 4; }
+
+.blocoRecurso {
+    display: grid;
+    gap: .45rem;
+    min-width: 0;
+    justify-items: center;
+    text-align: center;
+}
+
+.rotuloRecurso {
+    color: var(--texto-secundario);
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.controleRecurso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-width: 0;
+}
+
+.controleRecurso .controlePontos {
+    flex: 0 0 auto;
+}
+
+.gradeRecursos input {
     font-size: 1.05rem;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.controleRecurso .controlePontos input {
+    width: 3.4rem;
+}
+
+.separadorRecurso {
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.entradaMaximo {
+    width: 3.4rem;
+    flex: 0 0 auto;
+    padding: .35rem .2rem;
+    text-align: center;
+    color: var(--texto-secundario);
+}
+
+.blocoRecursoLateral {
+    justify-self: stretch;
+    justify-items: center;
+    text-align: center;
+}
+
+.blocoRecursoLateral input {
+    width: 100%;
+    max-width: 7rem;
+    text-align: center;
 }
 
 .gradeMagias {
@@ -526,6 +615,32 @@ textarea {
 
 .blocoTexto + .blocoTexto {
     margin-top: 1.25rem;
+}
+
+.controleCreditos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.entradaCreditos {
+    width: 8rem;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.entradaCreditos[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.entradaCreditos[type="number"]::-webkit-inner-spin-button,
+.entradaCreditos[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .painel > label {
@@ -632,16 +747,9 @@ textarea {
     margin: 0;
 }
 
-.modalCabecalho h2::before {
-    content: '';
-    width: 2px;
-    height: .95em;
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: .6rem;
-    border-radius: 2px;
-    background: var(--destaque);
-    opacity: .85;
+.modalCabecalho h2 {
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--destaque);
 }
 
 .botaoFecharModal {
@@ -758,6 +866,21 @@ textarea {
     .gradeMagias {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .linhaRecurso {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 1rem 1.25rem;
+    }
+
+    .recursoPV,
+    .recursoPD,
+    .recursoDEF,
+    .recursoRD {
+        order: initial;
+    }
 }
 
 /* Celulares estreitos: uma coluna por cartão e botões de toque maiores. */
@@ -796,7 +919,16 @@ textarea {
     }
 
     .gradeRecursos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+    }
+
+    .controleRecurso .controlePontos input,
+    .entradaMaximo {
+        width: 3rem;
+    }
+
+    .blocoRecursoLateral input {
+        width: 5.5rem;
     }
 
     .cartaoAtributo,
@@ -823,7 +955,17 @@ textarea {
 
 @media (max-width: 360px) {
     .gradeRecursos {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .linhaRecurso {
+        justify-content: center;
+        gap: .75rem 1rem;
+    }
+
+    .blocoRecursoLateral input {
+        width: 5.5rem;
     }
 }
 
