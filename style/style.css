@@ -610,7 +610,7 @@ textarea {
 }
 
 .gradeMagias textarea {
-    min-height: 6rem;
+    min-height: 15rem;
 }
 
 .blocoTexto + .blocoTexto {
@@ -641,6 +641,10 @@ textarea {
 .entradaCreditos[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+.painelAnotacoes textarea {
+    min-height: 10rem;
 }
 
 .painel > label {
@@ -730,7 +734,7 @@ textarea {
     overflow: auto;
     padding: 1.25rem;
     background: linear-gradient(160deg, var(--superficie), var(--superficie-suave));
-    border: 1px solid var(--borda);
+    border: 0;
     border-radius: var(--raio);
     box-shadow: var(--sombra);
 }
@@ -745,11 +749,6 @@ textarea {
 
 .modalCabecalho h2 {
     margin: 0;
-}
-
-.modalCabecalho h2 {
-    padding-bottom: .35rem;
-    border-bottom: 1px solid var(--destaque);
 }
 
 .botaoFecharModal {
