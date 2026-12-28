@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0A0A0F">
+        <title>Neonfall — Regras</title>
+        <link rel="icon" href="images/neonfall.png" type="image/png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        >
+
+        <link rel="stylesheet" href="style/style.css">
+        <link rel="stylesheet" href="style/regras.css">
+    </head>
+
+    <body>
+        <header class="barraSuperior">
+            <div class="marca">
+                <h1>Neonfall</h1>
+            </div>
+        </header>
+
+        <main class="grade paginaRegras">
+            <section id="indicePainel" class="painel indiceRegras" hidden>
+                <h2><span class="tituloSecao">Índice</span></h2>
+                <nav id="indice" aria-label="Índice das regras"></nav>
+            </section>
+
+            <section class="painel conteudoRegras">
+                <div id="conteudoRegras">
+                    <p class="carregando">Carregando regras…</p>
+                </div>
+            </section>
+
+            <div id="avisoCarregamento" class="avisoCarregamento" hidden>
+                <p id="textoErroCarregamento"></p>
+                <label class="botao secundario botaoArquivo">
+                    Selecionar regras.md
+                    <input
+                        id="arquivoRegras"
+                        type="file"
+                        accept=".md,.markdown,.txt,text/plain"
+                        hidden
+                    >
+                </label>
+            </div>
+        </main>
+
+        <script src="script/regras.js"></script>
+    </body>
+
+</html>

@@ -1,0 +1,228 @@
+/* Estilos específicos da página de regras (complementa style.css). */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.paginaRegras {
+    width: min(900px, 100%);
+}
+
+/* Índice hierárquico gerado a partir dos títulos do arquivo de regras. */
+.indiceRegras nav {
+    column-count: 2;
+    column-gap: 2rem;
+}
+
+.indiceRegras ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.indiceRegras ul ul {
+    margin: .1rem 0 .2rem .35rem;
+    padding-left: .85rem;
+    border-left: 1px solid var(--borda);
+}
+
+.indiceRegras li {
+    break-inside: avoid;
+}
+
+.indiceRegras a {
+    display: block;
+    padding: .15rem 0;
+    color: var(--texto-secundario);
+    font-size: .92rem;
+    text-decoration: none;
+}
+
+.indiceRegras a:hover,
+.indiceRegras a:focus-visible {
+    color: var(--destaque-sobre);
+}
+
+.indiceRegras .indiceNivel1 {
+    margin-top: .35rem;
+    color: var(--texto);
+    font-weight: 700;
+}
+
+.indiceRegras .indiceNivel2 {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.indiceRegras ul ul .indiceNivel3 {
+    font-size: .86rem;
+}
+
+/* Conteúdo renderizado do Markdown. */
+.conteudoRegras {
+    padding-bottom: 2rem;
+}
+
+.carregando {
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.conteudoRegras h1,
+.conteudoRegras h2,
+.conteudoRegras h3,
+.conteudoRegras h4,
+.conteudoRegras h5,
+.conteudoRegras h6 {
+    color: var(--texto);
+    scroll-margin-top: 6rem;
+}
+
+.conteudoRegras h1 {
+    margin: 2.25rem 0 1rem;
+    padding-bottom: .45rem;
+    border-bottom: 1px solid var(--destaque);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.conteudoRegras h1:first-child {
+    margin-top: 0;
+}
+
+.conteudoRegras h2 {
+    margin: 1.75rem 0 .75rem;
+    color: var(--destaque-sobre);
+    font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+}
+
+.conteudoRegras h3 {
+    margin: 1.4rem 0 .6rem;
+    color: var(--destaque-sobre);
+    font-size: 1.1rem;
+}
+
+.conteudoRegras h4,
+.conteudoRegras h5,
+.conteudoRegras h6 {
+    margin: 1.2rem 0 .5rem;
+    font-size: 1rem;
+}
+
+.conteudoRegras p {
+    margin: 0 0 1rem;
+    line-height: 1.75;
+}
+
+.conteudoRegras strong {
+    color: var(--texto);
+    font-weight: 700;
+}
+
+.conteudoRegras em {
+    color: var(--texto-secundario);
+}
+
+.conteudoRegras ul,
+.conteudoRegras ol {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+}
+
+.conteudoRegras li {
+    margin: .3rem 0;
+    line-height: 1.7;
+}
+
+.conteudoRegras li::marker {
+    color: var(--destaque);
+}
+
+.conteudoRegras hr {
+    border: 0;
+    border-top: 1px solid var(--borda);
+    margin: 2rem 0;
+}
+
+.conteudoRegras code {
+    padding: .1rem .35rem;
+    border-radius: var(--raio-pequeno);
+    background: var(--superficie-elevada);
+    font-size: .9em;
+}
+
+.conteudoRegras a {
+    color: var(--destaque-2);
+}
+
+.conteudoRegras blockquote {
+    margin: 0 0 1rem;
+    padding: .25rem 1rem;
+    border-left: 2px solid var(--destaque);
+    color: var(--texto-secundario);
+}
+
+.conteudoRegras blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.tabelaRegras {
+    overflow-x: auto;
+    margin: 0 0 1.25rem;
+}
+
+.conteudoRegras table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+}
+
+.conteudoRegras th,
+.conteudoRegras td {
+    padding: .55rem .75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+.conteudoRegras th {
+    color: var(--destaque-sobre);
+    font-weight: 600;
+    background: var(--superficie-elevada);
+    white-space: nowrap;
+}
+
+.conteudoRegras tbody tr:hover {
+    background: rgba(155, 92, 255, .06);
+}
+
+/* Fallback para abrir o arquivo manualmente (file:// sem fetch). */
+.avisoCarregamento[hidden] {
+    display: none !important;
+}
+
+.avisoCarregamento {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(160deg, var(--superficie), var(--superficie-suave));
+    border: 1px solid var(--falha);
+    border-radius: var(--raio);
+}
+
+.avisoCarregamento p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: .92rem;
+}
+
+.avisoCarregamento .botaoArquivo {
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .indiceRegras nav {
+        column-count: 1;
+    }
+}
