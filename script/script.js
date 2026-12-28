@@ -2,33 +2,6 @@
 
 const CHAVE_ARMAZENAMENTO = 'neonfall-personagem-v1';
 
-// Avisos na página, no lugar de diálogos nativos.
-const aviso = document.querySelector('#aviso');
-const avisoTexto = document.querySelector('#avisoTexto');
-let temporizadorAviso = null;
-
-function ocultarAviso() {
-    aviso.hidden = true;
-    clearTimeout(temporizadorAviso);
-}
-
-function mostrarAviso(mensagem, erro = false) {
-    avisoTexto.textContent = mensagem;
-    aviso.classList.toggle('erro', erro);
-    aviso.hidden = false;
-    clearTimeout(temporizadorAviso);
-    temporizadorAviso = setTimeout(ocultarAviso, 4500);
-}
-
-document.querySelector('#botaoFecharAviso').addEventListener('click', ocultarAviso);
-
-const NOMES_ATRIBUTOS = {
-    FIS: 'Físico',
-    AGI: 'Agilidade',
-    INT: 'Intelecto',
-    PRE: 'Presença'
-};
-
 const PERICIAS = [
     ['Atletismo', 'FIS'],
     ['Acrobacia', 'AGI'],
@@ -46,32 +19,6 @@ const PERICIAS = [
     ['Intimidação', 'PRE'],
     ['Enganação', 'PRE'],
     ['Intuição', 'PRE']
-];
-
-const PERICIAS_COMBATE = [
-    ['Luta', 'FIS/AGI'],
-    ['Pontaria', 'AGI'],
-    ['Tecnologia', 'INT/PRE']
-];
-
-const SALVAGUARDAS = [
-    ['Física', 'FIS'],
-    ['Reflexos', 'AGI'],
-    ['Tecnológica', 'INT'],
-    ['Social', 'PRE']
-];
-
-const DADOS = [
-    'd4',
-    'd6',
-    'd8',
-    'd10',
-    'd12',
-    'd12+d4',
-    'd12+d6',
-    'd12+d8',
-    'd12+d10',
-    'd12+d12'
 ];
 
 let personagem = personagemPadrao();
@@ -171,45 +118,29 @@ function normalizarPersonagem(dados) {
         Math.min(10, Number(fonte.nivel) || 1)
     );
 
-    const limite = limitePontosPorNivel(personagemNormalizado.nivel);
-
     personagemNormalizado.atributos = limparMapaPontos(
         personagemNormalizado.atributos,
-        limite,
         Object.keys(NOMES_ATRIBUTOS)
     );
     personagemNormalizado.pericias = limparMapaPontos(
         personagemNormalizado.pericias,
-        limite,
         PERICIAS.map(([nome]) => nome)
     );
     personagemNormalizado.periciasCombate = limparMapaPontos(
         personagemNormalizado.periciasCombate,
-        limite,
         PERICIAS_COMBATE.map(([nome]) => nome)
     );
 
     return personagemNormalizado;
 }
 
-// Limite de pontos para atributos e perícias por nível.
-// Começa em 4 e aumenta em 1 nos níveis 3, 6 e 9.
-function limitePontosPorNivel(nivel = personagem.nivel) {
-    const nivelNormalizado = Math.max(
-        1,
-        Math.min(10, Number(nivel) || 1)
-    );
-
-    return 4 + Math.floor(nivelNormalizado / 3);
-}
-
-function limparMapaPontos(objeto, limite = Infinity, chavesPermitidas) {
+function limparMapaPontos(objeto, chavesPermitidas) {
     const fonte = objeto && typeof objeto === 'object' ? objeto : {};
     const chaves = chavesPermitidas || Object.keys(fonte);
     const limpo = {};
 
     chaves.forEach((chave) => {
-        const numero = Math.max(0, Math.min(limite, Number(fonte[chave]) || 0));
+        const numero = ponto(fonte[chave]);
 
         if (numero !== 0) {
             limpo[chave] = numero;
@@ -219,32 +150,13 @@ function limparMapaPontos(objeto, limite = Infinity, chavesPermitidas) {
     return limpo;
 }
 
-function aplicarLimiteDePontos() {
-    const limite = limitePontosPorNivel();
-
-    personagem.atributos = limparMapaPontos(personagem.atributos, limite, Object.keys(NOMES_ATRIBUTOS));
-    personagem.pericias = limparMapaPontos(personagem.pericias, limite, PERICIAS.map(([nome]) => nome));
-    personagem.periciasCombate = limparMapaPontos(personagem.periciasCombate, limite, PERICIAS_COMBATE.map(([nome]) => nome));
-}
-
 function atualizarNivel(nivel) {
     personagem.nivel = Math.max(1, Math.min(10, Number(nivel) || 1));
-    aplicarLimiteDePontos();
     renderizarAtributos();
     renderizarPericias(PERICIAS, '#pericias', 'pericias');
     renderizarPericias(PERICIAS_COMBATE, '#periciasCombate', 'periciasCombate');
     renderizarSalvaguardas();
     atualizarTotais();
-}
-
-// Converte pontos em dados seguindo a tabela.
-function dadoPorPontos(pontos) {
-    const indice = Math.max(
-        0,
-        Math.min(DADOS.length - 1, Number(pontos) || 0)
-    );
-
-    return DADOS[indice];
 }
 
 function pontosAtributo(chave) {
@@ -293,7 +205,7 @@ function renderizarAtributos() {
                     aria-label="Pontos de ${nome}"
                     type="number"
                     min="0"
-                    max="${limitePontosPorNivel()}"
+                    max="${LIMITE_PONTOS}"
                     value="${pontosAtributo(chave)}"
                 >
                 <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar pontos de ${nome}">+</button>
@@ -341,7 +253,7 @@ function renderizarPericias(lista, idRaiz, tipo = 'pericias') {
                 aria-label="Pontos em ${nome}"
                 type="number"
                 min="0"
-                max="${limitePontosPorNivel()}"
+                max="${LIMITE_PONTOS}"
                 value="${pontosPericia(nome, tipo)}"
             >
             <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar pontos em ${nome}">+</button>
@@ -447,14 +359,9 @@ function lerCampos() {
     });
 }
 
-function prepararParaSalvar() {
-    lerCampos();
-    aplicarLimiteDePontos();
-}
-
 // Salva a ficha no navegador.
 function salvarLocal() {
-    prepararParaSalvar();
+    lerCampos();
     localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(personagem));
 }
 
@@ -477,58 +384,25 @@ function carregarLocal() {
 
 // Prepara e retorna o JSON formatado da ficha.
 function obterJSONPersonagem() {
-    prepararParaSalvar();
+    lerCampos();
     return JSON.stringify(personagem, null, 4);
 }
 
 function nomeArquivoPersonagem() {
-    return (personagem.nome || 'personagem')
-        .toLowerCase()
-        .replace(/[^a-z0-9-]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'personagem';
+    return normalizarNomeArquivo(personagem.nome, 'personagem');
 }
 
 // Salva a ficha como arquivo JSON.
 function salvarArquivoJSON() {
-    const json = obterJSONPersonagem();
-    const arquivoBlob = new Blob([json], { type: 'application/json' });
-    const endereco = URL.createObjectURL(arquivoBlob);
-    const elementoLink = document.createElement('a');
-
-    elementoLink.href = endereco;
-    elementoLink.download = `neonfall-${nomeArquivoPersonagem()}.json`;
-    elementoLink.click();
-
-    URL.revokeObjectURL(endereco);
+    baixarJSON(
+        obterJSONPersonagem(),
+        `neonfall-${nomeArquivoPersonagem()}.json`
+    );
 }
 
 // Copia o JSON da ficha para a área de transferência.
-async function copiarJSONPersonagem() {
-    const json = obterJSONPersonagem();
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-            await navigator.clipboard.writeText(json);
-            return;
-        } catch (_) {
-            // tenta fallback abaixo
-        }
-    }
-
-    const area = document.createElement('textarea');
-    area.value = json;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.left = '-9999px';
-    document.body.append(area);
-    area.select();
-    area.setSelectionRange(0, json.length);
-    const copiou = document.execCommand('copy');
-    area.remove();
-
-    if (!copiou) {
-        throw new Error('Não foi possível copiar o JSON.');
-    }
+function copiarJSONPersonagem() {
+    return copiarTexto(obterJSONPersonagem());
 }
 
 // Aplica dados importados à ficha atual.
@@ -605,12 +479,7 @@ document.addEventListener('change', (evento) => {
 document.addEventListener('input', evento => {
     if (evento.target.matches('[data-atributo]')) {
         const chave = evento.target.dataset.atributo;
-        const limite = limitePontosPorNivel();
-
-        const valor = Math.max(
-            0,
-            Math.min(limite, Number(evento.target.value) || 0)
-        );
+        const valor = ponto(evento.target.value);
 
         if (valor === 0) {
             delete personagem.atributos[chave];
@@ -634,16 +503,12 @@ document.addEventListener('input', evento => {
     } else if (evento.target.matches('[data-pontos-pericia]')) {
         const nome = evento.target.dataset.pontosPericia;
         const tipo = evento.target.dataset.tipoPericia || 'pericias';
-        const limite = limitePontosPorNivel();
 
         if (!personagem[tipo]) {
             personagem[tipo] = {};
         }
 
-        const valor = Math.max(
-            0,
-            Math.min(limite, Number(evento.target.value) || 0)
-        );
+        const valor = ponto(evento.target.value);
 
         if (valor === 0) {
             delete personagem[tipo][nome];

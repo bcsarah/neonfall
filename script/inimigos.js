@@ -2,47 +2,6 @@
 
 const CHAVE_ARMAZENAMENTO = 'neonfall-inimigo-v1';
 
-// Avisos na página, no lugar de diálogos nativos.
-const aviso = document.querySelector('#aviso');
-const avisoTexto = document.querySelector('#avisoTexto');
-let temporizadorAviso = null;
-
-function ocultarAviso() {
-    aviso.hidden = true;
-    clearTimeout(temporizadorAviso);
-}
-
-function mostrarAviso(mensagem, erro = false) {
-    avisoTexto.textContent = mensagem;
-    aviso.classList.toggle('erro', erro);
-    aviso.hidden = false;
-    clearTimeout(temporizadorAviso);
-    temporizadorAviso = setTimeout(ocultarAviso, 4500);
-}
-
-document.querySelector('#botaoFecharAviso').addEventListener('click', ocultarAviso);
-const LIMITE_PONTOS = 9;
-
-const NOMES_ATRIBUTOS = {
-    FIS: 'Físico',
-    AGI: 'Agilidade',
-    INT: 'Intelecto',
-    PRE: 'Presença'
-};
-
-const PERICIAS_COMBATE = [
-    ['Luta', 'FIS/AGI'],
-    ['Pontaria', 'AGI'],
-    ['Tecnologia', 'INT/PRE']
-];
-
-const SALVAGUARDAS = [
-    ['Física', 'FIS'],
-    ['Reflexos', 'AGI'],
-    ['Tecnológica', 'INT'],
-    ['Social', 'PRE']
-];
-
 const OPCOES_SALVAGUARDA = [
     ...SALVAGUARDAS.map(([nome]) => nome),
     'Nenhuma'
@@ -63,19 +22,6 @@ const ACES_HABILIDADE = [
     'Livre'
 ];
 
-const DADOS = [
-    'd4',
-    'd6',
-    'd8',
-    'd10',
-    'd12',
-    'd12+d4',
-    'd12+d6',
-    'd12+d8',
-    'd12+d10',
-    'd12+d12'
-];
-
 let inimigo = inimigoPadrao();
 
 function novoId() {
@@ -83,16 +29,6 @@ function novoId() {
         return crypto.randomUUID();
     }
     return `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-}
-
-function escaparHtml(valor) {
-    return String(valor ?? '').replace(/[&<>"']/g, (caractere) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    }[caractere]));
 }
 
 function opcoesSelect(opcoes, selecionada) {
@@ -174,10 +110,6 @@ const texto = (valor, padrao = '') => (
     typeof valor === 'string' ? valor : (valor == null ? padrao : String(valor))
 );
 const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
-const ponto = (valor) => Math.max(
-    0,
-    Math.min(LIMITE_PONTOS, Math.round(Number(valor) || 0))
-);
 
 function normalizarAtaque(dados) {
     const fonte = objeto(dados);
@@ -266,16 +198,6 @@ function normalizarInimigo(dados) {
             : [],
         notas: texto(fonte.notas)
     };
-}
-
-// Converte pontos em dados seguindo a tabela (0 a 9).
-function dadoPorPontos(pontos) {
-    const indice = Math.max(
-        0,
-        Math.min(DADOS.length - 1, Math.round(Number(pontos) || 0))
-    );
-
-    return DADOS[indice];
 }
 
 function pontosAtributo(chave) {
@@ -643,53 +565,18 @@ function obterJSONInimigo() {
 }
 
 function nomeArquivoInimigo() {
-    return (inimigo.nome || 'inimigo')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9-]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'inimigo';
+    return normalizarNomeArquivo(inimigo.nome, 'inimigo');
 }
 
 function salvarArquivoJSON() {
-    const json = obterJSONInimigo();
-    const arquivoBlob = new Blob([json], { type: 'application/json' });
-    const endereco = URL.createObjectURL(arquivoBlob);
-    const elementoLink = document.createElement('a');
-
-    elementoLink.href = endereco;
-    elementoLink.download = `neonfall-inimigo-${nomeArquivoInimigo()}.json`;
-    elementoLink.click();
-
-    URL.revokeObjectURL(endereco);
+    baixarJSON(
+        obterJSONInimigo(),
+        `neonfall-inimigo-${nomeArquivoInimigo()}.json`
+    );
 }
 
-async function copiarJSONInimigo() {
-    const json = obterJSONInimigo();
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-            await navigator.clipboard.writeText(json);
-            return;
-        } catch (_) {
-            // tenta fallback abaixo
-        }
-    }
-
-    const area = document.createElement('textarea');
-    area.value = json;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.left = '-9999px';
-    document.body.append(area);
-    area.select();
-    area.setSelectionRange(0, json.length);
-    const copiou = document.execCommand('copy');
-    area.remove();
-
-    if (!copiou) {
-        throw new Error('Não foi possível copiar o JSON.');
-    }
+function copiarJSONInimigo() {
+    return copiarTexto(obterJSONInimigo());
 }
 
 function aplicarInimigoImportado(dados) {

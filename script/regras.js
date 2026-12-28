@@ -8,16 +8,6 @@ const indicePainel = document.querySelector('#indicePainel');
 const avisoCarregamento = document.querySelector('#avisoCarregamento');
 const textoErroCarregamento = document.querySelector('#textoErroCarregamento');
 
-function escaparHtml(texto) {
-    return texto.replace(/[&<>"']/g, (caractere) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    })[caractere]);
-}
-
 function slugificar(texto) {
     return texto
         .normalize('NFD')
@@ -236,7 +226,7 @@ function mostrarErroCarregamento(mensagem) {
     avisoCarregamento.hidden = false;
 }
 
-async function carregarLivro() {
+async function carregarRegras() {
     try {
         const resposta = await fetch(CAMINHO_REGRAS);
         if (!resposta.ok) {
@@ -269,4 +259,4 @@ document.querySelector('#arquivoRegras').addEventListener('change', async (event
     evento.target.value = '';
 });
 
-carregarLivro();
+carregarRegras();
