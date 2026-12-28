@@ -73,7 +73,7 @@ Quando for anunciada uma rolagem de Salvaguarda, você rodará o dado do Atribut
 ## Críticos
 O crítico é uma condição especial no dado. Em D&D, o crítico é quando o resultado natural de um dado é 1 (falha crítica) ou 20 (sucesso crítico).
 Crítico, no nosso sistema, acontece quando você tira dois dados consecutivos num dado (dois 1, dois 3, etc). Quando isso acontece, você somará os respectivos números dos dados. Caso forem dois 3, por exemplo, você somará os dois 3, dando 6 como resultado.
-Uma falha crítica é quando os resultados são dois 1 ou 2, apenas se um dos dados lançados for um d4 ou d6. Caso não haja d4 ou d6 na rolagem, o crítico é apenas quando são dois 1 consecutivos. No caso de uma falha crítica, você sempre falha no teste.
+Uma falha crítica é quando os resultados são dois 1 ou 2. No caso de uma falha crítica, você sempre falha no teste.
 
 
 # Progressão
@@ -87,7 +87,7 @@ Uma falha crítica é quando os resultados são dois 1 ou 2, apenas se um dos da
 - **Atributos:** distribui 8 pontos.
 - **Perícias:** distribui 16 pontos.
 - **P. Combate:** distribui 6 pontos.
-- **Equipamento Inicial:** uma arma primária, uma arma secundária, e um revestimento leve. Escolha mais 3 itens adicionais, a serem aprovados pelo mestre.
+- **Equipamento Inicial:** uma arma primária, uma arma secundária, um revestimento leve e uma mochila média. Escolha mais 3 itens adicionais, a serem aprovados pelo mestre. Caso queira um kit, escolha um kit e mais um item adicional.
 - **Créditos:** todos começam com 300 créditos.
 - **Habilidade:** crie uma habilidade.
 
@@ -97,11 +97,11 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 ## Upando de Nível
 - **PV:** recebe o de acordo com a especialização.
 - **PD:** recebe o de acordo com a especialização.
+- **Atributos:** recebe 1 ponto de atributo por nível.
+- **Perícias:** recebe 2 pontos de perícia por nível.
+- **Combate:** recebe 1 ponto de combate por nível.
 - **Limites:** aumenta em 1 a cada 3 níveis (3, 6, 9).
-- **Atributos:** recebe 1 ponto de atributo a cada nível par.
-- **Perícias:** recebe 1 pontos de perícia por nível.
-- **Combate:** recebe 1 ponto de combate a cada nível par.
-- **Habilidade:** crie uma a cada nível ímpar.
+- **Habilidade:** crie uma a cada nível, seguindo o níveis indicados de habilidades
 
 ## Níveis de Habilidade
 - **1° Nível:** Nível 1, custo de 2 PD.
@@ -115,7 +115,7 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 # Origens
 
 ## Humano
-- **Atributo:** receber +2 pontos para distribuir nos atributos.
+- **Atributo:** recebe +2 pontos para distribuir nos atributos.
 - **Perícia:** recebe +4 pontos para distribuir nas perícias.
 - **Corpo Orgânico:** testes de hacking contra seu corpo são extremamente difíceis, mas não impossíveis.
 - **Improviso:** uma vez por cena, pode utilizar uma perícia diferente para realizar um teste, desde que justifique o motivo.
@@ -140,6 +140,7 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 - **Corpo Mecânico:** é imune a doenças, venenos e efeitos biológicos.
 - **Blindagem:** recebe +2 de vida no nível 1, e +1 adicional por nível. Recebe 1 de RD para dano físico.
 - **Armas Escondidas:** crie uma características mecânicas para seu corpo de robô, com a aprovação do mestre. Podem ser, por exemplo, uma caixa no seu estômago, lasers dos olhos, etc.
+
 
 
 # Especializações
@@ -255,3 +256,7 @@ Além disso, consegue identificar doenças, ferimentos, intoxicações e altera�
 Gastando 5 PD e tendo pelo menos um kit médico, você pode realizar um procedimento emergencial em um aliado.
 O aliado recupera 10 PV adicionais.
 Essa habilidade só pode ser utilizada duas vezes por descanso em cada personagem e exige que o médico esteja perto do aliado.
+
+
+# Combate
+To-Do
