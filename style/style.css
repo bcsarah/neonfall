@@ -111,6 +111,11 @@ h3 {
     letter-spacing: 0;
 }
 
+.contadorPontos.excedido {
+    color: var(--falha);
+    font-weight: 700;
+}
+
 button, input, select, textarea {
     font: inherit;
 }

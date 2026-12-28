@@ -720,22 +720,50 @@ function totalPericiasLista(lista, tipo = 'pericias') {
     );
 }
 
+// Orçamento por nível, já incluindo +2 atributos e +4 perícias da Origem no nível 1.
+function orcamentoPorNivel(nivel = personagem.nivel) {
+    const n = Math.max(1, Math.min(10, Number(nivel) || 1));
+
+    return {
+        atributos: 10 + (n - 1),
+        pericias: 20 + 2 * (n - 1),
+        combate: 6 + (n - 1)
+    };
+}
+
+function atualizarContadorPontos(elemento, gastos, limite) {
+    if (!elemento) {
+        return;
+    }
+
+    const restantes = limite - gastos;
+    elemento.textContent = `${gastos} / ${limite} pts`;
+    elemento.classList.toggle('excedido', restantes < 0);
+    elemento.title = restantes >= 0
+        ? `${restantes} ${restantes === 1 ? 'ponto restante' : 'pontos restantes'} (orçamento com +2 atributos e +4 perícias da Origem)`
+        : `${Math.abs(restantes)} ${Math.abs(restantes) === 1 ? 'ponto acima' : 'pontos acima'} do orçamento com +2 atributos e +4 perícias da Origem (outros bônus podem compensar)`;
+}
+
 function atualizarTotais() {
-    const atributos = document.querySelector('#totalAtributos');
-    const pericias = document.querySelector('#totalPericias');
-    const combate = document.querySelector('#totalCombate');
+    const orcamento = orcamentoPorNivel();
 
-    if (atributos) {
-        atributos.textContent = `${totalAtributos()} pts`;
-    }
+    atualizarContadorPontos(
+        document.querySelector('#totalAtributos'),
+        totalAtributos(),
+        orcamento.atributos
+    );
 
-    if (pericias) {
-        pericias.textContent = `${totalPericiasLista(PERICIAS, 'pericias')} pts`;
-    }
+    atualizarContadorPontos(
+        document.querySelector('#totalPericias'),
+        totalPericiasLista(PERICIAS, 'pericias'),
+        orcamento.pericias
+    );
 
-    if (combate) {
-        combate.textContent = `${totalPericiasLista(PERICIAS_COMBATE, 'periciasCombate')} pts`;
-    }
+    atualizarContadorPontos(
+        document.querySelector('#totalCombate'),
+        totalPericiasLista(PERICIAS_COMBATE, 'periciasCombate'),
+        orcamento.combate
+    );
 }
 
 // Atualiza o dado de uma perícia específica.
