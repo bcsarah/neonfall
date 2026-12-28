@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0A0A0F">
+        <title>Neonfall — Ficha de inimigo</title>
+        <link rel="icon" href="images/neonfall.png" type="image/png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        >
+
+        <link rel="stylesheet" href="style/style.css">
+        <link rel="stylesheet" href="style/inimigos.css">
+    </head>
+
+    <body>
+        <header class="barraSuperior">
+            <div class="marca">
+                <h1>Neonfall</h1>
+            </div>
+
+            <div class="acoes">
+                <button id="botaoExportar" class="botao primario" type="button">
+                    Exportar
+                </button>
+
+                <button id="botaoImportar" class="botao secundario" type="button">
+                    Importar
+                </button>
+
+                <input
+                    id="arquivoImportar"
+                    type="file"
+                    accept=".json,application/json"
+                    hidden
+                >
+
+                <button id="botaoNovo" class="botao perigo" type="button">
+                    Novo inimigo
+                </button>
+            </div>
+        </header>
+
+        <main class="grade">
+            <section class="painel">
+                <h2><span class="tituloSecao">Inimigo</span></h2>
+
+                <div class="campos camposIdentidade">
+                    <label>
+                        Nome
+                        <input data-campo="nome" autocomplete="off">
+                    </label>
+
+                    <div class="campoNivel">
+                        <label for="campo-nivel">Nível / Ameaça</label>
+                        <div class="controlePontos">
+                            <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir nível">&minus;</button>
+                            <input id="campo-nivel" data-campo="nivel" type="number" min="1" max="10" value="1">
+                            <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar nível">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blocoTexto">
+                    <div class="gradeRecursos">
+                        <div class="linhaRecurso">
+                            <div class="blocoRecurso recursoPV">
+                                <span class="rotuloRecurso">PV</span>
+                                <div class="controleRecurso">
+                                    <div class="controlePontos">
+                                        <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir PV atual">&minus;</button>
+                                        <input data-campo="pvAtuais" type="number" min="0" aria-label="PV atuais">
+                                        <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar PV atual">+</button>
+                                    </div>
+                                    <span class="separadorRecurso">/</span>
+                                    <input data-campo="pvMaximos" type="number" min="0" class="entradaMaximo" aria-label="PV máximos">
+                                </div>
+                            </div>
+
+                            <label class="blocoRecurso blocoRecursoLateral recursoDEF">
+                                <span class="rotuloRecurso">DEF</span>
+                                <input data-campo="defesa" type="number" min="0" aria-label="Defesa">
+                            </label>
+                        </div>
+
+                        <div class="linhaRecurso">
+                            <label class="blocoRecurso blocoRecursoLateral recursoRD">
+                                <span class="rotuloRecurso">RD</span>
+                                <input data-campo="reducaoDano" type="number" min="0" aria-label="Redução de dano">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="painel">
+                <h2><span class="tituloSecao">Atributos</span></h2>
+
+                <div id="atributos" class="gradeAtributos"></div>
+
+                <div class="blocoTexto">
+                    <div id="periciasCombate" class="gradePericias"></div>
+                </div>
+
+                <div class="blocoTexto">
+                    <div id="salvaguardas" class="gradeSalvaguardas"></div>
+                </div>
+            </section>
+
+            <section class="painel">
+                <div class="cabecalhoLista">
+                    <h2><span class="tituloSecao">Ataques</span></h2>
+                    <button id="botaoAdicionarAtaque" class="botao secundario pequeno" type="button">
+                        Adicionar ataque
+                    </button>
+                </div>
+                <div id="ataques" class="gradeAtaques"></div>
+                <p id="vazioAtaques" class="listaVazia">Nenhum ataque adicionado.</p>
+            </section>
+
+            <section class="painel">
+                <div class="cabecalhoLista">
+                    <h2><span class="tituloSecao">Habilidades</span></h2>
+                    <button id="botaoAdicionarHabilidade" class="botao secundario pequeno" type="button">
+                        Adicionar habilidade
+                    </button>
+                </div>
+                <div id="habilidades" class="gradeHabilidades"></div>
+                <p id="vazioHabilidades" class="listaVazia">Nenhuma habilidade adicionada.</p>
+            </section>
+
+            <section class="painel painelAnotacoes">
+                <h2><span class="tituloSecao">Notas</span></h2>
+
+                <label>
+                    <textarea data-campo="notas" rows="7"></textarea>
+                </label>
+            </section>
+
+        </main>
+
+        <div id="modalImportar" class="modal" hidden>
+            <div class="modalConteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalImportar">
+                <div class="modalCabecalho">
+                    <h2 id="tituloModalImportar"><span class="tituloSecao">Importar ficha</span></h2>
+                    <button type="button" class="botaoFecharModal" id="botaoFecharModalImportar" aria-label="Fechar">&times;</button>
+                </div>
+
+                <div id="opcoesImportar" class="modalOpcoes">
+                    <button type="button" class="botao secundario" id="botaoImportarArquivo">
+                        Importar arquivo
+                    </button>
+                    <button type="button" class="botao secundario" id="botaoImportarColar">
+                        Colar JSON
+                    </button>
+                </div>
+
+                <div id="areaColarJson" class="areaColarJson" hidden>
+                    <label class="rotuloColarJson" for="textoImportarJson">Cole o JSON da ficha</label>
+                    <textarea
+                        id="textoImportarJson"
+                        rows="10"
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="acoesModal">
+                        <button type="button" class="botao secundario" id="botaoVoltarImportar">Voltar</button>
+                        <button type="button" class="botao primario" id="botaoConfirmarImportarJson">Importar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalExportar" class="modal" hidden>
+            <div class="modalConteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalExportar">
+                <div class="modalCabecalho">
+                    <h2 id="tituloModalExportar"><span class="tituloSecao">Exportar ficha</span></h2>
+                    <button type="button" class="botaoFecharModal" id="botaoFecharModalExportar" aria-label="Fechar">&times;</button>
+                </div>
+
+                <div class="modalOpcoes">
+                    <button type="button" class="botao secundario" id="botaoSalvarArquivoJson">
+                        Salvar arquivo
+                    </button>
+                    <button type="button" class="botao secundario" id="botaoCopiarJson">
+                        Copiar JSON
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalConfirmar" class="modal" hidden>
+            <div class="modalConteudo modalConfirmacao" role="dialog" aria-modal="true" aria-labelledby="tituloModalConfirmar" aria-describedby="textoModalConfirmar">
+                <div class="modalCabecalho">
+                    <h2 id="tituloModalConfirmar"><span class="tituloSecao">Novo inimigo</span></h2>
+                    <button type="button" class="botaoFecharModal" id="botaoFecharModalConfirmar" aria-label="Fechar">&times;</button>
+                </div>
+
+                <p id="textoModalConfirmar" class="textoModalConfirmar"></p>
+
+                <div class="acoesModal">
+                    <button type="button" class="botao secundario" id="botaoCancelarNovo">Cancelar</button>
+                    <button type="button" class="botao perigo" id="botaoConfirmarNovo">Substituir ficha</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="aviso" class="aviso" role="status" aria-live="polite" hidden>
+            <span id="avisoTexto" class="avisoTexto"></span>
+            <button type="button" class="botaoFecharAviso" id="botaoFecharAviso" aria-label="Fechar aviso">&times;</button>
+        </div>
+
+        <script src="script/inimigos.js"></script>
+    </body>
+
+</html>
