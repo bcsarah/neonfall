@@ -656,66 +656,6 @@ textarea {
     margin-top: .25rem;
 }
 
-/* Histórico de rolagens (reservado para uso futuro). */
-.registroRolagens {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
-    width: min(330px, calc(100vw - 2rem));
-    max-height: min(40vh, 420px);
-    overflow: auto;
-    padding: .85rem;
-    background: rgba(10, 10, 15, .97);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
-    backdrop-filter: blur(8px);
-}
-
-.cabecalhoRegistro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: .65rem;
-}
-
-.entradaRegistro {
-    padding: .5rem 0;
-    box-shadow: inset 0 1px 0 rgba(154, 155, 176, .12);
-    animation: entrada-registro-aparece .18s ease-out;
-}
-
-@keyframes entrada-registro-aparece {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-}
-
-.entradaRegistro strong {
-    display: inline-flex;
-    justify-content: center;
-    min-width: 2rem;
-    padding: .05rem .4rem;
-    border-radius: var(--raio-pequeno);
-    background: var(--destaque-suave);
-    color: var(--destaque);
-}
-
-.entradaRegistro.critico strong {
-    background: var(--destaque-2-suave);
-    color: var(--critico);
-}
-
-.entradaRegistro.falha strong {
-    background: rgba(208, 122, 154, .12);
-    color: var(--falha);
-}
-
-.entradaRegistro small {
-    color: var(--texto-secundario);
-    font-size: .78rem;
-}
-
 /* Modal de importação. */
 .modal[hidden] {
     display: none !important;
@@ -811,7 +751,7 @@ textarea {
     flex-wrap: wrap;
 }
 
-/* Tablet: cartões mais largos e histórico fora da sobreposição. */
+/* Tablet: cartões mais largos. */
 @media (max-width: 1100px) {
     .gradeAtributos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -826,13 +766,6 @@ textarea {
     .gradePericias,
     .gradeSalvaguardas {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .registroRolagens {
-        position: static;
-        width: auto;
-        max-height: 260px;
-        margin: 0 1rem 1rem;
     }
 }
 
@@ -949,11 +882,6 @@ textarea {
     .botaoPonto {
         width: 2rem;
         height: 2rem;
-    }
-
-    .registroRolagens {
-        max-height: 220px;
-        margin: 0 .75rem .75rem;
     }
 
     .modalOpcoes {
