@@ -44,16 +44,17 @@
     padding: 1rem;
     background: var(--superficie-elevada);
     border-radius: var(--raio-medio);
-    transition: box-shadow var(--movimento);
+    transition: background var(--movimento);
 }
 
 .cartaoAtaque:focus-within,
 .cartaoHabilidade:focus-within {
-    box-shadow: inset 0 0 0 1px var(--destaque-origem);
+    background: var(--destaque-suave);
 }
 
 .cartaoCabecalho {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: .75rem;
 }
@@ -183,6 +184,15 @@
         flex: 1 1 auto;
     }
 
+    .campoNomeAtaque,
+    .campoNomeHabilidade {
+        flex: 1 1 12rem;
+    }
+
+    .cartaoCabecalho .botaoRemover {
+        margin-left: auto;
+    }
+
     .gradeCamposAtaque,
     .gradeCamposHabilidade {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,6 +204,17 @@
 }
 
 @media (max-width: 520px) {
+    .campoNomeAtaque,
+    .campoNomeHabilidade {
+        flex-basis: 100%;
+    }
+
+    .cartaoAtaque,
+    .cartaoHabilidade {
+        padding: .8rem;
+        gap: .75rem;
+    }
+
     .gradeCamposAtaque,
     .gradeCamposHabilidade {
         grid-template-columns: 1fr;
