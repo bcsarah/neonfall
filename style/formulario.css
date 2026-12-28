@@ -1,0 +1,117 @@
+/* Estilos específicos do formulário de admissão (complementa style.css). */
+
+.paginaFormulario {
+    width: min(900px, 100%);
+}
+
+.paginaFormulario form {
+    display: grid;
+    gap: 1rem;
+}
+
+.cabecalhoFormulario p {
+    margin: 0 0 .75rem;
+    color: var(--texto-secundario);
+    font-size: .95rem;
+}
+
+.cabecalhoFormulario p:last-child {
+    margin-bottom: 0;
+}
+
+.cabecalhoFormulario strong,
+.citacaoFormulario {
+    color: var(--texto);
+}
+
+.citacaoFormulario {
+    font-style: italic;
+}
+
+.camposFormulario {
+    display: grid;
+    gap: 1rem;
+}
+
+.camposDuplos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.campoFormulario .enunciado {
+    line-height: 1.5;
+}
+
+.campoFormulario input,
+.campoFormulario textarea {
+    color: var(--texto);
+    font-size: .95rem;
+}
+
+.campoFormulario textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.campoFormulario.invalido .enunciado {
+    color: var(--falha);
+}
+
+.campoFormulario.invalido input,
+.campoFormulario.invalido textarea {
+    background: rgba(208, 122, 154, .14);
+}
+
+.linhaAssinatura {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: end;
+    margin-top: 1.25rem;
+}
+
+.linhaAssinatura .enunciado strong {
+    color: var(--texto-secundario);
+}
+
+.dataFixa {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--texto-secundario);
+}
+
+.dataFixa input {
+    width: 3rem;
+    text-align: center;
+}
+
+.dataFixa input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.dataFixa input[type="number"]::-webkit-inner-spin-button,
+.dataFixa input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.acoesFormulario {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+    .camposDuplos,
+    .linhaAssinatura {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .acoesFormulario .botao {
+        width: 100%;
+    }
+}

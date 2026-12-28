@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0A0A0F">
+        <title>Neonfall — Formulário de admissão</title>
+        <link rel="icon" href="images/neonfall.png" type="image/png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+            rel="stylesheet"
+        >
+
+        <link rel="stylesheet" href="style/common.css">
+        <link rel="stylesheet" href="style/formulario.css">
+    </head>
+
+    <body>
+        <header class="barraSuperior">
+            <div class="marca">
+                <h1>Neonfall</h1>
+            </div>
+        </header>
+
+        <main class="grade paginaFormulario">
+            <form id="formularioAdmissao" novalidate>
+                <section class="painel cabecalhoFormulario">
+                    <h2><span class="tituloSecao">NEONFALL — FORMULÁRIO DE ADMISSÃO</span></h2>
+                    <p class="citacaoFormulario">"Todos os corpos em NightCity têm uma história."</p>
+                    <p><strong>AVISO:</strong> Este documento é de uso exclusivo da Neonfall. Todas as informações e tokens fornecidos serão utilizados para avaliar a compatibilidade do candidato com os objetivos da organização.</p>
+                    <p>Mentir não é proibido. Ser descoberto pode ser um problema.</p>
+                </section>
+
+                <section class="painel painelFormulario">
+                    <h2><span class="tituloSecao">01. Identificação</span></h2>
+
+                    <div class="camposFormulario">
+                        <div class="camposDuplos">
+                            <label class="campoFormulario">
+                                <span class="enunciado">1. Nome completo:</span>
+                                <input data-resposta required autocomplete="off">
+                            </label>
+
+                            <label class="campoFormulario">
+                                <span class="enunciado">2. Apelido ou codinome:</span>
+                                <input data-resposta required autocomplete="off">
+                            </label>
+                        </div>
+
+                        <div class="camposDuplos">
+                            <label class="campoFormulario">
+                                <span class="enunciado">3. Idade:</span>
+                                <input data-resposta required autocomplete="off">
+                            </label>
+
+                            <label class="campoFormulario">
+                                <span class="enunciado">4. Origem:</span>
+                                <input data-resposta required autocomplete="off">
+                            </label>
+                        </div>
+
+                        <label class="campoFormulario">
+                            <span class="enunciado">5. Ocupação atual:</span>
+                            <input data-resposta required autocomplete="off">
+                        </label>
+
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">6. Quais são suas principais habilidades?</span>
+                            <textarea data-resposta rows="3" required></textarea>
+                        </label>
+
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">7. Você possui algum contato, vínculo ou relação com o governo de NightCity?</span>
+                            <textarea data-resposta rows="3" required></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="painel painelFormulario">
+                    <h2><span class="tituloSecao">02. Histórico</span></h2>
+
+                    <div class="camposFormulario">
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">Conte um pouco sobre seu passado. Onde você nasceu, como foi sua vida até agora e qual acontecimento mais marcou sua trajetória?</span>
+                            <textarea data-resposta rows="5" required></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="painel painelFormulario">
+                    <h2><span class="tituloSecao">03. Ideologia</span></h2>
+
+                    <div class="camposFormulario">
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">O que você pensa sobre o governo de NightCity e o que significa liberdade para você? Até onde estaria disposto a ir para mudar o sistema atual?</span>
+                            <textarea data-resposta rows="5" required></textarea>
+                        </label>
+
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">Existem limites que você jamais ultrapassaria, mesmo em nome de uma causa? Você seria capaz de sacrificar alguém ou contrariar seus próprios princípios para alcançar um objetivo?</span>
+                            <textarea data-resposta rows="5" required></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="painel painelFormulario">
+                    <h2><span class="tituloSecao">04. Lealdade</span></h2>
+
+                    <div class="camposFormulario">
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">Por que deseja entrar para a Neonfall? O que faria você abandonar a organização ou continuar lutando ao lado dela diante de decisões questionáveis?</span>
+                            <textarea data-resposta rows="5" required></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="painel painelFormulario">
+                    <h2><span class="tituloSecao">05. Declaração</span></h2>
+
+                    <div class="camposFormulario">
+                        <label class="campoFormulario campoDiscursivo">
+                            <span class="enunciado">Existe alguma informação que não foi perguntada, mas que considera importante compartilhar com os responsáveis pelo recrutamento?</span>
+                            <textarea data-resposta rows="5" required></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="painel declaracaoFormulario">
+                    <h2><span class="tituloSecao">DECLARAÇÃO DE ADMISSÃO</span></h2>
+
+                    <p>Eu, candidato identificado neste documento, declaro estar ciente dos métodos e objetivos da Neonfall.</p>
+                    <p>Compreendo que a luta contra o governo de NightCity pode exigir sacrifícios, perdas e decisões moralmente questionáveis.</p>
+
+                    <div class="linhaAssinatura">
+                        <label class="campoFormulario">
+                            <span class="enunciado"><strong>Assinatura:</strong></span>
+                            <input id="assinatura" data-resposta required autocomplete="off">
+                        </label>
+
+                        <label class="campoFormulario campoData">
+                            <span class="enunciado"><strong>Data:</strong></span>
+                            <div class="dataFixa">
+                                <input
+                                    id="diaAssinatura"
+                                    data-resposta
+                                    type="number"
+                                    min="1"
+                                    max="31"
+                                    required
+                                    aria-label="Dia da assinatura"
+                                >
+                                <span>/ 04 / 2077</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <div class="acoesFormulario">
+                    <button id="botaoEnviar" class="botao primario" type="submit">Enviar</button>
+                </div>
+            </form>
+        </main>
+
+        <div id="aviso" class="aviso" role="status" aria-live="polite" hidden>
+            <span id="avisoTexto" class="avisoTexto"></span>
+            <button type="button" class="botaoFecharAviso" id="botaoFecharAviso" aria-label="Fechar aviso">&times;</button>
+        </div>
+
+        <script src="script/common.js"></script>
+        <script src="script/formulario.js"></script>
+    </body>
+
+</html>
