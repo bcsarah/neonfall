@@ -2,6 +2,26 @@
 
 const CHAVE_ARMAZENAMENTO = 'neonfall-personagem-v1';
 
+// Avisos na página, no lugar de diálogos nativos.
+const aviso = document.querySelector('#aviso');
+const avisoTexto = document.querySelector('#avisoTexto');
+let temporizadorAviso = null;
+
+function ocultarAviso() {
+    aviso.hidden = true;
+    clearTimeout(temporizadorAviso);
+}
+
+function mostrarAviso(mensagem, erro = false) {
+    avisoTexto.textContent = mensagem;
+    aviso.classList.toggle('erro', erro);
+    aviso.hidden = false;
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(ocultarAviso, 4500);
+}
+
+document.querySelector('#botaoFecharAviso').addEventListener('click', ocultarAviso);
+
 const NOMES_ATRIBUTOS = {
     FIS: 'Físico',
     AGI: 'Agilidade',
@@ -525,7 +545,7 @@ function importarJSONTexto(texto) {
         throw new Error('JSON da ficha deve ser um objeto.');
     }
     aplicarPersonagemImportado(dados);
-    alert('Ficha importada e salva localmente.');
+    mostrarAviso('Ficha importada e salva localmente.');
 }
 
 // Importa uma ficha JSON a partir de arquivo.
@@ -541,13 +561,13 @@ function importarJSON(arquivo) {
             const texto = typeof leitor.result === 'string' ? leitor.result : '';
             importarJSONTexto(texto);
         } catch (erro) {
-            alert('Arquivo JSON inválido ou incompatível.');
+            mostrarAviso('Arquivo JSON inválido ou incompatível.', true);
             console.error(erro);
         }
     };
 
     leitor.onerror = () => {
-        alert('Não foi possível ler o arquivo selecionado.');
+        mostrarAviso('Não foi possível ler o arquivo selecionado.', true);
         console.error(leitor.error);
     };
 
@@ -671,7 +691,7 @@ document.addEventListener('input', evento => {
 document.addEventListener('click', evento => {
     const botao = evento.target.closest('[data-ajuste]');
 
-    if (!botao) {
+    if (!botao || botao.hasAttribute('data-ajuste-creditos')) {
         return;
     }
 
@@ -812,9 +832,9 @@ document.querySelector('#botaoCopiarJson').addEventListener('click', async () =>
     try {
         await copiarJSONPersonagem();
         fecharModalExportar();
-        alert('JSON copiado para a área de transferência.');
+        mostrarAviso('JSON copiado para a área de transferência.');
     } catch (erro) {
-        alert('Não foi possível copiar o JSON.');
+        mostrarAviso('Não foi possível copiar o JSON.', true);
         console.error(erro);
     }
 });
@@ -858,10 +878,15 @@ modalImportar.addEventListener('click', (evento) => {
 });
 
 document.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Escape' && !modalImportar.hidden) {
-        fecharModalImportar();
+    if (evento.key !== 'Escape') {
+        return;
     }
-    if (evento.key === 'Escape' && !modalExportar.hidden) {
+
+    if (!modalConfirmar.hidden) {
+        fecharConfirmacao();
+    } else if (!modalImportar.hidden) {
+        fecharModalImportar();
+    } else if (!modalExportar.hidden) {
         fecharModalExportar();
     }
 });
@@ -887,7 +912,7 @@ document.querySelector('#botaoConfirmarImportarJson').addEventListener('click', 
     const texto = textoImportarJson.value.trim();
 
     if (!texto) {
-        alert('Cole o JSON da ficha antes de importar.');
+        mostrarAviso('Cole o JSON da ficha antes de importar.', true);
         textoImportarJson.focus();
         return;
     }
@@ -896,33 +921,55 @@ document.querySelector('#botaoConfirmarImportarJson').addEventListener('click', 
         importarJSONTexto(texto);
         fecharModalImportar();
     } catch (erro) {
-        alert('JSON inválido ou incompatível.');
+        mostrarAviso('JSON inválido ou incompatível.', true);
         console.error(erro);
     }
 });
 
+// Modal de confirmação para criar uma nova ficha.
+const modalConfirmar = document.querySelector('#modalConfirmar');
+let acaoConfirmarNovo = null;
 
-// Ajuste rápido de créditos.
+function abrirConfirmacao(titulo, mensagem, acao) {
+    document.querySelector('#tituloModalConfirmar .tituloSecao').textContent = titulo;
+    document.querySelector('#textoModalConfirmar').textContent = mensagem;
+    acaoConfirmarNovo = acao;
+    modalConfirmar.hidden = false;
+    document.querySelector('#botaoCancelarNovo').focus();
+}
+
+function fecharConfirmacao() {
+    modalConfirmar.hidden = true;
+    acaoConfirmarNovo = null;
+    document.querySelector('#botaoNovo').focus();
+}
+
+document.querySelector('#botaoFecharModalConfirmar').addEventListener('click', fecharConfirmacao);
+document.querySelector('#botaoCancelarNovo').addEventListener('click', fecharConfirmacao);
+
+modalConfirmar.addEventListener('click', (evento) => {
+    if (evento.target === modalConfirmar) {
+        fecharConfirmacao();
+    }
+});
+
+document.querySelector('#botaoConfirmarNovo').addEventListener('click', () => {
+    const acao = acaoConfirmarNovo;
+    fecharConfirmacao();
+    if (acao) {
+        acao();
+    }
+});
+
+// Ajuste rápido de créditos usando o passo informado inline.
 function ajustarCreditos(sinal) {
     const entrada = document.querySelector('[data-campo="creditos"]');
+    const passoEntrada = document.querySelector('#passoCreditos');
+    const passo = Math.max(1, Math.floor(Number(passoEntrada.value) || 1));
+    passoEntrada.value = passo;
+
     const atual = Math.max(0, Number(entrada.value) || 0);
-    const mensagem = sinal > 0
-        ? 'Quanto deseja adicionar aos créditos?'
-        : 'Quanto deseja remover dos créditos?';
-    const texto = prompt(mensagem, '0');
-
-    if (texto === null) {
-        return;
-    }
-
-    const valor = Number(String(texto).replace(',', '.').trim());
-
-    if (!Number.isFinite(valor) || valor < 0) {
-        alert('Digite um valor numérico válido.');
-        return;
-    }
-
-    const proximo = Math.max(0, sinal > 0 ? atual + valor : atual - valor);
+    const proximo = Math.max(0, atual + sinal * passo);
     entrada.value = proximo;
     entrada.dispatchEvent(new Event('input', { bubbles: true }));
 }
@@ -931,23 +978,18 @@ document.querySelector('#botaoAumentarCreditos').addEventListener('click', () =>
 document.querySelector('#botaoDiminuirCreditos').addEventListener('click', () => ajustarCreditos(-1));
 
 // Cria uma nova ficha.
-document.querySelector('#botaoNovo').addEventListener(
-    'click',
-    () => {
-        if (
-            !confirm(
-                'Criar uma ficha nova? Isso substituirá a ficha salva neste navegador.'
-            )
-        ) {
-            return;
+document.querySelector('#botaoNovo').addEventListener('click', () => {
+    abrirConfirmacao(
+        'Nova ficha',
+        'Criar uma ficha nova? Isso substituirá a ficha salva neste navegador.',
+        () => {
+            personagem = personagemPadrao();
+            renderizar();
+            salvarLocal();
+            mostrarAviso('Nova ficha criada.');
         }
-
-        personagem = personagemPadrao();
-
-        renderizar();
-        salvarLocal();
-    }
-);
+    );
+});
 
 // Inicialização.
 carregarLocal();

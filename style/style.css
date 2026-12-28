@@ -624,9 +624,36 @@ textarea {
 
 .controleCreditos {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: .5rem;
+}
+
+.passoCreditos {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-right: .5rem;
+    color: var(--texto-secundario);
+    font-size: .85rem;
+}
+
+.passoCreditos input {
+    width: 4rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.passoCreditos input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.passoCreditos input[type="number"]::-webkit-inner-spin-button,
+.passoCreditos input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .entradaCreditos {
@@ -749,6 +776,61 @@ textarea {
     justify-content: flex-end;
     gap: .6rem;
     flex-wrap: wrap;
+}
+
+.modalConfirmacao {
+    width: min(440px, 100%);
+}
+
+.textoModalConfirmar {
+    margin-bottom: 1.25rem;
+    color: var(--texto-secundario);
+    font-size: .95rem;
+}
+
+/* Avisos na página, no lugar de alertas nativos. */
+.aviso[hidden] {
+    display: none !important;
+}
+
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: min(460px, calc(100vw - 2rem));
+    padding: .8rem 1rem;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 32, .97);
+    border: 1px solid var(--borda-forte);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    font-size: .9rem;
+}
+
+.aviso.erro {
+    border-color: var(--falha);
+}
+
+.avisoTexto {
+    flex: 1;
+}
+
+.botaoFecharAviso {
+    border: 0;
+    background: transparent;
+    color: var(--texto-secundario);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: .1rem .25rem;
+    cursor: pointer;
+}
+
+.botaoFecharAviso:hover {
+    color: var(--texto);
 }
 
 /* Tablet: cartões mais largos. */
