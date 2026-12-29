@@ -753,6 +753,8 @@ document.addEventListener('keydown', (evento) => {
         fecharModalImportar();
     } else if (!modalExportar.hidden) {
         fecharModalExportar();
+    } else if (!modalCreditos.hidden) {
+        fecharModalCreditos();
     }
 });
 
@@ -826,21 +828,57 @@ document.querySelector('#botaoConfirmarNovo').addEventListener('click', () => {
     }
 });
 
-// Ajuste rápido de créditos usando o passo informado inline.
-function ajustarCreditos(sinal) {
-    const entrada = document.querySelector('[data-campo="creditos"]');
-    const passoEntrada = document.querySelector('#passoCreditos');
-    const passo = Math.max(1, Math.floor(Number(passoEntrada.value) || 1));
-    passoEntrada.value = passo;
+// Ajuste de créditos pelo valor informado ao clicar em + ou -.
+const modalCreditos = document.querySelector('#modalCreditos');
+const valorCreditos = document.querySelector('#valorCreditos');
+let sinalCreditos = 1;
 
-    const atual = Math.max(0, Number(entrada.value) || 0);
-    const proximo = Math.max(0, atual + sinal * passo);
-    entrada.value = proximo;
-    entrada.dispatchEvent(new Event('input', { bubbles: true }));
+function abrirModalCreditos(sinal) {
+    sinalCreditos = sinal;
+    valorCreditos.value = '';
+    document.querySelector('#tituloModalCreditos .tituloSecao').textContent =
+        sinal > 0 ? 'Adicionar créditos' : 'Remover créditos';
+    valorCreditos.setAttribute(
+        'aria-label',
+        sinal > 0 ? 'Valor a adicionar aos créditos' : 'Valor a remover dos créditos'
+    );
+    modalCreditos.hidden = false;
+    valorCreditos.focus();
 }
 
-document.querySelector('#botaoAumentarCreditos').addEventListener('click', () => ajustarCreditos(1));
-document.querySelector('#botaoDiminuirCreditos').addEventListener('click', () => ajustarCreditos(-1));
+function fecharModalCreditos() {
+    modalCreditos.hidden = true;
+    document.querySelector(sinalCreditos > 0 ? '#botaoAumentarCreditos' : '#botaoDiminuirCreditos').focus();
+}
+
+document.querySelector('#botaoAumentarCreditos').addEventListener('click', () => abrirModalCreditos(1));
+document.querySelector('#botaoDiminuirCreditos').addEventListener('click', () => abrirModalCreditos(-1));
+document.querySelector('#botaoFecharModalCreditos').addEventListener('click', fecharModalCreditos);
+document.querySelector('#botaoCancelarCreditos').addEventListener('click', fecharModalCreditos);
+
+modalCreditos.addEventListener('click', (evento) => {
+    if (evento.target === modalCreditos) {
+        fecharModalCreditos();
+    }
+});
+
+document.querySelector('#formularioCreditos').addEventListener('submit', (evento) => {
+    evento.preventDefault();
+
+    const valor = Number(valorCreditos.value);
+
+    if (valorCreditos.value.trim() === '' || !Number.isFinite(valor) || valor < 0) {
+        valorCreditos.focus();
+        mostrarAviso('Informe um valor numérico válido.', true);
+        return;
+    }
+
+    const entrada = document.querySelector('[data-campo="creditos"]');
+    const atual = Math.max(0, Number(entrada.value) || 0);
+    entrada.value = Math.max(0, sinalCreditos > 0 ? atual + valor : atual - valor);
+    entrada.dispatchEvent(new Event('input', { bubbles: true }));
+    fecharModalCreditos();
+});
 
 // Cria uma nova ficha.
 document.querySelector('#botaoNovo').addEventListener('click', () => {

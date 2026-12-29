@@ -182,10 +182,6 @@
                 <div class="blocoTexto">
                     <h3><span class="tituloSecao">Créditos</span></h3>
                     <div class="controleCreditos">
-                        <label class="passoCreditos">
-                            Passo
-                            <input id="passoCreditos" type="number" min="1" value="1" aria-label="Passo do ajuste de créditos">
-                        </label>
                         <button type="button" class="botaoPonto" id="botaoDiminuirCreditos" data-ajuste-creditos="-1" aria-label="Diminuir créditos">&minus;</button>
                         <input data-campo="creditos" type="number" min="0" aria-label="Créditos" class="entradaCreditos">
                         <button type="button" class="botaoPonto" id="botaoAumentarCreditos" data-ajuste-creditos="1" aria-label="Aumentar créditos">+</button>
@@ -225,7 +221,7 @@
             </section>
 
             <section class="painel painelAnotacoes">
-                <h2><span class="tituloSecao">Anotações</span></h2>
+                <h2><span class="tituloSecao">Notas</span></h2>
 
                 <label>
                     <textarea data-campo="anotacoes" rows="7"></textarea>
@@ -296,6 +292,26 @@
                     <button type="button" class="botao secundario" id="botaoCancelarNovo">Cancelar</button>
                     <button type="button" class="botao perigo" id="botaoConfirmarNovo">Substituir ficha</button>
                 </div>
+            </div>
+        </div>
+
+        <div id="modalCreditos" class="modal" hidden>
+            <div class="modalConteudo modalConfirmacao" role="dialog" aria-modal="true" aria-labelledby="tituloModalCreditos">
+                <div class="modalCabecalho">
+                    <h2 id="tituloModalCreditos"><span class="tituloSecao">Créditos</span></h2>
+                    <button type="button" class="botaoFecharModal" id="botaoFecharModalCreditos" aria-label="Fechar">&times;</button>
+                </div>
+
+                <form id="formularioCreditos">
+                    <label class="campoValorCreditos">
+                        <input id="valorCreditos" type="number" min="0" step="any" inputmode="decimal" aria-label="Valor a adicionar aos créditos">
+                    </label>
+
+                    <div class="acoesModal">
+                        <button type="button" class="botao secundario" id="botaoCancelarCreditos">Cancelar</button>
+                        <button type="submit" class="botao primario">Confirmar</button>
+                    </div>
+                </form>
             </div>
         </div>
 
