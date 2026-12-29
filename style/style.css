@@ -1,7 +1,11 @@
 /* Estilos específicos da ficha de personagem (complementa common.css). */
 
-/* Orçamento informativo exibido ao lado dos títulos de seção. */
+/* Orçamento informativo alinhado à direita dos títulos de seção. */
 .contadorPontos {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: .35rem;
     display: inline-flex;
     align-items: center;
     color: var(--texto-secundario);
@@ -45,7 +49,7 @@
     min-height: 15rem;
 }
 
-/* Créditos com passo ajustável inline. */
+/* Créditos com ajuste por valor informado. */
 .controleCreditos {
     display: flex;
     flex-wrap: wrap;
@@ -54,39 +58,32 @@
     gap: .5rem;
 }
 
-.passoCreditos {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    margin-right: .5rem;
-    color: var(--texto-secundario);
-    font-size: .85rem;
-}
-
-.passoCreditos input {
-    width: 4rem;
+.entradaCreditos {
+    width: 8rem;
     text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 
-.passoCreditos input[type="number"],
 .entradaCreditos[type="number"] {
     appearance: textfield;
     -moz-appearance: textfield;
 }
 
-.passoCreditos input[type="number"]::-webkit-inner-spin-button,
-.passoCreditos input[type="number"]::-webkit-outer-spin-button,
 .entradaCreditos[type="number"]::-webkit-inner-spin-button,
 .entradaCreditos[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-.entradaCreditos {
-    width: 8rem;
+.campoValorCreditos {
+    margin-bottom: 1.25rem;
+}
+
+.campoValorCreditos input {
     text-align: center;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
@@ -107,5 +104,9 @@
 @media (max-width: 520px) {
     .gradeMagias {
         grid-template-columns: 1fr;
+    }
+
+    .contadorPontos {
+        position: static;
     }
 }

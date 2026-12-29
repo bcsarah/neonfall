@@ -1,4 +1,4 @@
-/* Estilos específicos da ficha de inimigo (complementa style.css). */
+/* Estilos específicos da ficha de inimigo (complementa common.css). */
 
 /* Espaçamento entre os grupos dentro dos painéis. */
 .campos + .blocoTexto,
@@ -6,21 +6,31 @@
     margin-top: 1.25rem;
 }
 
-/* Cabeçalho das listas de ataques e habilidades. */
+/* Cabeçalho das listas de ataques e habilidades: título centralizado. */
 .cabecalhoLista {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: .75rem;
     margin-bottom: 1rem;
 }
 
 .cabecalhoLista h2 {
-    flex: 1;
+    grid-column: 2;
     display: flex;
     align-items: center;
+    justify-content: center;
     margin: 0;
+}
+
+.cabecalhoLista .botao {
+    grid-column: 3;
+    justify-self: end;
+}
+
+/* Salvaguardas do inimigo: as 4 juntas na mesma linha, dentro de Atributos. */
+#salvaguardas.gradeSalvaguardas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .gradeAtaques,
@@ -180,8 +190,15 @@
 }
 
 @media (max-width: 700px) {
-    .cabecalhoLista h2 {
-        flex: 1 1 auto;
+    .cabecalhoLista {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .cabecalhoLista h2,
+    .cabecalhoLista .botao {
+        grid-column: 1;
+        justify-self: center;
     }
 
     .campoNomeAtaque,

@@ -31,11 +31,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(
-        ellipse 85% 45% at 50% -10%,
-        #17102A 0,
-        var(--fundo) 65%
-    );
+    background: var(--fundo);
     color: var(--texto);
     font: 16px/1.6 var(--fonte-corpo);
     text-rendering: optimizeLegibility;
@@ -67,7 +63,7 @@ h3 {
     font-size: clamp(1rem, 2vw, 1.15rem);
 }
 
-/* Títulos de seção com destaque suave, sem fileiras decorativas. */
+/* Títulos de seção com linha discreta, sem bordas nem fundo colorido. */
 .painel > h2,
 .blocoTexto h3 {
     display: flex;
@@ -78,18 +74,17 @@ h3 {
 }
 
 .painel > h2 {
+    position: relative;
     margin-bottom: 1rem;
 }
 
 .tituloSecao {
-    padding: .25rem .9rem;
-    background: var(--destaque-suave);
-    border-radius: 999px;
-    color: var(--texto);
+    padding: 0 .8rem .35rem;
+    box-shadow: 0 1px 0 var(--destaque);
 }
 
 .blocoTexto h3 .tituloSecao {
-    padding: .2rem .7rem;
+    padding: 0 .5rem .25rem;
 }
 
 .blocoTexto + .blocoTexto {
@@ -115,6 +110,7 @@ button, label.botaoArquivo {
     gap: 1.25rem;
     flex-wrap: wrap;
     padding: 1.15rem clamp(1rem, 4vw, 3rem);
+    box-shadow: 0 1px 0 rgba(154, 155, 176, .12);
     background: rgba(10, 10, 15, .9);
     backdrop-filter: blur(8px);
 }
@@ -126,9 +122,8 @@ button, label.botaoArquivo {
 
 .marca h1 {
     display: inline-block;
-    padding: .15rem .75rem;
-    background: var(--destaque-suave);
-    border-radius: 999px;
+    padding: 0 .5rem .3rem;
+    box-shadow: 0 1px 0 var(--destaque);
     color: var(--destaque);
 }
 
@@ -195,11 +190,7 @@ button, label.botaoArquivo {
 
 .painel {
     padding: clamp(1rem, 2.4vw, 1.75rem);
-    background: linear-gradient(
-        160deg,
-        var(--superficie),
-        var(--superficie-suave)
-    );
+    background: var(--superficie);
     border-radius: var(--raio);
     box-shadow: var(--sombra);
 }
@@ -593,7 +584,7 @@ textarea {
     max-height: calc(100vh - 2rem);
     overflow: auto;
     padding: 1.25rem;
-    background: linear-gradient(160deg, var(--superficie), var(--superficie-suave));
+    background: var(--superficie);
     border: 0;
     border-radius: var(--raio);
     box-shadow: var(--sombra);
@@ -854,11 +845,11 @@ textarea {
     }
 
     .tituloSecao {
-        padding: .2rem .6rem;
+        padding: 0 .55rem .3rem;
     }
 
     .blocoTexto h3 .tituloSecao {
-        padding: .15rem .5rem;
+        padding: 0 .4rem .2rem;
     }
 
     .aviso {
