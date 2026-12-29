@@ -67,6 +67,11 @@ function normalizarNomeArquivo(nome, padrao) {
         .replace(/^-+|-+$/g, '') || padrao;
 }
 
+function primeiroNome(nome, padrao) {
+    const primeiro = String(nome || '').trim().split(/\s+/)[0] || '';
+    return normalizarNomeArquivo(primeiro, padrao);
+}
+
 function baixarJSON(texto, nomeArquivo) {
     const endereco = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
     const link = document.createElement('a');

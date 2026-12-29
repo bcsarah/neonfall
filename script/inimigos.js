@@ -565,14 +565,11 @@ function obterJSONInimigo() {
 }
 
 function nomeArquivoInimigo() {
-    return normalizarNomeArquivo(inimigo.nome, 'inimigo');
+    return primeiroNome(inimigo.nome, 'inimigo');
 }
 
 function salvarArquivoJSON() {
-    baixarJSON(
-        obterJSONInimigo(),
-        `neonfall-inimigo-${nomeArquivoInimigo()}.json`
-    );
+    baixarJSON(obterJSONInimigo(), `${nomeArquivoInimigo()}.json`);
 }
 
 function copiarJSONInimigo() {

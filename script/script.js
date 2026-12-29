@@ -389,15 +389,12 @@ function obterJSONPersonagem() {
 }
 
 function nomeArquivoPersonagem() {
-    return normalizarNomeArquivo(personagem.nome, 'personagem');
+    return primeiroNome(personagem.nome, 'personagem');
 }
 
 // Salva a ficha como arquivo JSON.
 function salvarArquivoJSON() {
-    baixarJSON(
-        obterJSONPersonagem(),
-        `neonfall-${nomeArquivoPersonagem()}.json`
-    );
+    baixarJSON(obterJSONPersonagem(), `${nomeArquivoPersonagem()}.json`);
 }
 
 // Copia o JSON da ficha para a área de transferência.
