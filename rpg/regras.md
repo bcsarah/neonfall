@@ -283,6 +283,15 @@ Ações acontecem seguindo as ordem das fases, ou seja, ações padrões acontec
 
 - **Sacar ou Guardar** Você saca um item que esteja carregando ou guarda um item que esteja empunhando, perdendo metade do seu movimento. Para guardar outro, você perde todo seu movimento (caso queira, pode apenas jogar o item no chão e sacar outro, usando metade). Caso o item esteja num coldre ou cinto, que permitem saque rápido, você pode guardar e sacar como ação bônus.
 
+### Reação
+Antes de receber um ataque, gastando uma reação, você pode anunciar se você quer esquivar, defender ou contra-atacar dele, recebendo alguns bônus e debuffs pela ação escolhida.
+
+- **Esquivar:** Você tenta se esquivar do ataque. Você aumenta sua DEF em metade do seu valor de Agilidade (min 1, máx 3) para o ataque que você iria receber.
+
+- **Defender:** Você tenta se defender do ataque. Você aumenta sua DEF em metade do seu valor de Físico (min 1, máx 2) para o ataque que você iria recebero. Caso receba o ataque, você recebe 1 de RD para o dano que iria receber. Essa ação só pode ser realizada para ataques corpo-à-corpo.
+
+- **Contra-Atacar:** Você tenta contra-atacar o inimigo que te atacou. Você perde 3 de DEF para o ataque que iria receber. Caso ainda receba o ataque, o inimigo causa +1 dado de dano por ter te atacado desprotegido. Caso esquive do ataque, você pode realizar um contra-ataque com a DEF do inimigo reduzida em 2, causando metade do dano usual.
+
 ### Geral
 
 - **Atrapalhar:** Você atrapalha um alvo em alcance curto. Descreva como vai fazer isso e faça um teste de uma perícia coerente oposto a um teste de Percepção dele. Se você vencer, ele sofre uma redução de passo em todos os seus testes até o fim desta rodada e reduz 1 em sua Defesa.
