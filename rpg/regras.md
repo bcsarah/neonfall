@@ -286,7 +286,7 @@ Ações acontecem seguindo as ordem das fases, ou seja, ações padrões acontec
 ### Reação
 Antes de receber um ataque, gastando uma reação, você pode anunciar se você quer esquivar, defender ou contra-atacar dele, recebendo alguns bônus e debuffs pela ação escolhida.
 
-- **Esquivar:** Você tenta se esquivar do ataque. Você aumenta sua DEF em metade do seu valor de Agilidade (min 1, máx 3) para o ataque que você iria receber.
+- **Esquivar:** Você tenta se esquivar do ataque. Você aumenta sua DEF em metade do seu valor de Agilidade (min 1, máx 2) para o ataque que você iria receber.
 
 - **Defender:** Você tenta se defender do ataque. Você aumenta sua DEF em metade do seu valor de Físico (min 1, máx 2) para o ataque que você iria recebero. Caso receba o ataque, você recebe 1 de RD para o dano que iria receber. Essa ação só pode ser realizada para ataques corpo-à-corpo.
 
