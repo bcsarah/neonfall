@@ -354,11 +354,9 @@ Após rolar os 2d10, se estiver caindo, você pode rolar um dado de equilíbrio 
 ## Alcançar
 Às vezes, você precisará alcançar algo em um lugar de difícil acesso, seja por estar muito alto, do outro lado de um buraco, atrás de um espaço apertado, etc. Você pode tentar isso de forma segura ou arriscada.
 
-### Alcançar do jeito seguro
-Você tenta alcançar algo de forma lenta e cuidadosa. Você precisa gastar duas ações em sequência. Para cada ação, precisa fazer um teste de Acrobacia (DT definida pelo ambiente). Se passar nos dois, alcança o que queria ao final da segunda ação. Se falhar em qualquer um deles, recebe dano igual a rolagem baixa e precisa começar de novo.
+- **Jeito Seguro:** Você tenta alcançar algo de forma lenta e cuidadosa. Você precisa gastar duas ações em sequência. Para cada ação, precisa fazer um teste de Acrobacia (DT definida pelo ambiente). Se passar nos dois, alcança o que queria ao final da segunda ação. Se falhar em qualquer um deles, recebe dano igual a rolagem baixa e precisa começar de novo.
 
-### Alcançar do jeito arriscado
-Você tenta alcançar algo de forma rápida e ousada. Gaste uma ação e faça um teste de Acrobacia (DT definida pelo ambiente +3). Se passar, alcança o que queria. Se falhar, recebe dano igual a rolagem alta.
+- **Jeito Arriscado:** Você tenta alcançar algo de forma rápida e ousada. Gaste uma ação e faça um teste de Acrobacia (DT definida pelo ambiente +3). Se passar, alcança o que queria. Se falhar, recebe dano igual a rolagem alta.
 
 ## Sustentar
 Em alguns cenários, você precisará erguer ou empurrar algo pesado, enquanto outro perso nagem analisa uma pista que está embaixo ou atravessa uma passagem que foi aberta dessa maneira. Para mover o objeto, gaste 1 PV e faça um teste de Atletismo. No final de cada rodada, se quiser continuar sustentando o objeto, você precisará fazer um novo teste de Atletismo. Esse teste sofre uma redução de passo por rodada, representando que você está ficando cada vez mais cansado.
