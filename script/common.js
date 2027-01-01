@@ -71,6 +71,38 @@ function opcoesAtributo(selecionada) {
     ).join('');
 }
 
+function ataquePadrao() {
+    return {
+        id: novoId(),
+        nome: '',
+        pericia: 'Luta',
+        atributo: 'FIS',
+        bonus: 0,
+        dano: '',
+        alcance: ''
+    };
+}
+
+function normalizarAtaque(dados) {
+    const fonte = objeto(dados);
+    const pericia = PERICIAS_COMBATE.some(([nome]) => nome === fonte.pericia)
+        ? fonte.pericia
+        : 'Luta';
+    const atributo = Object.prototype.hasOwnProperty.call(NOMES_ATRIBUTOS, fonte.atributo)
+        ? fonte.atributo
+        : 'FIS';
+
+    return {
+        id: novoId(),
+        nome: texto(fonte.nome),
+        pericia,
+        atributo,
+        bonus: Number.isFinite(Number(fonte.bonus)) ? Math.round(Number(fonte.bonus)) : 0,
+        dano: texto(fonte.dano),
+        alcance: texto(fonte.alcance)
+    };
+}
+
 function ponto(valor) {
     return Math.max(0, Math.min(LIMITE_PONTOS, Math.round(Number(valor) || 0)));
 }

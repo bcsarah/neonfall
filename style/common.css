@@ -174,11 +174,6 @@ button, label.botaoArquivo {
     background: rgba(155, 92, 255, .2);
 }
 
-.pequeno {
-    padding: .4rem .7rem;
-    font-size: .85rem;
-}
-
 /* Grade central e painéis. */
 .grade {
     width: min(1240px, 100%);
@@ -252,7 +247,7 @@ textarea {
     min-height: 10rem;
 }
 
-/* Nível / ameaça recebe destaque próprio, com o número centralizado. */
+/* Nível recebe destaque próprio, com o número centralizado. */
 .campoNivel {
     display: grid;
     gap: .4rem;

@@ -57,18 +57,6 @@ function inimigoPadrao() {
     };
 }
 
-function ataquePadrao() {
-    return {
-        id: novoId(),
-        nome: '',
-        pericia: 'Luta',
-        atributo: 'FIS',
-        bonus: 0,
-        dano: '',
-        alcance: ''
-    };
-}
-
 function habilidadePadrao() {
     return {
         id: novoId(),
@@ -79,32 +67,11 @@ function habilidadePadrao() {
         duracao: '',
         efeito: '',
         salvaguarda: 'Nenhuma',
-        usosAtuais: 0,
         usosMaximos: 0
     };
 }
 
 const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
-
-function normalizarAtaque(dados) {
-    const fonte = objeto(dados);
-    const pericia = PERICIAS_COMBATE.some(([nome]) => nome === fonte.pericia)
-        ? fonte.pericia
-        : 'Luta';
-    const atributo = Object.prototype.hasOwnProperty.call(NOMES_ATRIBUTOS, fonte.atributo)
-        ? fonte.atributo
-        : 'FIS';
-
-    return {
-        id: novoId(),
-        nome: texto(fonte.nome),
-        pericia,
-        atributo,
-        bonus: Number.isFinite(Number(fonte.bonus)) ? Math.round(Number(fonte.bonus)) : 0,
-        dano: texto(fonte.dano),
-        alcance: texto(fonte.alcance)
-    };
-}
 
 function normalizarHabilidade(dados) {
     const fonte = objeto(dados);
@@ -121,8 +88,7 @@ function normalizarHabilidade(dados) {
         salvaguarda: OPCOES_SALVAGUARDA.includes(fonte.salvaguarda)
             ? fonte.salvaguarda
             : 'Nenhuma',
-        usosMaximos,
-        usosAtuais: Math.min(usosMaximos, numeroMin(fonte.usosAtuais))
+        usosMaximos
     };
 }
 
@@ -157,7 +123,7 @@ function normalizarInimigo(dados) {
     return {
         ...base,
         nome: texto(fonte.nome),
-        nivel: Math.max(1, Math.min(10, Math.round(Number(fonte.nivel) || 1))),
+        nivel: Math.max(1, Math.min(15, Math.round(Number(fonte.nivel) || 1))),
         atributos,
         periciasCombate,
         salvaguardasTreinadas,
@@ -332,13 +298,6 @@ function renderizarAtaques() {
 
             <div class="gradeCamposAtaque">
                 <label>
-                    Perícia
-                    <select data-ataque-campo="pericia">
-                        ${opcoesSelect(PERICIAS_COMBATE.map(([nome]) => nome), ataque.pericia)}
-                    </select>
-                </label>
-
-                <label>
                     Atributo
                     <select data-ataque-campo="atributo">
                         ${opcoesAtributo(ataque.atributo)}
@@ -346,13 +305,20 @@ function renderizarAtaques() {
                 </label>
 
                 <label>
-                    Bônus
-                    <input data-ataque-campo="bonus" type="number" value="${ataque.bonus}">
+                    Perícia
+                    <select data-ataque-campo="pericia">
+                        ${opcoesSelect(PERICIAS_COMBATE.map(([nome]) => nome), ataque.pericia)}
+                    </select>
                 </label>
 
                 <label>
                     Dano
                     <input data-ataque-campo="dano" value="${escaparHtml(ataque.dano)}">
+                </label>
+
+                <label>
+                    Bônus
+                    <input data-ataque-campo="bonus" type="number" value="${ataque.bonus}">
                 </label>
 
                 <label>
@@ -366,16 +332,6 @@ function renderizarAtaques() {
     document.querySelector('#vazioAtaques').hidden = inimigo.ataques.length > 0;
 }
 
-function atualizarControleUsos(cartao, usosMaximos) {
-    const desativado = usosMaximos === 0;
-
-    cartao.querySelectorAll(
-        '.controleUsos .controlePontos button, [data-habilidade-campo="usosAtuais"]'
-    ).forEach((elemento) => {
-        elemento.disabled = desativado;
-    });
-}
-
 function renderizarHabilidades() {
     const raiz = document.querySelector('#habilidades');
 
@@ -387,32 +343,17 @@ function renderizarHabilidades() {
                     <input data-habilidade-campo="nome" value="${escaparHtml(habilidade.nome)}" autocomplete="off">
                 </label>
 
-                <div class="blocoUsos">
+                <label class="blocoUsos">
                     <span class="rotuloCampo">Usos</span>
-                    <div class="controleUsos">
-                        <div class="controlePontos">
-                            <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir usos restantes">&minus;</button>
-                            <input
-                                data-habilidade-campo="usosAtuais"
-                                type="number"
-                                min="0"
-                                max="${habilidade.usosMaximos}"
-                                value="${habilidade.usosAtuais}"
-                                aria-label="Usos restantes"
-                            >
-                            <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar usos restantes">+</button>
-                        </div>
-                        <span class="separadorRecurso">/</span>
-                        <input
-                            data-habilidade-campo="usosMaximos"
-                            type="number"
-                            min="0"
-                            class="entradaMaximo"
-                            value="${habilidade.usosMaximos}"
-                            aria-label="Usos máximos"
-                        >
-                    </div>
-                </div>
+                    <input
+                        class="entradaUsos"
+                        data-habilidade-campo="usosMaximos"
+                        type="number"
+                        min="0"
+                        value="${habilidade.usosMaximos}"
+                        aria-label="Usos"
+                    >
+                </label>
 
                 <button type="button" class="botaoRemover" data-remover-habilidade="${escaparHtml(habilidade.id)}" aria-label="Remover habilidade">&times;</button>
             </div>
@@ -433,8 +374,10 @@ function renderizarHabilidades() {
                 </label>
 
                 <label>
-                    Alcance
-                    <input data-habilidade-campo="alcance" value="${escaparHtml(habilidade.alcance)}">
+                    Salvaguarda
+                    <select data-habilidade-campo="salvaguarda">
+                        ${opcoesSelect(OPCOES_SALVAGUARDA, habilidade.salvaguarda)}
+                    </select>
                 </label>
 
                 <label>
@@ -442,11 +385,9 @@ function renderizarHabilidades() {
                     <input data-habilidade-campo="duracao" value="${escaparHtml(habilidade.duracao)}">
                 </label>
 
-                <label>
-                    Salvaguarda
-                    <select data-habilidade-campo="salvaguarda">
-                        ${opcoesSelect(OPCOES_SALVAGUARDA, habilidade.salvaguarda)}
-                    </select>
+                <label class="campoAlcance">
+                    Alcance
+                    <input data-habilidade-campo="alcance" value="${escaparHtml(habilidade.alcance)}">
                 </label>
 
                 <label class="campoEfeito">
@@ -458,15 +399,6 @@ function renderizarHabilidades() {
     `).join('');
 
     document.querySelector('#vazioHabilidades').hidden = inimigo.habilidades.length > 0;
-
-    raiz.querySelectorAll('[data-habilidade-id]').forEach((cartao) => {
-        const habilidade = inimigo.habilidades.find(
-            (item) => item.id === cartao.dataset.habilidadeId
-        );
-        if (habilidade) {
-            atualizarControleUsos(cartao, habilidade.usosMaximos);
-        }
-    });
 }
 
 // Atualiza a interface.
@@ -617,11 +549,9 @@ function atualizarAtaque(elemento) {
     const campo = elemento.dataset.ataqueCampo;
 
     if (campo === 'bonus') {
-        const valor = Number.isFinite(Number(elemento.value))
+        ataque.bonus = Number.isFinite(Number(elemento.value))
             ? Math.round(Number(elemento.value))
             : 0;
-        ataque.bonus = valor;
-        elemento.value = valor;
     } else {
         ataque[campo] = elemento.value;
     }
@@ -645,22 +575,9 @@ function atualizarHabilidade(elemento) {
 
     const campo = elemento.dataset.habilidadeCampo;
 
-    if (campo === 'usosMaximos' || campo === 'usosAtuais') {
-        const valor = Math.max(0, Math.round(Number(elemento.value) || 0));
-
-        if (campo === 'usosMaximos') {
-            habilidade.usosMaximos = valor;
-            habilidade.usosAtuais = Math.min(habilidade.usosAtuais, valor);
-            elemento.value = valor;
-
-            const entradaAtual = cartao.querySelector('[data-habilidade-campo="usosAtuais"]');
-            entradaAtual.max = valor;
-            entradaAtual.value = habilidade.usosAtuais;
-            atualizarControleUsos(cartao, valor);
-        } else {
-            habilidade.usosAtuais = Math.min(valor, habilidade.usosMaximos);
-            elemento.value = habilidade.usosAtuais;
-        }
+    if (campo === 'usosMaximos') {
+        habilidade.usosMaximos = Math.max(0, Math.round(Number(elemento.value) || 0));
+        elemento.value = habilidade.usosMaximos;
     } else {
         habilidade[campo] = elemento.value;
     }
@@ -670,6 +587,20 @@ function atualizarHabilidade(elemento) {
 
 // Caixa de seleção de treinamento atualiza apenas o dado exibido.
 document.addEventListener('change', (evento) => {
+    const entradaBonus = evento.target.closest('[data-ataque-campo="bonus"]');
+
+    if (entradaBonus) {
+        const cartao = entradaBonus.closest('[data-ataque-id]');
+        const ataque = inimigo.ataques.find(
+            (item) => item.id === cartao?.dataset.ataqueId
+        );
+
+        if (ataque) {
+            entradaBonus.value = ataque.bonus;
+        }
+        return;
+    }
+
     const caixaSelecao = evento.target.closest('[data-salvaguarda-treinada]');
 
     if (!caixaSelecao) {

@@ -58,10 +58,10 @@
                     </label>
 
                     <div class="campoNivel">
-                        <label for="campo-nivel">Nível / Ameaça</label>
+                        <label for="campo-nivel">Nível</label>
                         <div class="controlePontos">
                             <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir nível">&minus;</button>
-                            <input id="campo-nivel" data-campo="nivel" type="number" min="1" max="10" value="1">
+                            <input id="campo-nivel" data-campo="nivel" type="number" min="1" max="15" value="1">
                             <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar nível">+</button>
                         </div>
                     </div>
@@ -114,23 +114,19 @@
             </section>
 
             <section class="painel">
-                <div class="cabecalhoLista">
-                    <h2><span class="tituloSecao">Ataques</span></h2>
-                    <button id="botaoAdicionarAtaque" class="botao secundario pequeno" type="button">
-                        Adicionar ataque
-                    </button>
-                </div>
+                <h2>
+                    <span class="tituloSecao">Ataques</span>
+                    <button id="botaoAdicionarAtaque" class="botaoAdicionar" type="button" aria-label="Adicionar ataque">+</button>
+                </h2>
                 <div id="ataques" class="gradeAtaques"></div>
                 <p id="vazioAtaques" class="listaVazia">Nenhum ataque adicionado.</p>
             </section>
 
             <section class="painel">
-                <div class="cabecalhoLista">
-                    <h2><span class="tituloSecao">Habilidades</span></h2>
-                    <button id="botaoAdicionarHabilidade" class="botao secundario pequeno" type="button">
-                        Adicionar habilidade
-                    </button>
-                </div>
+                <h2>
+                    <span class="tituloSecao">Habilidades</span>
+                    <button id="botaoAdicionarHabilidade" class="botaoAdicionar" type="button" aria-label="Adicionar habilidade">+</button>
+                </h2>
                 <div id="habilidades" class="gradeHabilidades"></div>
                 <p id="vazioHabilidades" class="listaVazia">Nenhuma habilidade adicionada.</p>
             </section>
