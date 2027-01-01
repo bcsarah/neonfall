@@ -59,6 +59,8 @@ function personagemPadrao() {
         equipamentos: '',
         inventario: '',
 
+        ataques: [],
+
         habilidades: {
             '1': '',
             '2': '',
@@ -101,6 +103,9 @@ function normalizarPersonagem(dados) {
         creditos: numeroMin(fonte.creditos),
         equipamentos: texto(fonte.equipamentos, base.equipamentos),
         inventario: texto(fonte.inventario, base.inventario),
+        ataques: Array.isArray(fonte.ataques)
+            ? fonte.ataques.slice(0, 50).map(normalizarAtaque)
+            : [],
         habilidades: Object.fromEntries(
             Object.keys(base.habilidades).map((chave) => [
                 chave,
@@ -185,6 +190,7 @@ function atualizarNivel(nivel) {
     renderizarPericias(PERICIAS, '#pericias', 'pericias');
     renderizarPericias(PERICIAS_COMBATE, '#periciasCombate', 'periciasCombate');
     renderizarSalvaguardas();
+    renderizarAtaques();
     atualizarTotais();
 }
 
@@ -202,6 +208,10 @@ function pontosPericia(nome, tipo = 'pericias') {
 
 function dadoPericia(nome, tipo = 'pericias') {
     return dadoPorPontos(pontosPericia(nome, tipo));
+}
+
+function textoAcerto(ataque) {
+    return `${dadoAtributo(ataque.atributo)} / ${dadoPericia(ataque.pericia, 'periciasCombate')}`;
 }
 
 
@@ -336,6 +346,62 @@ function renderizarSalvaguardas() {
         cartao.append(info, etiqueta);
         raiz.append(cartao);
     });
+}
+
+// Monta os ataques do personagem a partir de seus atributos e perícias de combate.
+function renderizarAtaques() {
+    const raiz = document.querySelector('#ataques');
+
+    raiz.innerHTML = personagem.ataques.map((ataque) => `
+        <article class="cartaoAtaque" data-ataque-id="${escaparHtml(ataque.id)}">
+            <div class="cartaoCabecalho">
+                <label class="campoNomeAtaque">
+                    Ataque
+                    <input data-ataque-campo="nome" value="${escaparHtml(ataque.nome)}" autocomplete="off">
+                </label>
+
+                <div class="blocoAcerto">
+                    <span class="rotuloCampo">Acerto</span>
+                    <strong class="etiquetaAcerto">${textoAcerto(ataque)}</strong>
+                </div>
+
+                <button type="button" class="botaoRemover" data-remover-ataque="${escaparHtml(ataque.id)}" aria-label="Remover ataque">&times;</button>
+            </div>
+
+            <div class="gradeCamposAtaque">
+                <label>
+                    Atributo
+                    <select data-ataque-campo="atributo">
+                        ${opcoesAtributo(ataque.atributo)}
+                    </select>
+                </label>
+
+                <label>
+                    Perícia
+                    <select data-ataque-campo="pericia">
+                        ${opcoesSelect(PERICIAS_COMBATE.map(([nome]) => nome), ataque.pericia)}
+                    </select>
+                </label>
+
+                <label>
+                    Dano
+                    <input data-ataque-campo="dano" value="${escaparHtml(ataque.dano)}">
+                </label>
+
+                <label>
+                    Bônus
+                    <input data-ataque-campo="bonus" type="number" value="${ataque.bonus}">
+                </label>
+
+                <label>
+                    Alcance
+                    <input data-ataque-campo="alcance" value="${escaparHtml(ataque.alcance)}">
+                </label>
+            </div>
+        </article>
+    `).join('');
+
+    document.querySelector('#vazioAtaques').hidden = personagem.ataques.length > 0;
 }
 
 // Atualiza a interface.
@@ -482,6 +548,20 @@ function importarJSON(arquivo) {
 
 // Caixa de seleção de treinamento atualiza apenas o dado exibido.
 document.addEventListener('change', (evento) => {
+    const entradaBonus = evento.target.closest('[data-ataque-campo="bonus"]');
+
+    if (entradaBonus) {
+        const cartao = entradaBonus.closest('[data-ataque-id]');
+        const ataque = personagem.ataques.find(
+            (item) => item.id === cartao?.dataset.ataqueId
+        );
+
+        if (ataque) {
+            entradaBonus.value = ataque.bonus;
+        }
+        return;
+    }
+
     const caixaSelecao = evento.target.closest('[data-salvaguarda-treinada]');
 
     if (caixaSelecao) {
@@ -508,6 +588,11 @@ document.addEventListener('change', (evento) => {
 
 // Campos de pontos e texto salvam automaticamente.
 document.addEventListener('input', evento => {
+    if (evento.target.matches('[data-ataque-campo]')) {
+        atualizarAtaque(evento.target);
+        return;
+    }
+
     if (evento.target.matches('[data-atributo]')) {
         const chave = evento.target.dataset.atributo;
         const valor = pontoPorNivel(evento.target.value);
@@ -525,8 +610,9 @@ document.addEventListener('input', evento => {
         cartao.querySelector('.etiquetaDado').textContent =
             dadoAtributo(chave);
 
-        // Atualiza os dados exibidos nas salvaguardas.
+        // Atualiza os dados exibidos nas salvaguardas e nos ataques.
         atualizarDadosSalvaguardas();
+        atualizarAcertos();
         atualizarTotais();
 
         salvarLocal();
@@ -550,6 +636,9 @@ document.addEventListener('input', evento => {
 
         // Atualiza o dado exibido sem recriar os campos.
         atualizarDadoPericia(nome, tipo);
+        if (tipo === 'periciasCombate') {
+            atualizarAcertos();
+        }
         atualizarTotais();
 
         salvarLocal();
@@ -583,8 +672,58 @@ document.addEventListener('input', evento => {
     }
 });
 
+function atualizarAcertos() {
+    document.querySelectorAll('[data-ataque-id]').forEach((cartao) => {
+        const ataque = personagem.ataques.find(
+            (item) => item.id === cartao.dataset.ataqueId
+        );
+
+        if (ataque) {
+            cartao.querySelector('.etiquetaAcerto').textContent = textoAcerto(ataque);
+        }
+    });
+}
+
+function atualizarAtaque(elemento) {
+    const cartao = elemento.closest('[data-ataque-id]');
+    const ataque = personagem.ataques.find(
+        (item) => item.id === cartao?.dataset.ataqueId
+    );
+
+    if (!ataque) {
+        return;
+    }
+
+    const campo = elemento.dataset.ataqueCampo;
+
+    if (campo === 'bonus') {
+        ataque.bonus = Number.isFinite(Number(elemento.value))
+            ? Math.round(Number(elemento.value))
+            : 0;
+    } else {
+        ataque[campo] = elemento.value;
+    }
+
+    if (campo === 'pericia' || campo === 'atributo') {
+        cartao.querySelector('.etiquetaAcerto').textContent = textoAcerto(ataque);
+    }
+
+    salvarLocal();
+}
+
 // Botões de mais e menos ajustam os pontos em todas as plataformas.
 document.addEventListener('click', evento => {
+    const removerAtaque = evento.target.closest('[data-remover-ataque]');
+
+    if (removerAtaque) {
+        personagem.ataques = personagem.ataques.filter(
+            (item) => item.id !== removerAtaque.dataset.removerAtaque
+        );
+        renderizarAtaques();
+        salvarLocal();
+        return;
+    }
+
     const botao = evento.target.closest('[data-ajuste]');
 
     if (!botao || botao.hasAttribute('data-ajuste-creditos')) {
@@ -909,6 +1048,15 @@ document.querySelector('#formularioCreditos').addEventListener('submit', (evento
     entrada.value = Math.max(0, sinalCreditos > 0 ? atual + valor : atual - valor);
     entrada.dispatchEvent(new Event('input', { bubbles: true }));
     fecharModalCreditos();
+});
+
+document.querySelector('#botaoAdicionarAtaque').addEventListener('click', () => {
+    personagem.ataques.push(ataquePadrao());
+    renderizarAtaques();
+    salvarLocal();
+    document.querySelector('#ataques').lastElementChild
+        ?.querySelector('[data-ataque-campo="nome"]')
+        ?.focus();
 });
 
 // Cria uma nova ficha.
