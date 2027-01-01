@@ -74,25 +74,22 @@ function personagemPadrao() {
 // Normaliza fichas importadas e preenche campos ausentes.
 function normalizarPersonagem(dados) {
     const base = personagemPadrao();
-    const fonte = dados && typeof dados === 'object' && !Array.isArray(dados) ? dados : {};
-    const obj = (valor) => (valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : {});
-    const texto = (valor, padrao = '') => (typeof valor === 'string' ? valor : (valor == null ? padrao : String(valor)));
+    const fonte = objeto(dados);
     const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
-    const fonteHab = obj(fonte.habilidades);
+    const fonteHab = objeto(fonte.habilidades);
     const personagemNormalizado = {
         ...base,
         nome: texto(fonte.nome, base.nome),
         especializacao: texto(fonte.especializacao, base.especializacao),
         origem: texto(fonte.origem, base.origem),
-        nivel: 1,
-        atributos: { ...obj(fonte.atributos) },
-        pericias: { ...obj(fonte.pericias) },
-        periciasCombate: { ...obj(fonte.periciasCombate) },
+        atributos: { ...objeto(fonte.atributos) },
+        pericias: { ...objeto(fonte.pericias) },
+        periciasCombate: { ...objeto(fonte.periciasCombate) },
         salvaguardasTreinadas: Object.fromEntries(
             Object.keys(base.salvaguardasTreinadas).map((chave) => [
                 chave,
-                Boolean(obj(fonte.salvaguardasTreinadas)[chave])
+                Boolean(objeto(fonte.salvaguardasTreinadas)[chave])
             ])
         ),
         pvAtuais: numeroMin(fonte.pvAtuais),

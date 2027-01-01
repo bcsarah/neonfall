@@ -24,25 +24,6 @@ const ACES_HABILIDADE = [
 
 let inimigo = inimigoPadrao();
 
-function novoId() {
-    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-        return crypto.randomUUID();
-    }
-    return `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-}
-
-function opcoesSelect(opcoes, selecionada) {
-    return opcoes.map((opcao) =>
-        `<option value="${escaparHtml(opcao)}"${opcao === selecionada ? ' selected' : ''}>${escaparHtml(opcao)}</option>`
-    ).join('');
-}
-
-function opcoesAtributo(selecionada) {
-    return Object.entries(NOMES_ATRIBUTOS).map(([chave, nome]) =>
-        `<option value="${escaparHtml(chave)}"${chave === selecionada ? ' selected' : ''}>${escaparHtml(nome)}</option>`
-    ).join('');
-}
-
 // Define a estrutura padrão da ficha.
 function inimigoPadrao() {
     return {
@@ -103,12 +84,6 @@ function habilidadePadrao() {
     };
 }
 
-const objeto = (valor) => (
-    valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : {}
-);
-const texto = (valor, padrao = '') => (
-    typeof valor === 'string' ? valor : (valor == null ? padrao : String(valor))
-);
 const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
 function normalizarAtaque(dados) {

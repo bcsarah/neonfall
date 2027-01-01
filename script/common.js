@@ -45,6 +45,32 @@ function escaparHtml(valor) {
     }[caractere]));
 }
 
+const objeto = (valor) => (
+    valor && typeof valor === 'object' && !Array.isArray(valor) ? valor : {}
+);
+const texto = (valor, padrao = '') => (
+    typeof valor === 'string' ? valor : (valor == null ? padrao : String(valor))
+);
+
+function novoId() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+    }
+    return `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function opcoesSelect(opcoes, selecionada) {
+    return opcoes.map((opcao) =>
+        `<option value="${escaparHtml(opcao)}"${opcao === selecionada ? ' selected' : ''}>${escaparHtml(opcao)}</option>`
+    ).join('');
+}
+
+function opcoesAtributo(selecionada) {
+    return Object.entries(NOMES_ATRIBUTOS).map(([chave, nome]) =>
+        `<option value="${escaparHtml(chave)}"${chave === selecionada ? ' selected' : ''}>${escaparHtml(nome)}</option>`
+    ).join('');
+}
+
 function ponto(valor) {
     return Math.max(0, Math.min(LIMITE_PONTOS, Math.round(Number(valor) || 0)));
 }
