@@ -2,26 +2,6 @@
 
 const CHAVE_ARMAZENAMENTO = 'neonfall-inimigo-v1';
 
-const OPCOES_SALVAGUARDA = [
-    ...SALVAGUARDAS.map(([nome]) => nome),
-    'Nenhuma'
-];
-
-const TIPOS_HABILIDADE = [
-    'Ofensiva',
-    'Defensiva',
-    'Controle',
-    'Suporte',
-    'Passiva'
-];
-
-const ACES_HABILIDADE = [
-    'Padrão',
-    'Bônus',
-    'Reação',
-    'Livre'
-];
-
 let inimigo = inimigoPadrao();
 
 // Define a estrutura padrão da ficha.
@@ -59,14 +39,7 @@ function inimigoPadrao() {
 
 function habilidadePadrao() {
     return {
-        id: novoId(),
-        nome: '',
-        tipo: 'Ofensiva',
-        acao: 'Padrão',
-        alcance: '',
-        duracao: '',
-        efeito: '',
-        salvaguarda: 'Nenhuma',
+        ...normalizarCamposHabilidade({}),
         usosMaximos: 0
     };
 }
@@ -74,21 +47,9 @@ function habilidadePadrao() {
 const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
 function normalizarHabilidade(dados) {
-    const fonte = objeto(dados);
-    const usosMaximos = numeroMin(fonte.usosMaximos);
-
     return {
-        id: novoId(),
-        nome: texto(fonte.nome),
-        tipo: TIPOS_HABILIDADE.includes(fonte.tipo) ? fonte.tipo : 'Ofensiva',
-        acao: ACES_HABILIDADE.includes(fonte.acao) ? fonte.acao : 'Padrão',
-        alcance: texto(fonte.alcance),
-        duracao: texto(fonte.duracao),
-        efeito: texto(fonte.efeito),
-        salvaguarda: OPCOES_SALVAGUARDA.includes(fonte.salvaguarda)
-            ? fonte.salvaguarda
-            : 'Nenhuma',
-        usosMaximos
+        ...normalizarCamposHabilidade(dados),
+        usosMaximos: numeroMin(objeto(dados).usosMaximos)
     };
 }
 
@@ -335,14 +296,7 @@ function renderizarAtaques() {
 function renderizarHabilidades() {
     const raiz = document.querySelector('#habilidades');
 
-    raiz.innerHTML = inimigo.habilidades.map((habilidade) => `
-        <article class="cartaoHabilidade" data-habilidade-id="${escaparHtml(habilidade.id)}">
-            <div class="cartaoCabecalho">
-                <label class="campoNomeHabilidade">
-                    Habilidade
-                    <input data-habilidade-campo="nome" value="${escaparHtml(habilidade.nome)}" autocomplete="off">
-                </label>
-
+    raiz.innerHTML = inimigo.habilidades.map((habilidade) => htmlCartaoHabilidade(habilidade, `
                 <label class="blocoUsos">
                     <span class="rotuloCampo">Usos</span>
                     <input
@@ -354,49 +308,7 @@ function renderizarHabilidades() {
                         aria-label="Usos"
                     >
                 </label>
-
-                <button type="button" class="botaoRemover" data-remover-habilidade="${escaparHtml(habilidade.id)}" aria-label="Remover habilidade">&times;</button>
-            </div>
-
-            <div class="gradeCamposHabilidade">
-                <label>
-                    Tipo
-                    <select data-habilidade-campo="tipo">
-                        ${opcoesSelect(TIPOS_HABILIDADE, habilidade.tipo)}
-                    </select>
-                </label>
-
-                <label>
-                    Ação
-                    <select data-habilidade-campo="acao">
-                        ${opcoesSelect(ACES_HABILIDADE, habilidade.acao)}
-                    </select>
-                </label>
-
-                <label>
-                    Salvaguarda
-                    <select data-habilidade-campo="salvaguarda">
-                        ${opcoesSelect(OPCOES_SALVAGUARDA, habilidade.salvaguarda)}
-                    </select>
-                </label>
-
-                <label>
-                    Duração
-                    <input data-habilidade-campo="duracao" value="${escaparHtml(habilidade.duracao)}">
-                </label>
-
-                <label class="campoAlcance">
-                    Alcance
-                    <input data-habilidade-campo="alcance" value="${escaparHtml(habilidade.alcance)}">
-                </label>
-
-                <label class="campoEfeito">
-                    Efeito
-                    <textarea data-habilidade-campo="efeito" rows="3">${escaparHtml(habilidade.efeito)}</textarea>
-                </label>
-            </div>
-        </article>
-    `).join('');
+    `)).join('');
 
     document.querySelector('#vazioHabilidades').hidden = inimigo.habilidades.length > 0;
 }
