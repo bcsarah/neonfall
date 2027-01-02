@@ -65,6 +65,11 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Campo de efeito mais alto nas habilidades do personagem. */
+.campoEfeito textarea {
+    min-height: 8rem;
+}
+
 /* Responsividade das salvaguardas da ficha de personagem. */
 @media (max-width: 900px) {
     .gradeSalvaguardas {
