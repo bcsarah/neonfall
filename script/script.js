@@ -440,14 +440,14 @@ function renderizarHabilidades() {
     raiz.innerHTML = personagem.habilidades.map((habilidade) => htmlCartaoHabilidade(habilidade, `
                 <div class="camposNumericosHabilidade">
                     <label class="blocoCustoPD">
-                        <span class="rotuloCampo">Custo PD</span>
+                        <span class="rotuloCampo">PD</span>
                         <input
                             class="entradaNumero"
                             data-habilidade-campo="custoPD"
                             type="number"
                             min="0"
                             value="${habilidade.custoPD}"
-                            aria-label="Custo em PD"
+                            aria-label="PD da habilidade"
                         >
                     </label>
 

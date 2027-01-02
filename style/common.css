@@ -1003,7 +1003,7 @@ textarea {
     white-space: nowrap;
 }
 
-/* Custo PD e Nível ficam juntos, à direita do nome da habilidade. */
+/* PD e Nível ficam juntos, à direita do nome da habilidade. */
 .camposNumericosHabilidade {
     display: flex;
     align-items: end;
