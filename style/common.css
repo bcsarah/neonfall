@@ -488,11 +488,6 @@ textarea {
     display: contents;
 }
 
-.recursoPV { order: 1; }
-.recursoPD { order: 2; }
-.recursoDEF { order: 3; }
-.recursoRD { order: 4; }
-
 .blocoRecurso {
     display: grid;
     gap: .45rem;
@@ -546,7 +541,6 @@ textarea {
 }
 
 .blocoRecursoLateral {
-    justify-self: stretch;
     justify-items: center;
     text-align: center;
 }
@@ -757,7 +751,9 @@ textarea {
     }
 
     .gradeRecursos {
-        gap: 1rem 1.5rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
     }
 
     .linhaRecurso {
@@ -766,13 +762,6 @@ textarea {
         align-items: flex-end;
         justify-content: center;
         gap: 1rem 1.25rem;
-    }
-
-    .recursoPV,
-    .recursoPD,
-    .recursoDEF,
-    .recursoRD {
-        order: initial;
     }
 }
 
@@ -808,10 +797,6 @@ textarea {
     .gradePericias,
     .gradeSalvaguardas {
         grid-template-columns: 1fr;
-    }
-
-    .gradeRecursos {
-        gap: 1rem 1.25rem;
     }
 
     .controleRecurso .controlePontos input,
@@ -854,13 +839,7 @@ textarea {
 }
 
 @media (max-width: 360px) {
-    .gradeRecursos {
-        flex-direction: column;
-        align-items: center;
-    }
-
     .linhaRecurso {
-        justify-content: center;
         gap: .75rem 1rem;
     }
 
