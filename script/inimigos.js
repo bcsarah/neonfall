@@ -17,19 +17,19 @@ function inimigoPadrao() {
             PRE: 0
         },
 
-        periciasCombate: {},
+        combate: {},
 
-        salvaguardasTreinadas: {
+        salvaguardas: {
             Física: false,
             Reflexos: false,
             Tecnológica: false,
             Social: false
         },
 
-        pvAtuais: 0,
-        pvMaximos: 0,
-        defesa: 0,
-        reducaoDano: 0,
+        pv: 0,
+        pvMax: 0,
+        def: 0,
+        rd: 0,
 
         ataques: [],
         habilidades: [],
@@ -58,8 +58,17 @@ function normalizarInimigo(dados) {
     const fonte = objeto(dados);
     const base = inimigoPadrao();
     const atributosFonte = objeto(fonte.atributos);
-    const periciasFonte = objeto(fonte.periciasCombate);
-    const salvaguardasFonte = objeto(fonte.salvaguardasTreinadas);
+
+    // Nomes antigos ainda presentes em fichas salvas ou exportadas.
+    const valorOuAntigo = (chave, antiga) => fonte[chave] ?? fonte[antiga];
+    const periciasFonte = {
+        ...objeto(fonte.periciasCombate),
+        ...objeto(fonte.combate)
+    };
+    const salvaguardasFonte = {
+        ...objeto(fonte.salvaguardasTreinadas),
+        ...objeto(fonte.salvaguardas)
+    };
 
     const atributos = {};
     Object.keys(NOMES_ATRIBUTOS).forEach((chave) => {
@@ -69,15 +78,15 @@ function normalizarInimigo(dados) {
         }
     });
 
-    const periciasCombate = {};
+    const combate = {};
     PERICIAS_COMBATE.forEach(([nome]) => {
         const valor = ponto(periciasFonte[nome]);
         if (valor !== 0) {
-            periciasCombate[nome] = valor;
+            combate[nome] = valor;
         }
     });
 
-    const salvaguardasTreinadas = Object.fromEntries(
+    const salvaguardas = Object.fromEntries(
         SALVAGUARDAS.map(([nome]) => [nome, Boolean(salvaguardasFonte[nome])])
     );
 
@@ -86,12 +95,12 @@ function normalizarInimigo(dados) {
         nome: texto(fonte.nome),
         nivel: Math.max(1, Math.min(15, Math.round(Number(fonte.nivel) || 1))),
         atributos,
-        periciasCombate,
-        salvaguardasTreinadas,
-        pvAtuais: numeroMin(fonte.pvAtuais),
-        pvMaximos: numeroMin(fonte.pvMaximos),
-        defesa: numeroMin(fonte.defesa),
-        reducaoDano: numeroMin(fonte.reducaoDano),
+        combate,
+        salvaguardas,
+        pv: numeroMin(valorOuAntigo('pv', 'pvAtuais')),
+        pvMax: numeroMin(valorOuAntigo('pvMax', 'pvMaximos')),
+        def: numeroMin(valorOuAntigo('def', 'defesa')),
+        rd: numeroMin(valorOuAntigo('rd', 'reducaoDano')),
         ataques: Array.isArray(fonte.ataques)
             ? fonte.ataques.slice(0, 50).map(normalizarAtaque)
             : [],
@@ -111,7 +120,7 @@ function dadoAtributo(chave) {
 }
 
 function pontosPericia(nome) {
-    return Number(inimigo.periciasCombate[nome]) || 0;
+    return Number(inimigo.combate[nome]) || 0;
 }
 
 function dadoPericia(nome) {
@@ -121,7 +130,7 @@ function dadoPericia(nome) {
 function textoSalvaguarda(nome) {
     const chave = SALVAGUARDAS.find(([item]) => item === nome)?.[1];
     const dado = dadoAtributo(chave);
-    return inimigo.salvaguardasTreinadas[nome] ? `${dado} / ${dado}` : dado;
+    return inimigo.salvaguardas[nome] ? `${dado} / ${dado}` : dado;
 }
 
 function textoAcerto(ataque) {
@@ -170,7 +179,7 @@ function renderizarAtributos() {
 
 // Monta as perícias de combate.
 function renderizarPericias() {
-    const raiz = document.querySelector('#periciasCombate');
+    const raiz = document.querySelector('#combate');
 
     raiz.innerHTML = '';
 
@@ -228,7 +237,7 @@ function renderizarSalvaguardas() {
                 <input
                     type="checkbox"
                     data-salvaguarda-treinada="${nome}"
-                    ${inimigo.salvaguardasTreinadas[nome] ? 'checked' : ''}
+                    ${inimigo.salvaguardas[nome] ? 'checked' : ''}
                     aria-label="Salvaguarda ${nome} treinada"
                 >
             </label>
@@ -520,7 +529,7 @@ document.addEventListener('change', (evento) => {
     }
 
     const nome = caixaSelecao.dataset.salvaguardaTreinada;
-    inimigo.salvaguardasTreinadas[nome] = caixaSelecao.checked;
+    inimigo.salvaguardas[nome] = caixaSelecao.checked;
 
     const info = caixaSelecao.closest('.cartaoSalvaguarda').querySelector('[data-salvaguarda]');
     info.querySelector('strong').textContent = textoSalvaguarda(nome);
@@ -565,9 +574,9 @@ document.addEventListener('input', (evento) => {
         const valor = ponto(alvo.value);
 
         if (valor === 0) {
-            delete inimigo.periciasCombate[nome];
+            delete inimigo.combate[nome];
         } else {
-            inimigo.periciasCombate[nome] = valor;
+            inimigo.combate[nome] = valor;
         }
         alvo.value = valor;
 
