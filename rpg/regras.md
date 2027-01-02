@@ -108,7 +108,7 @@ Essas indicações não consideram buffs dados por Origem ou Especialização.
 - **2° Nível:** Nível 3, custo de 5 PD.
 - **3° Nível:** Nível 5, custo de 8 PD.
 - **4° Nível:** Nível 7, custo de 12 PD.
-- **5° Nível:** Nível 10, custo de 20 PD. Uso único por descanso longo.
+- **5° Nível:** Nível 10, custo de 20 PD.
 
 
 
