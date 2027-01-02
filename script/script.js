@@ -48,21 +48,21 @@ function personagemPadrao() {
         },
 
         pericias: {},
-        periciasCombate: {},
+        combate: {},
 
-        salvaguardasTreinadas: {
+        salvaguardas: {
             Física: false,
             Reflexos: false,
             Tecnológica: false,
             Social: false
         },
 
-        pvAtuais: 0,
-        pvMaximos: 0,
-        pdAtuais: 0,
-        pdMaximos: 0,
-        defesa: 0,
-        reducaoDano: 0,
+        pv: 0,
+        pvMax: 0,
+        pd: 0,
+        pdMax: 0,
+        def: 0,
+        rd: 0,
         creditos: 0,
 
         equipamentos: '',
@@ -81,6 +81,17 @@ function normalizarPersonagem(dados) {
     const fonte = objeto(dados);
     const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
+    // Nomes antigos ainda presentes em fichas salvas ou exportadas.
+    const valorOuAntigo = (chave, antiga) => fonte[chave] ?? fonte[antiga];
+    const combateFonte = {
+        ...objeto(fonte.periciasCombate),
+        ...objeto(fonte.combate)
+    };
+    const salvaguardasFonte = {
+        ...objeto(fonte.salvaguardasTreinadas),
+        ...objeto(fonte.salvaguardas)
+    };
+
     const personagemNormalizado = {
         ...base,
         nome: texto(fonte.nome, base.nome),
@@ -88,19 +99,19 @@ function normalizarPersonagem(dados) {
         origem: texto(fonte.origem, base.origem),
         atributos: { ...objeto(fonte.atributos) },
         pericias: { ...objeto(fonte.pericias) },
-        periciasCombate: { ...objeto(fonte.periciasCombate) },
-        salvaguardasTreinadas: Object.fromEntries(
-            Object.keys(base.salvaguardasTreinadas).map((chave) => [
+        combate: { ...combateFonte },
+        salvaguardas: Object.fromEntries(
+            Object.keys(base.salvaguardas).map((chave) => [
                 chave,
-                Boolean(objeto(fonte.salvaguardasTreinadas)[chave])
+                Boolean(salvaguardasFonte[chave])
             ])
         ),
-        pvAtuais: numeroMin(fonte.pvAtuais),
-        pvMaximos: numeroMin(fonte.pvMaximos),
-        pdAtuais: numeroMin(fonte.pdAtuais),
-        pdMaximos: numeroMin(fonte.pdMaximos),
-        defesa: numeroMin(fonte.defesa),
-        reducaoDano: numeroMin(fonte.reducaoDano),
+        pv: numeroMin(valorOuAntigo('pv', 'pvAtuais')),
+        pvMax: numeroMin(valorOuAntigo('pvMax', 'pvMaximos')),
+        pd: numeroMin(valorOuAntigo('pd', 'pdAtuais')),
+        pdMax: numeroMin(valorOuAntigo('pdMax', 'pdMaximos')),
+        def: numeroMin(valorOuAntigo('def', 'defesa')),
+        rd: numeroMin(valorOuAntigo('rd', 'reducaoDano')),
         creditos: numeroMin(fonte.creditos),
         equipamentos: texto(fonte.equipamentos, base.equipamentos),
         inventario: texto(fonte.inventario, base.inventario),
@@ -129,8 +140,8 @@ function normalizarPersonagem(dados) {
         PERICIAS.map(([nome]) => nome),
         limite
     );
-    personagemNormalizado.periciasCombate = limparMapaPontos(
-        personagemNormalizado.periciasCombate,
+    personagemNormalizado.combate = limparMapaPontos(
+        personagemNormalizado.combate,
         PERICIAS_COMBATE.map(([nome]) => nome),
         limite
     );
@@ -211,7 +222,7 @@ function aplicarLimiteDePontos() {
 
     personagem.atributos = limparMapaPontos(personagem.atributos, Object.keys(NOMES_ATRIBUTOS), limite);
     personagem.pericias = limparMapaPontos(personagem.pericias, PERICIAS.map(([nome]) => nome), limite);
-    personagem.periciasCombate = limparMapaPontos(personagem.periciasCombate, PERICIAS_COMBATE.map(([nome]) => nome), limite);
+    personagem.combate = limparMapaPontos(personagem.combate, PERICIAS_COMBATE.map(([nome]) => nome), limite);
 }
 
 function atualizarNivel(nivel) {
@@ -219,7 +230,7 @@ function atualizarNivel(nivel) {
     aplicarLimiteDePontos();
     renderizarAtributos();
     renderizarPericias(PERICIAS, '#pericias', 'pericias');
-    renderizarPericias(PERICIAS_COMBATE, '#periciasCombate', 'periciasCombate');
+    renderizarPericias(PERICIAS_COMBATE, '#combate', 'combate');
     renderizarSalvaguardas();
     renderizarAtaques();
     atualizarTotais();
@@ -242,7 +253,7 @@ function dadoPericia(nome, tipo = 'pericias') {
 }
 
 function textoAcerto(ataque) {
-    return `${dadoAtributo(ataque.atributo)} / ${dadoPericia(ataque.pericia, 'periciasCombate')}`;
+    return `${dadoAtributo(ataque.atributo)} / ${dadoPericia(ataque.pericia, 'combate')}`;
 }
 
 
@@ -351,7 +362,7 @@ function renderizarSalvaguardas() {
         info.dataset.salvaguarda = nome;
         info.dataset.atributo = chave;
 
-        const textoDado = personagem.salvaguardasTreinadas[nome]
+        const textoDado = personagem.salvaguardas[nome]
             ? `${dadoAtributo(chave)} / ${dadoAtributo(chave)}`
             : dadoAtributo(chave);
 
@@ -370,7 +381,7 @@ function renderizarSalvaguardas() {
 
         caixaSelecao.type = 'checkbox';
         caixaSelecao.dataset.salvaguardaTreinada = nome;
-        caixaSelecao.checked = Boolean(personagem.salvaguardasTreinadas[nome]);
+        caixaSelecao.checked = Boolean(personagem.salvaguardas[nome]);
 
         etiqueta.append(caixaSelecao);
 
@@ -475,7 +486,7 @@ function renderizar() {
     renderizarAtributos();
 
     renderizarPericias(PERICIAS, '#pericias', 'pericias');
-    renderizarPericias(PERICIAS_COMBATE, '#periciasCombate', 'periciasCombate');
+    renderizarPericias(PERICIAS_COMBATE, '#combate', 'combate');
 
     renderizarSalvaguardas();
 
@@ -637,13 +648,13 @@ document.addEventListener('change', (evento) => {
 
     if (caixaSelecao) {
         const nome = caixaSelecao.dataset.salvaguardaTreinada;
-        personagem.salvaguardasTreinadas[nome] = caixaSelecao.checked;
+        personagem.salvaguardas[nome] = caixaSelecao.checked;
         salvarLocal();
 
         const cartao = caixaSelecao.closest('.cartaoSalvaguarda');
         const info = cartao.querySelector('[data-salvaguarda]');
         info.querySelector('strong').textContent =
-            personagem.salvaguardasTreinadas[nome]
+            personagem.salvaguardas[nome]
                 ? `${dadoAtributo(info.dataset.atributo)} / ${dadoAtributo(info.dataset.atributo)}`
                 : dadoAtributo(info.dataset.atributo);
         return;
@@ -712,7 +723,7 @@ document.addEventListener('input', evento => {
 
         // Atualiza o dado exibido sem recriar os campos.
         atualizarDadoPericia(nome, tipo);
-        if (tipo === 'periciasCombate') {
+        if (tipo === 'combate') {
             atualizarAcertos();
         }
         atualizarTotais();
@@ -861,7 +872,7 @@ function atualizarDadosSalvaguardas() {
         const chave = info.dataset.atributo;
 
         info.querySelector('strong').textContent =
-            personagem.salvaguardasTreinadas[nome]
+            personagem.salvaguardas[nome]
                 ? `${dadoAtributo(chave)} / ${dadoAtributo(chave)}`
                 : dadoAtributo(chave);
     });
@@ -922,7 +933,7 @@ function atualizarTotais() {
 
     atualizarContadorPontos(
         document.querySelector('#totalCombate'),
-        totalPericiasLista(PERICIAS_COMBATE, 'periciasCombate'),
+        totalPericiasLista(PERICIAS_COMBATE, 'combate'),
         orcamento.combate
     );
 }

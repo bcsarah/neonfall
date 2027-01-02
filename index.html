@@ -101,11 +101,11 @@
                             <div class="controleRecurso">
                                 <div class="controlePontos">
                                     <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir PV atual">&minus;</button>
-                                    <input data-campo="pvAtuais" type="number" min="0" aria-label="PV atuais">
+                                    <input data-campo="pv" type="number" min="0" aria-label="PV atuais">
                                     <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar PV atual">+</button>
                                 </div>
                                 <span class="separadorRecurso">/</span>
-                                <input data-campo="pvMaximos" type="number" min="0" class="entradaMaximo" aria-label="PV máximos">
+                                <input data-campo="pvMax" type="number" min="0" class="entradaMaximo" aria-label="PV máximos">
                             </div>
                         </div>
 
@@ -114,11 +114,11 @@
                             <div class="controleRecurso">
                                 <div class="controlePontos">
                                     <button type="button" class="botaoPonto" data-ajuste="-1" aria-label="Diminuir PD atual">&minus;</button>
-                                    <input data-campo="pdAtuais" type="number" min="0" aria-label="PD atuais">
+                                    <input data-campo="pd" type="number" min="0" aria-label="PD atuais">
                                     <button type="button" class="botaoPonto" data-ajuste="1" aria-label="Aumentar PD atual">+</button>
                                 </div>
                                 <span class="separadorRecurso">/</span>
-                                <input data-campo="pdMaximos" type="number" min="0" class="entradaMaximo" aria-label="PD máximos">
+                                <input data-campo="pdMax" type="number" min="0" class="entradaMaximo" aria-label="PD máximos">
                             </div>
                         </div>
                     </div>
@@ -126,12 +126,12 @@
                     <div class="linhaRecurso">
                         <label class="blocoRecurso blocoRecursoLateral recursoDEF">
                             <span class="rotuloRecurso">DEF</span>
-                            <input data-campo="defesa" type="number" min="0" aria-label="Defesa">
+                            <input data-campo="def" type="number" min="0" aria-label="Defesa">
                         </label>
 
                         <label class="blocoRecurso blocoRecursoLateral recursoRD">
                             <span class="rotuloRecurso">RD</span>
-                            <input data-campo="reducaoDano" type="number" min="0" aria-label="Redução de dano">
+                            <input data-campo="rd" type="number" min="0" aria-label="Redução de dano">
                         </label>
                     </div>
                 </div>
@@ -149,7 +149,7 @@
 
             <section class="painel">
                 <h2><span class="tituloSecao">Combate</span><span id="totalCombate" class="contadorPontos"></span></h2>
-                <div id="periciasCombate" class="gradePericias"></div>
+                <div id="combate" class="gradePericias"></div>
             </section>
 
             <section class="painel">
