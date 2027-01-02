@@ -199,34 +199,12 @@
             </section>
 
             <section class="painel">
-                <h2><span class="tituloSecao">Habilidades</span></h2>
-
-                <div class="gradeMagias">
-                    <label>
-                        <span>1º nível <small>2 PD</small></span>
-                        <textarea data-habilidade="1" rows="3"></textarea>
-                    </label>
-
-                    <label>
-                        <span>2º nível <small>5 PD</small></span>
-                        <textarea data-habilidade="2" rows="3"></textarea>
-                    </label>
-
-                    <label>
-                        <span>3º nível <small>8 PD</small></span>
-                        <textarea data-habilidade="3" rows="3"></textarea>
-                    </label>
-
-                    <label>
-                        <span>4º nível <small>12 PD</small></span>
-                        <textarea data-habilidade="4" rows="3"></textarea>
-                    </label>
-
-                    <label>
-                        <span>5º nível <small>20 PD · uso único por descanso longo</small></span>
-                        <textarea data-habilidade="5" rows="3"></textarea>
-                    </label>
-                </div>
+                <h2>
+                    <span class="tituloSecao">Habilidades</span>
+                    <button id="botaoAdicionarHabilidade" class="botaoAdicionar" type="button" aria-label="Adicionar habilidade">+</button>
+                </h2>
+                <div id="habilidades" class="gradeHabilidades"></div>
+                <p id="vazioHabilidades" class="listaVazia">Nenhuma habilidade adicionada.</p>
             </section>
 
             <section class="painel painelAnotacoes">

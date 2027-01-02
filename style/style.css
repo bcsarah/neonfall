@@ -26,29 +26,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* Habilidades por nível. */
-.gradeMagias {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.gradeMagias label > span {
-    color: var(--texto);
-    font-size: .9rem;
-    line-height: 1.35;
-}
-
-.gradeMagias small {
-    display: block;
-    color: var(--texto-secundario);
-    font-size: .74rem;
-}
-
-.gradeMagias textarea {
-    min-height: 15rem;
-}
-
 /* Créditos com ajuste por valor informado. */
 .controleCreditos {
     display: flex;
@@ -88,27 +65,14 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Responsividade das habilidades e salvaguardas da ficha de personagem. */
-@media (max-width: 1100px) {
-    .gradeMagias {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
+/* Responsividade das salvaguardas da ficha de personagem. */
 @media (max-width: 900px) {
     .gradeSalvaguardas {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 700px) {
-    .gradeMagias {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 520px) {
-    .gradeMagias,
     .gradeSalvaguardas {
         grid-template-columns: 1fr;
     }

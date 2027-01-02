@@ -2,6 +2,15 @@
 
 const CHAVE_ARMAZENAMENTO = 'neonfall-personagem-v1';
 
+// Custos das antigas habilidades fixas, usados apenas ao migrar fichas salvas.
+const CUSTO_PD_HISTORICO = {
+    1: 2,
+    2: 5,
+    3: 8,
+    4: 12,
+    5: 20
+};
+
 const PERICIAS = [
     ['Atletismo', 'FIS'],
     ['Acrobacia', 'AGI'],
@@ -60,14 +69,7 @@ function personagemPadrao() {
         inventario: '',
 
         ataques: [],
-
-        habilidades: {
-            '1': '',
-            '2': '',
-            '3': '',
-            '4': '',
-            '5': ''
-        },
+        habilidades: [],
 
         anotacoes: ''
     };
@@ -79,7 +81,6 @@ function normalizarPersonagem(dados) {
     const fonte = objeto(dados);
     const numeroMin = (valor, minimo = 0) => Math.max(minimo, Number(valor) || 0);
 
-    const fonteHab = objeto(fonte.habilidades);
     const personagemNormalizado = {
         ...base,
         nome: texto(fonte.nome, base.nome),
@@ -106,12 +107,7 @@ function normalizarPersonagem(dados) {
         ataques: Array.isArray(fonte.ataques)
             ? fonte.ataques.slice(0, 50).map(normalizarAtaque)
             : [],
-        habilidades: Object.fromEntries(
-            Object.keys(base.habilidades).map((chave) => [
-                chave,
-                texto(fonteHab[chave], base.habilidades[chave])
-            ])
-        ),
+        habilidades: normalizarHabilidadesPersonagem(fonte.habilidades),
         anotacoes: texto(fonte.anotacoes, base.anotacoes)
     };
 
@@ -139,6 +135,40 @@ function normalizarPersonagem(dados) {
     );
 
     return personagemNormalizado;
+}
+
+function habilidadePadraoPersonagem() {
+    return normalizarHabilidadePersonagem({});
+}
+
+function normalizarHabilidadePersonagem(dados) {
+    const fonte = objeto(dados);
+    const numeroOu = (valor, padrao) => (
+        valor == null || valor === '' ? padrao : (Number.isFinite(Number(valor)) ? Number(valor) : padrao)
+    );
+
+    return {
+        ...normalizarCamposHabilidade(dados),
+        custoPD: Math.max(0, Math.round(numeroOu(fonte.custoPD, 2))),
+        nivel: Math.max(0, Math.min(5, Math.round(numeroOu(fonte.nivel, 1))))
+    };
+}
+
+// Aceita tanto a lista atual quanto o formato antigo de 5 textareas por nível.
+function normalizarHabilidadesPersonagem(dados) {
+    if (Array.isArray(dados)) {
+        return dados.slice(0, 50).map(normalizarHabilidadePersonagem);
+    }
+
+    const antigo = objeto(dados);
+
+    return Object.keys(CUSTO_PD_HISTORICO)
+        .filter((chave) => texto(antigo[chave]).trim() !== '')
+        .map((chave) => normalizarHabilidadePersonagem({
+            nivel: Number(chave),
+            custoPD: CUSTO_PD_HISTORICO[chave],
+            efeito: texto(antigo[chave])
+        }));
 }
 
 // Limite de pontos para atributos e perícias por nível.
@@ -404,6 +434,41 @@ function renderizarAtaques() {
     document.querySelector('#vazioAtaques').hidden = personagem.ataques.length > 0;
 }
 
+function renderizarHabilidades() {
+    const raiz = document.querySelector('#habilidades');
+
+    raiz.innerHTML = personagem.habilidades.map((habilidade) => htmlCartaoHabilidade(habilidade, `
+                <div class="camposNumericosHabilidade">
+                    <label class="blocoCustoPD">
+                        <span class="rotuloCampo">Custo PD</span>
+                        <input
+                            class="entradaNumero"
+                            data-habilidade-campo="custoPD"
+                            type="number"
+                            min="0"
+                            value="${habilidade.custoPD}"
+                            aria-label="Custo em PD"
+                        >
+                    </label>
+
+                    <label class="blocoNivel">
+                        <span class="rotuloCampo">Nível</span>
+                        <input
+                            class="entradaNumero"
+                            data-habilidade-campo="nivel"
+                            type="number"
+                            min="0"
+                            max="5"
+                            value="${habilidade.nivel}"
+                            aria-label="Nível da habilidade"
+                        >
+                    </label>
+                </div>
+    `)).join('');
+
+    document.querySelector('#vazioHabilidades').hidden = personagem.habilidades.length > 0;
+}
+
 // Atualiza a interface.
 function renderizar() {
     renderizarAtributos();
@@ -414,7 +479,8 @@ function renderizar() {
     renderizarSalvaguardas();
 
     preencherCampos();
-    preencherHabilidades();
+    renderizarAtaques();
+    renderizarHabilidades();
     atualizarTotais();
 }
 
@@ -426,12 +492,6 @@ function preencherCampos() {
         if (chave in personagem) {
             elemento.value = personagem[chave] ?? '';
         }
-    });
-}
-
-function preencherHabilidades() {
-    document.querySelectorAll('[data-habilidade]').forEach(elemento => {
-        elemento.value = personagem.habilidades[elemento.dataset.habilidade] ?? '';
     });
 }
 
@@ -447,10 +507,6 @@ function lerCampos() {
         } else {
             personagem[chave] = elemento.value;
         }
-    });
-
-    document.querySelectorAll('[data-habilidade]').forEach((elemento) => {
-        personagem.habilidades[elemento.dataset.habilidade] = elemento.value;
     });
 }
 
@@ -562,6 +618,20 @@ document.addEventListener('change', (evento) => {
         return;
     }
 
+    const entradaNumero = evento.target.closest('[data-habilidade-campo="custoPD"], [data-habilidade-campo="nivel"]');
+
+    if (entradaNumero) {
+        const cartao = entradaNumero.closest('[data-habilidade-id]');
+        const habilidade = personagem.habilidades.find(
+            (item) => item.id === cartao?.dataset.habilidadeId
+        );
+
+        if (habilidade) {
+            entradaNumero.value = habilidade[entradaNumero.dataset.habilidadeCampo];
+        }
+        return;
+    }
+
     const caixaSelecao = evento.target.closest('[data-salvaguarda-treinada]');
 
     if (caixaSelecao) {
@@ -590,6 +660,11 @@ document.addEventListener('change', (evento) => {
 document.addEventListener('input', evento => {
     if (evento.target.matches('[data-ataque-campo]')) {
         atualizarAtaque(evento.target);
+        return;
+    }
+
+    if (evento.target.matches('[data-habilidade-campo]')) {
+        atualizarHabilidade(evento.target);
         return;
     }
 
@@ -662,13 +737,6 @@ document.addEventListener('input', evento => {
         }
 
         salvarLocal();
-
-    } else if (evento.target.matches('[data-habilidade]')) {
-        personagem.habilidades[
-            evento.target.dataset.habilidade
-        ] = evento.target.value;
-
-        salvarLocal();
     }
 });
 
@@ -711,6 +779,32 @@ function atualizarAtaque(elemento) {
     salvarLocal();
 }
 
+function atualizarHabilidade(elemento) {
+    const cartao = elemento.closest('[data-habilidade-id]');
+    const habilidade = personagem.habilidades.find(
+        (item) => item.id === cartao?.dataset.habilidadeId
+    );
+
+    if (!habilidade) {
+        return;
+    }
+
+    const campo = elemento.dataset.habilidadeCampo;
+
+    if (campo === 'custoPD' || campo === 'nivel') {
+        const valor = Number.isFinite(Number(elemento.value))
+            ? Math.round(Number(elemento.value))
+            : 0;
+        habilidade[campo] = campo === 'nivel'
+            ? Math.max(0, Math.min(5, valor))
+            : Math.max(0, valor);
+    } else {
+        habilidade[campo] = elemento.value;
+    }
+
+    salvarLocal();
+}
+
 // Botões de mais e menos ajustam os pontos em todas as plataformas.
 document.addEventListener('click', evento => {
     const removerAtaque = evento.target.closest('[data-remover-ataque]');
@@ -720,6 +814,17 @@ document.addEventListener('click', evento => {
             (item) => item.id !== removerAtaque.dataset.removerAtaque
         );
         renderizarAtaques();
+        salvarLocal();
+        return;
+    }
+
+    const removerHabilidade = evento.target.closest('[data-remover-habilidade]');
+
+    if (removerHabilidade) {
+        personagem.habilidades = personagem.habilidades.filter(
+            (item) => item.id !== removerHabilidade.dataset.removerHabilidade
+        );
+        renderizarHabilidades();
         salvarLocal();
         return;
     }
@@ -1056,6 +1161,15 @@ document.querySelector('#botaoAdicionarAtaque').addEventListener('click', () => 
     salvarLocal();
     document.querySelector('#ataques').lastElementChild
         ?.querySelector('[data-ataque-campo="nome"]')
+        ?.focus();
+});
+
+document.querySelector('#botaoAdicionarHabilidade').addEventListener('click', () => {
+    personagem.habilidades.push(habilidadePadraoPersonagem());
+    renderizarHabilidades();
+    salvarLocal();
+    document.querySelector('#habilidades').lastElementChild
+        ?.querySelector('[data-habilidade-campo="nome"]')
         ?.focus();
 });
 
