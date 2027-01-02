@@ -71,7 +71,7 @@ function personagemPadrao() {
         ataques: [],
         habilidades: [],
 
-        anotacoes: ''
+        notas: ''
     };
 }
 
@@ -108,7 +108,8 @@ function normalizarPersonagem(dados) {
             ? fonte.ataques.slice(0, 50).map(normalizarAtaque)
             : [],
         habilidades: normalizarHabilidadesPersonagem(fonte.habilidades),
-        anotacoes: texto(fonte.anotacoes, base.anotacoes)
+        // Fichas salvas antes da renomeação guardavam as notas em "anotacoes".
+        notas: texto(fonte.notas, texto(fonte.anotacoes, base.notas))
     };
 
     personagemNormalizado.nivel = Math.max(
